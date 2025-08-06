@@ -1,0 +1,129 @@
+{
+  "project_info": {
+    "project_number": "502010834016",
+    "project_id": "foodlie001",
+    "storage_bucket": "foodlie001.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502010834016:android:3a8d3fb4ad8c7eb5a06705",
+        "android_client_info": {
+          "package_name": "com.foodlify.hub.foodlify_hub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "502010834016-qdaesjlm5o8c67eso99cn8152suba54e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD48NxCRBhNy79WYeQtwY7-32hy_h8-ngA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "502010834016-it072unjsefes8jqdti045d90hrtge23.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.qtss.foodlify",
+                "app_store_id": "6449499150"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502010834016:android:b5468c70b820570aa06705",
+        "android_client_info": {
+          "package_name": "com.qtss.foodlify"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "502010834016-d0p4t8t2um34k15ldqonfq6cbrnid9o3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.qtss.foodlify",
+            "certificate_hash": "728819f10f863a0f2dfb9f7eab6b21c8b138a97a"
+          }
+        },
+        {
+          "client_id": "502010834016-qdaesjlm5o8c67eso99cn8152suba54e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD48NxCRBhNy79WYeQtwY7-32hy_h8-ngA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "502010834016-it072unjsefes8jqdti045d90hrtge23.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.qtss.foodlify",
+                "app_store_id": "6449499150"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502010834016:android:ed56e4ed4b39c8e1a06705",
+        "android_client_info": {
+          "package_name": "com.qtss.foodlify_hub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "502010834016-qdaesjlm5o8c67eso99cn8152suba54e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD48NxCRBhNy79WYeQtwY7-32hy_h8-ngA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "502010834016-it072unjsefes8jqdti045d90hrtge23.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.qtss.foodlify",
+                "app_store_id": "6449499150"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

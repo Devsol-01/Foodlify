@@ -1,0 +1,2 @@
+/Users/augustineonu/StudioProjects/foodlify_mobile_v2/android/app/.cxx/RelWithDebInfo/1e1o4u6z/x86_64/CMakeFiles/edit_cache.dir
+/Users/augustineonu/StudioProjects/foodlify_mobile_v2/android/app/.cxx/RelWithDebInfo/1e1o4u6z/x86_64/CMakeFiles/rebuild_cache.dir

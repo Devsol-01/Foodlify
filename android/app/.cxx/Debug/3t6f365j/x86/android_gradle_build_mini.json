@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/Users/augustineonu/development/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/augustineonu/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/augustineonu/StudioProjects/foodlify_mobile_v2/android/app/.cxx/Debug/3t6f365j/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/augustineonu/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/augustineonu/StudioProjects/foodlify_mobile_v2/android/app/.cxx/Debug/3t6f365j/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}
