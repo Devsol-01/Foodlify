@@ -3,6 +3,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:foodlify/core/constants/colors.dart';
 import 'package:foodlify/core/constants/foodlify_style.dart';
 
+import '../../../../dashboard/presentation/pages/nav/home_bottom_nav_screen.dart';
+
 class SetLocationScreen extends StatelessWidget {
   const SetLocationScreen({super.key});
 
@@ -59,6 +61,11 @@ class SetLocationScreen extends StatelessWidget {
             TextButton(
               onPressed: () {
                 // Navigate to manual search screen
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const  HomeShell()),
+                );
               },
               child: const Text(
                 'Search location manually',

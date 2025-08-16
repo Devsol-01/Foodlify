@@ -1,42 +1,90 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-FEATURE_NAMES=("auth" "orders" "ai_assistant")
+LIB_ROOT="lib"
+TEST_ROOT="test"
 
-for FEATURE in "${FEATURE_NAMES[@]}"; do
-  echo "📦 Creating structure for: $FEATURE"
+rm_if() { [[ -f "$1" ]] && rm -f "$1"; }
+rmdir_if_empty() { [[ -d "$1" ]] && rmdir "$1" 2>/dev/null || true; }
 
-  BASE_DIR="lib/features/$FEATURE"
+echo "🧹 Removing scaffolded files..."
 
-  # DATA Layer
-  mkdir -p $BASE_DIR/data/dto
-  mkdir -p $BASE_DIR/data/models
-  mkdir -p $BASE_DIR/data/repositories
-  mkdir -p $BASE_DIR/data/datasource
+# Core files
+rm_if "${LIB_ROOT}/core/network/api_client.dart"
+rm_if "${LIB_ROOT}/core/errors/failures.dart"
+rm_if "${LIB_ROOT}/core/utils/geo_helpers.dart"
+rm_if "${LIB_ROOT}/core/widgets/spacer_x.dart"
 
-  touch $BASE_DIR/data/dto/${FEATURE}_dto.dart
-  touch $BASE_DIR/data/models/${FEATURE}_model.dart
-  touch $BASE_DIR/data/repositories/${FEATURE}_repository_impl.dart
-  touch $BASE_DIR/data/datasource/${FEATURE}_remote_data_source.dart
-  touch $BASE_DIR/data/datasource/${FEATURE}_remote_data_source_impl.dart
+# Products: data/domain/presentation base files we created
+for feature in products orders; do
+  rm_if "${LIB_ROOT}/features/${feature}/data/dto/${feature}_dto.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/data/models/${feature}_model.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/data/repositories/${feature}_repository_impl.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/data/datasource/${feature}_remote_data_source.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/data/datasource/${feature}_remote_data_source_impl.dart"
 
-  # DOMAIN Layer
-  mkdir -p $BASE_DIR/domain/entities
-  mkdir -p $BASE_DIR/domain/repositories
-  mkdir -p $BASE_DIR/domain/usecases
+  rm_if "${LIB_ROOT}/features/${feature}/domain/entities/${feature}_entity.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/domain/entities/${feature}_failure.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/domain/repositories/i_${feature}_repository.dart"
+  rm_if "${LIB_ROOT}/features/${feature}/domain/usecases/${feature}_usecases.dart"
 
-  touch $BASE_DIR/domain/entities/${FEATURE}_entity.dart
-  touch $BASE_DIR/domain/entities/${FEATURE}_failure.dart
-  touch $BASE_DIR/domain/repositories/i_${FEATURE}_repository.dart
-  touch $BASE_DIR/domain/usecases/${FEATURE}_usecases.dart
-
-  # PRESENTATION Layer
-  mkdir -p $BASE_DIR/presentation/bloc
-  mkdir -p $BASE_DIR/presentation/pages
-  mkdir -p $BASE_DIR/presentation/widgets
-
-  touch $BASE_DIR/presentation/bloc/${FEATURE}_bloc.dart
-  touch $BASE_DIR/presentation/pages/${FEATURE}_page.dart
-  touch $BASE_DIR/presentation/widgets/${FEATURE}_widget.dart
-
-  echo "✅ Done: $FEATURE"
+  rm_if "${LIB_ROOT}/features/${feature}/presentation/bloc/${feature}_bloc.dart"
 done
+
+# Products: extra blocs
+rm_if "${LIB_ROOT}/features/products/presentation/bloc/products_catalog_bloc.dart"
+rm_if "${LIB_ROOT}/features/products/presentation/bloc/product_details_bloc.dart"
+rm_if "${LIB_ROOT}/features/products/presentation/bloc/filter_search_bloc.dart"
+rm_if "${LIB_ROOT}/features/products/presentation/bloc/dynamic_currency_bloc.dart"
+rm_if "${LIB_ROOT}/features/products/presentation/bloc/vendors_listing_bloc.dart"
+
+# Orders: extra blocs
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/cart_bloc.dart"
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/checkout_bloc.dart"
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/group_order_bloc.dart"
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/tracking_bloc.dart"
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/coupon_bloc.dart"
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/payment_bloc.dart"
+rm_if "${LIB_ROOT}/features/orders/presentation/bloc/schedule_bloc.dart"
+
+# Pages (folders with page & parts) — remove whole trees created by the script
+rm -rf \
+  lib/features/products/presentation/pages/categories \
+  lib/features/products/presentation/pages/tags \
+  lib/features/products/presentation/pages/filter_search \
+  lib/features/products/presentation/pages/vendors/restaurants \
+  lib/features/products/presentation/pages/vendors/kitchen \
+  lib/features/products/presentation/pages/vendors/shopping_mall \
+  lib/features/products/presentation/pages/product_details/simple \
+  lib/features/products/presentation/pages/product_details/addons \
+  lib/features/products/presentation/pages/product_details/optional \
+  lib/features/products/presentation/pages/product_details/optional_composition \
+  lib/features/products/presentation/pages/states/closed \
+  lib/features/products/presentation/pages/states/discount \
+  lib/features/products/presentation/pages/groups/list \
+  lib/features/products/presentation/pages/discovery/near_you \
+  lib/features/products/presentation/pages/pricing/dynamic_currency \
+  lib/features/orders/presentation/pages/cart \
+  lib/features/orders/presentation/pages/checkout \
+  lib/features/orders/presentation/pages/send_as_gift \
+  lib/features/orders/presentation/pages/group_order \
+  lib/features/orders/presentation/pages/track_order \
+  lib/features/orders/presentation/pages/invoice_request \
+  lib/features/orders/presentation/pages/pickup_or_schedule \
+  lib/features/orders/presentation/pages/payment_and_coupon || true
+
+# Test files we created
+rm_if "${TEST_ROOT}/core/utils/geo_helpers_test.dart"
+rm -rf \
+  test/features/products/unit \
+  test/features/products/widget \
+  test/features/products/integration \
+  test/features/orders/unit \
+  test/features/orders/widget \
+  test/features/orders/integration || true
+
+# Now prune any empty directories left behind
+find lib -type d -empty -delete || true
+find test -type d -empty -delete || true
+
+echo "✅ Teardown complete."
