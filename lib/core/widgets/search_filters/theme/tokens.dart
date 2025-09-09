@@ -31,7 +31,7 @@ class SFTokens {
     final isTab = MediaQuery.of(c).size.width >= tabletBreakpoint;
     return TextStyle(
       fontFamily: kFontFamily,
-      fontSize: isTab ? 12 : 10, // smaller labels
+      fontSize: isTab ? 12 : 14, // smaller labels
       fontWeight: FontWeight.w600,
       color: selected ? Colors.white : text,
     );
@@ -41,7 +41,7 @@ class SFTokens {
     final isTab = MediaQuery.of(c).size.width >= tabletBreakpoint;
     return TextStyle(
       fontFamily: kFontFamily,
-      fontSize: isTab ? 12 : 10,
+      fontSize: isTab ? 14 : 12,
       fontWeight: FontWeight.w500,
       color: textSubtle,
     );

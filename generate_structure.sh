@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
+feature="location"
 LIB_ROOT="lib"
 TEST_ROOT="test"
 

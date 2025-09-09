@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../../../core/widgets/header/home_header.dart';
 import '../../../../../core/widgets/search_filters/search_filter_bar.dart';
+import '../../widgets/grouped_feed.dart';
 import '../collection_menu/parts/collection_menu.dart';
 
 class Dashboard extends StatefulWidget {
@@ -13,8 +13,10 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> {
-  /// Default: show all products until user taps a collection
+  /// Default: show all until a collection is tapped
   String selectedToken = 'all';
+
+  // --- Collections (SVG) -----------------------------------------------------
   late final List<CollectionItem> _demoItems = <CollectionItem>[
     CollectionItem(
       label: 'Restaurant',
@@ -53,22 +55,11 @@ class _DashboardState extends State<Dashboard> {
   ];
 
   late final List<MoreItem> _moreItems = <MoreItem>[
-    MoreItem(
-      label: 'Chinese',
-      assetPath: 'assets/more/chinese.svg',
-      token: 'chinese',
-    ),
-    MoreItem(
-      label: 'Fast food',
-      assetPath: 'assets/more/fastfood.svg',
-      token: 'fast_food',
-    ),
-    MoreItem(
-      label: 'Local food',
-      assetPath: 'assets/more/local.svg',
-      token: 'local_food',
-    ),
+    MoreItem(label: 'Chinese',   assetPath: 'assets/more/chinese.svg', token: 'chinese'),
+    MoreItem(label: 'Fast food', assetPath: 'assets/more/fastfood.svg', token: 'fast_food'),
+    MoreItem(label: 'Local food',assetPath: 'assets/more/local.svg',    token: 'local_food'),
   ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -76,7 +67,7 @@ class _DashboardState extends State<Dashboard> {
       body: SafeArea(
         child: Column(
           children: [
-            // ───────────────── Header
+            // ───────────── Header
             HomeHeaderCompact(
               firstName: 'Daniel', // or null/'' for guest
               address: '20 Kofo Abayomi',
@@ -88,53 +79,46 @@ class _DashboardState extends State<Dashboard> {
               onTapCoupon: () {},
               onTapCart: () {},
               onTapDropdown: (_) => const AddressPickerPage(),
-              // height: 88, // optional override
             ),
             const SizedBox(height: 10),
 
-            // ───────────────── Search + Filter
+            // ───────────── Search + Filter
             SearchFilterBar(
               searchSvgAsset: 'assets/icons/search.svg',
               slidersSvgAsset: 'assets/icons/sliders.svg',
-              // activeFilterCount: 2, // icon-only now; leave commented
               sortSelected: false,
-              priceSelected: true, // paints the "Price" chip black
+              priceSelected: true,
               offersSelected: true,
               ratingsSelected: false,
-              onTapSort: () {}, // open small selector or bottom sheet
+              onTapSort: () {},
               onTapPrice: () {},
               onTapOffers: () {},
               onTapRatings: () {},
-              onResetAll: () {}, // shows Reset chip when provided + selected
+              onResetAll: () {},
             ),
             const SizedBox(height: 10),
 
-            // ───────────────── Page content
+            // ───────────── Content
             Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Collections (3 columns mobile / 4 columns tablet)
-                    // Set loading: true to show the skeleton
-                    CollectionMenu(
+              child: CustomScrollView(
+                slivers: [
+                  // Collections grid
+                  SliverToBoxAdapter(
+                    child: CollectionMenu(
                       items: _demoItems,
                       moreItems: _moreItems,
                       onSelect: (token) {
                         setState(() => selectedToken = token);
-
-                        // TODO: hand token to your loader/filter
-                        // e.g. context.read<FeedCubit>().applyCollection(selectedToken);
+                        // TODO: feed/filter with selectedToken
                       },
-                      // loading: true, // uncomment to display skeleton while fetching
+                      // loading: true, // skeleton
                     ),
+                  ),
 
-                    const SizedBox(height: 16),
-
-                    // Example area to visualize current selection (replace with your feed/list)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  // Token debug readout (remove later)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                       child: Text(
                         'Current token: $selectedToken',
                         style: const TextStyle(
@@ -145,12 +129,14 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ),
                     ),
+                  ),
 
-                    const SizedBox(height: 24),
+                  // Feed sections (products + vendors)
+                  // const GroupedFeedDemo(),
 
-                    // … add additional sections (promos, lists, etc.)
-                  ],
-                ),
+                  // Bottom spacer
+                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                ],
               ),
             ),
           ],
@@ -160,7 +146,7 @@ class _DashboardState extends State<Dashboard> {
   }
 }
 
-/// Minimal placeholder to avoid unresolved reference until you build it.
+/// Minimal placeholder until your real page exists.
 class AddressPickerPage extends StatelessWidget {
   const AddressPickerPage({super.key});
 

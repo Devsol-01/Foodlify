@@ -312,23 +312,31 @@ class _TapScaleState extends State<_TapScale> {
 }
 
 void _pushWithFadeSlide(
-  BuildContext context,
-  WidgetBuilder builder,
-  bool reduceMotion,
-) {
+    BuildContext context,
+    WidgetBuilder builder,
+    bool reduceMotion,
+    ) {
   if (reduceMotion) {
     Navigator.of(context).push(MaterialPageRoute(builder: builder));
     return;
   }
-  Navigator.of(context).push(PageRouteBuilder(
-    pageBuilder: (_, __, ___) => builder(_),
-    transitionDuration: const Duration(milliseconds: 260),
-    transitionsBuilder: (_, anim, __, child) {
-      final fade = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
-      final slide = Tween<Offset>(begin: const Offset(0, .04), end: Offset.zero)
-          .animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic));
-      return FadeTransition(
-          opacity: fade, child: SlideTransition(position: slide, child: child));
-    },
-  ));
+
+  Navigator.of(context).push(
+    PageRouteBuilder(
+      pageBuilder: (routeContext, __, ___) => builder(routeContext),
+      transitionDuration: const Duration(milliseconds: 260),
+      transitionsBuilder: (_, anim, __, child) {
+        final fade = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
+        final slide = Tween<Offset>(
+          begin: const Offset(0, 0.04),
+          end: Offset.zero,
+        ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic));
+
+        return FadeTransition(
+          opacity: fade,
+          child: SlideTransition(position: slide, child: child),
+        );
+      },
+    ),
+  );
 }

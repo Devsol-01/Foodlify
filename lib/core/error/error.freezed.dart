@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,583 +9,346 @@ part of 'error.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
 mixin _$FoodlifyException {
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String message) server,
-    required TResult Function() noInternet,
-    required TResult Function() app,
-    required TResult Function() unknown,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String message)? server,
-    TResult? Function()? noInternet,
-    TResult? Function()? app,
-    TResult? Function()? unknown,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String message)? server,
-    TResult Function()? noInternet,
-    TResult Function()? app,
-    TResult Function()? unknown,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_$FoodlifyExceptionServer value) server,
-    required TResult Function(_$FoodlifyExceptionNoInternet value) noInternet,
-    required TResult Function(_$FoodlifyExceptionApp value) app,
-    required TResult Function(_$FoodlifyExceptionUnknown value) unknown,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$FoodlifyExceptionServer value)? server,
-    TResult? Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult? Function(_$FoodlifyExceptionApp value)? app,
-    TResult? Function(_$FoodlifyExceptionUnknown value)? unknown,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$FoodlifyExceptionServer value)? server,
-    TResult Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult Function(_$FoodlifyExceptionApp value)? app,
-    TResult Function(_$FoodlifyExceptionUnknown value)? unknown,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FoodlifyException);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FoodlifyException()';
+}
+
+
 }
 
 /// @nodoc
-abstract class $FoodlifyExceptionCopyWith<$Res> {
-  factory $FoodlifyExceptionCopyWith(
-          FoodlifyException value, $Res Function(FoodlifyException) then) =
-      _$FoodlifyExceptionCopyWithImpl<$Res, FoodlifyException>;
+class $FoodlifyExceptionCopyWith<$Res>  {
+$FoodlifyExceptionCopyWith(FoodlifyException _, $Res Function(FoodlifyException) __);
 }
 
-/// @nodoc
-class _$FoodlifyExceptionCopyWithImpl<$Res, $Val extends FoodlifyException>
-    implements $FoodlifyExceptionCopyWith<$Res> {
-  _$FoodlifyExceptionCopyWithImpl(this._value, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+/// Adds pattern-matching-related methods to [FoodlifyException].
+extension FoodlifyExceptionPatterns on FoodlifyException {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _$FoodlifyExceptionServer value)?  server,TResult Function( _$FoodlifyExceptionNoInternet value)?  noInternet,TResult Function( _$FoodlifyExceptionApp value)?  app,TResult Function( _$FoodlifyExceptionUnknown value)?  unknown,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _$FoodlifyExceptionServer() when server != null:
+return server(_that);case _$FoodlifyExceptionNoInternet() when noInternet != null:
+return noInternet(_that);case _$FoodlifyExceptionApp() when app != null:
+return app(_that);case _$FoodlifyExceptionUnknown() when unknown != null:
+return unknown(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _$FoodlifyExceptionServer value)  server,required TResult Function( _$FoodlifyExceptionNoInternet value)  noInternet,required TResult Function( _$FoodlifyExceptionApp value)  app,required TResult Function( _$FoodlifyExceptionUnknown value)  unknown,}){
+final _that = this;
+switch (_that) {
+case _$FoodlifyExceptionServer():
+return server(_that);case _$FoodlifyExceptionNoInternet():
+return noInternet(_that);case _$FoodlifyExceptionApp():
+return app(_that);case _$FoodlifyExceptionUnknown():
+return unknown(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _$FoodlifyExceptionServer value)?  server,TResult? Function( _$FoodlifyExceptionNoInternet value)?  noInternet,TResult? Function( _$FoodlifyExceptionApp value)?  app,TResult? Function( _$FoodlifyExceptionUnknown value)?  unknown,}){
+final _that = this;
+switch (_that) {
+case _$FoodlifyExceptionServer() when server != null:
+return server(_that);case _$FoodlifyExceptionNoInternet() when noInternet != null:
+return noInternet(_that);case _$FoodlifyExceptionApp() when app != null:
+return app(_that);case _$FoodlifyExceptionUnknown() when unknown != null:
+return unknown(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  server,TResult Function()?  noInternet,TResult Function()?  app,TResult Function()?  unknown,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _$FoodlifyExceptionServer() when server != null:
+return server(_that.message);case _$FoodlifyExceptionNoInternet() when noInternet != null:
+return noInternet();case _$FoodlifyExceptionApp() when app != null:
+return app();case _$FoodlifyExceptionUnknown() when unknown != null:
+return unknown();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  server,required TResult Function()  noInternet,required TResult Function()  app,required TResult Function()  unknown,}) {final _that = this;
+switch (_that) {
+case _$FoodlifyExceptionServer():
+return server(_that.message);case _$FoodlifyExceptionNoInternet():
+return noInternet();case _$FoodlifyExceptionApp():
+return app();case _$FoodlifyExceptionUnknown():
+return unknown();case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  server,TResult? Function()?  noInternet,TResult? Function()?  app,TResult? Function()?  unknown,}) {final _that = this;
+switch (_that) {
+case _$FoodlifyExceptionServer() when server != null:
+return server(_that.message);case _$FoodlifyExceptionNoInternet() when noInternet != null:
+return noInternet();case _$FoodlifyExceptionApp() when app != null:
+return app();case _$FoodlifyExceptionUnknown() when unknown != null:
+return unknown();case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-abstract class _$$$FoodlifyExceptionServerImplCopyWith<$Res> {
-  factory _$$$FoodlifyExceptionServerImplCopyWith(
-          _$$FoodlifyExceptionServerImpl value,
-          $Res Function(_$$FoodlifyExceptionServerImpl) then) =
-      __$$$FoodlifyExceptionServerImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({String message});
-}
-
-/// @nodoc
-class __$$$FoodlifyExceptionServerImplCopyWithImpl<$Res>
-    extends _$FoodlifyExceptionCopyWithImpl<$Res,
-        _$$FoodlifyExceptionServerImpl>
-    implements _$$$FoodlifyExceptionServerImplCopyWith<$Res> {
-  __$$$FoodlifyExceptionServerImplCopyWithImpl(
-      _$$FoodlifyExceptionServerImpl _value,
-      $Res Function(_$$FoodlifyExceptionServerImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$$FoodlifyExceptionServerImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$$FoodlifyExceptionServerImpl implements _$FoodlifyExceptionServer {
-  const _$$FoodlifyExceptionServerImpl(this.message);
-
-  @override
-  final String message;
-
-  @override
-  String toString() {
-    return 'FoodlifyException.server(message: $message)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$$FoodlifyExceptionServerImpl &&
-            (identical(other.message, message) || other.message == message));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, message);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$$FoodlifyExceptionServerImplCopyWith<_$$FoodlifyExceptionServerImpl>
-      get copyWith => __$$$FoodlifyExceptionServerImplCopyWithImpl<
-          _$$FoodlifyExceptionServerImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String message) server,
-    required TResult Function() noInternet,
-    required TResult Function() app,
-    required TResult Function() unknown,
-  }) {
-    return server(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String message)? server,
-    TResult? Function()? noInternet,
-    TResult? Function()? app,
-    TResult? Function()? unknown,
-  }) {
-    return server?.call(message);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String message)? server,
-    TResult Function()? noInternet,
-    TResult Function()? app,
-    TResult Function()? unknown,
-    required TResult orElse(),
-  }) {
-    if (server != null) {
-      return server(message);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_$FoodlifyExceptionServer value) server,
-    required TResult Function(_$FoodlifyExceptionNoInternet value) noInternet,
-    required TResult Function(_$FoodlifyExceptionApp value) app,
-    required TResult Function(_$FoodlifyExceptionUnknown value) unknown,
-  }) {
-    return server(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$FoodlifyExceptionServer value)? server,
-    TResult? Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult? Function(_$FoodlifyExceptionApp value)? app,
-    TResult? Function(_$FoodlifyExceptionUnknown value)? unknown,
-  }) {
-    return server?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$FoodlifyExceptionServer value)? server,
-    TResult Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult Function(_$FoodlifyExceptionApp value)? app,
-    TResult Function(_$FoodlifyExceptionUnknown value)? unknown,
-    required TResult orElse(),
-  }) {
-    if (server != null) {
-      return server(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _$FoodlifyExceptionServer implements FoodlifyException {
-  const factory _$FoodlifyExceptionServer(final String message) =
-      _$$FoodlifyExceptionServerImpl;
-
-  String get message;
-  @JsonKey(ignore: true)
-  _$$$FoodlifyExceptionServerImplCopyWith<_$$FoodlifyExceptionServerImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$$FoodlifyExceptionNoInternetImplCopyWith<$Res> {
-  factory _$$$FoodlifyExceptionNoInternetImplCopyWith(
-          _$$FoodlifyExceptionNoInternetImpl value,
-          $Res Function(_$$FoodlifyExceptionNoInternetImpl) then) =
-      __$$$FoodlifyExceptionNoInternetImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$$FoodlifyExceptionNoInternetImplCopyWithImpl<$Res>
-    extends _$FoodlifyExceptionCopyWithImpl<$Res,
-        _$$FoodlifyExceptionNoInternetImpl>
-    implements _$$$FoodlifyExceptionNoInternetImplCopyWith<$Res> {
-  __$$$FoodlifyExceptionNoInternetImplCopyWithImpl(
-      _$$FoodlifyExceptionNoInternetImpl _value,
-      $Res Function(_$$FoodlifyExceptionNoInternetImpl) _then)
-      : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$$FoodlifyExceptionNoInternetImpl
-    implements _$FoodlifyExceptionNoInternet {
-  const _$$FoodlifyExceptionNoInternetImpl();
 
-  @override
-  String toString() {
-    return 'FoodlifyException.noInternet()';
-  }
+class _$FoodlifyExceptionServer implements FoodlifyException {
+  const _$FoodlifyExceptionServer(this.message);
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$$FoodlifyExceptionNoInternetImpl);
-  }
+ final  String message;
 
-  @override
-  int get hashCode => runtimeType.hashCode;
+/// Create a copy of FoodlifyException
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$$FoodlifyExceptionServerCopyWith<_$FoodlifyExceptionServer> get copyWith => __$$FoodlifyExceptionServerCopyWithImpl<_$FoodlifyExceptionServer>(this, _$identity);
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String message) server,
-    required TResult Function() noInternet,
-    required TResult Function() app,
-    required TResult Function() unknown,
-  }) {
-    return noInternet();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String message)? server,
-    TResult? Function()? noInternet,
-    TResult? Function()? app,
-    TResult? Function()? unknown,
-  }) {
-    return noInternet?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String message)? server,
-    TResult Function()? noInternet,
-    TResult Function()? app,
-    TResult Function()? unknown,
-    required TResult orElse(),
-  }) {
-    if (noInternet != null) {
-      return noInternet();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_$FoodlifyExceptionServer value) server,
-    required TResult Function(_$FoodlifyExceptionNoInternet value) noInternet,
-    required TResult Function(_$FoodlifyExceptionApp value) app,
-    required TResult Function(_$FoodlifyExceptionUnknown value) unknown,
-  }) {
-    return noInternet(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$FoodlifyExceptionServer value)? server,
-    TResult? Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult? Function(_$FoodlifyExceptionApp value)? app,
-    TResult? Function(_$FoodlifyExceptionUnknown value)? unknown,
-  }) {
-    return noInternet?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$FoodlifyExceptionServer value)? server,
-    TResult Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult Function(_$FoodlifyExceptionApp value)? app,
-    TResult Function(_$FoodlifyExceptionUnknown value)? unknown,
-    required TResult orElse(),
-  }) {
-    if (noInternet != null) {
-      return noInternet(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$FoodlifyExceptionServer&&(identical(other.message, message) || other.message == message));
 }
 
-abstract class _$FoodlifyExceptionNoInternet implements FoodlifyException {
-  const factory _$FoodlifyExceptionNoInternet() =
-      _$$FoodlifyExceptionNoInternetImpl;
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'FoodlifyException.server(message: $message)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$$FoodlifyExceptionAppImplCopyWith<$Res> {
-  factory _$$$FoodlifyExceptionAppImplCopyWith(
-          _$$FoodlifyExceptionAppImpl value,
-          $Res Function(_$$FoodlifyExceptionAppImpl) then) =
-      __$$$FoodlifyExceptionAppImplCopyWithImpl<$Res>;
+abstract mixin class _$$FoodlifyExceptionServerCopyWith<$Res> implements $FoodlifyExceptionCopyWith<$Res> {
+  factory _$$FoodlifyExceptionServerCopyWith(_$FoodlifyExceptionServer value, $Res Function(_$FoodlifyExceptionServer) _then) = __$$FoodlifyExceptionServerCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$$FoodlifyExceptionServerCopyWithImpl<$Res>
+    implements _$$FoodlifyExceptionServerCopyWith<$Res> {
+  __$$FoodlifyExceptionServerCopyWithImpl(this._self, this._then);
+
+  final _$FoodlifyExceptionServer _self;
+  final $Res Function(_$FoodlifyExceptionServer) _then;
+
+/// Create a copy of FoodlifyException
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_$FoodlifyExceptionServer(
+null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
 
-/// @nodoc
-class __$$$FoodlifyExceptionAppImplCopyWithImpl<$Res>
-    extends _$FoodlifyExceptionCopyWithImpl<$Res, _$$FoodlifyExceptionAppImpl>
-    implements _$$$FoodlifyExceptionAppImplCopyWith<$Res> {
-  __$$$FoodlifyExceptionAppImplCopyWithImpl(_$$FoodlifyExceptionAppImpl _value,
-      $Res Function(_$$FoodlifyExceptionAppImpl) _then)
-      : super(_value, _then);
+
 }
 
 /// @nodoc
 
-class _$$FoodlifyExceptionAppImpl implements _$FoodlifyExceptionApp {
-  const _$$FoodlifyExceptionAppImpl();
 
-  @override
-  String toString() {
-    return 'FoodlifyException.app()';
-  }
+class _$FoodlifyExceptionNoInternet implements FoodlifyException {
+  const _$FoodlifyExceptionNoInternet();
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$$FoodlifyExceptionAppImpl);
-  }
 
-  @override
-  int get hashCode => runtimeType.hashCode;
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String message) server,
-    required TResult Function() noInternet,
-    required TResult Function() app,
-    required TResult Function() unknown,
-  }) {
-    return app();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String message)? server,
-    TResult? Function()? noInternet,
-    TResult? Function()? app,
-    TResult? Function()? unknown,
-  }) {
-    return app?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String message)? server,
-    TResult Function()? noInternet,
-    TResult Function()? app,
-    TResult Function()? unknown,
-    required TResult orElse(),
-  }) {
-    if (app != null) {
-      return app();
-    }
-    return orElse();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_$FoodlifyExceptionServer value) server,
-    required TResult Function(_$FoodlifyExceptionNoInternet value) noInternet,
-    required TResult Function(_$FoodlifyExceptionApp value) app,
-    required TResult Function(_$FoodlifyExceptionUnknown value) unknown,
-  }) {
-    return app(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$FoodlifyExceptionServer value)? server,
-    TResult? Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult? Function(_$FoodlifyExceptionApp value)? app,
-    TResult? Function(_$FoodlifyExceptionUnknown value)? unknown,
-  }) {
-    return app?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$FoodlifyExceptionServer value)? server,
-    TResult Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult Function(_$FoodlifyExceptionApp value)? app,
-    TResult Function(_$FoodlifyExceptionUnknown value)? unknown,
-    required TResult orElse(),
-  }) {
-    if (app != null) {
-      return app(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$FoodlifyExceptionNoInternet);
 }
 
-abstract class _$FoodlifyExceptionApp implements FoodlifyException {
-  const factory _$FoodlifyExceptionApp() = _$$FoodlifyExceptionAppImpl;
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FoodlifyException.noInternet()';
 }
 
-/// @nodoc
-abstract class _$$$FoodlifyExceptionUnknownImplCopyWith<$Res> {
-  factory _$$$FoodlifyExceptionUnknownImplCopyWith(
-          _$$FoodlifyExceptionUnknownImpl value,
-          $Res Function(_$$FoodlifyExceptionUnknownImpl) then) =
-      __$$$FoodlifyExceptionUnknownImplCopyWithImpl<$Res>;
+
 }
 
-/// @nodoc
-class __$$$FoodlifyExceptionUnknownImplCopyWithImpl<$Res>
-    extends _$FoodlifyExceptionCopyWithImpl<$Res,
-        _$$FoodlifyExceptionUnknownImpl>
-    implements _$$$FoodlifyExceptionUnknownImplCopyWith<$Res> {
-  __$$$FoodlifyExceptionUnknownImplCopyWithImpl(
-      _$$FoodlifyExceptionUnknownImpl _value,
-      $Res Function(_$$FoodlifyExceptionUnknownImpl) _then)
-      : super(_value, _then);
-}
+
+
 
 /// @nodoc
 
-class _$$FoodlifyExceptionUnknownImpl implements _$FoodlifyExceptionUnknown {
-  const _$$FoodlifyExceptionUnknownImpl();
 
-  @override
-  String toString() {
-    return 'FoodlifyException.unknown()';
-  }
+class _$FoodlifyExceptionApp implements FoodlifyException {
+  const _$FoodlifyExceptionApp();
+  
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$$FoodlifyExceptionUnknownImpl);
-  }
 
-  @override
-  int get hashCode => runtimeType.hashCode;
 
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String message) server,
-    required TResult Function() noInternet,
-    required TResult Function() app,
-    required TResult Function() unknown,
-  }) {
-    return unknown();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String message)? server,
-    TResult? Function()? noInternet,
-    TResult? Function()? app,
-    TResult? Function()? unknown,
-  }) {
-    return unknown?.call();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String message)? server,
-    TResult Function()? noInternet,
-    TResult Function()? app,
-    TResult Function()? unknown,
-    required TResult orElse(),
-  }) {
-    if (unknown != null) {
-      return unknown();
-    }
-    return orElse();
-  }
 
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_$FoodlifyExceptionServer value) server,
-    required TResult Function(_$FoodlifyExceptionNoInternet value) noInternet,
-    required TResult Function(_$FoodlifyExceptionApp value) app,
-    required TResult Function(_$FoodlifyExceptionUnknown value) unknown,
-  }) {
-    return unknown(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$FoodlifyExceptionServer value)? server,
-    TResult? Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult? Function(_$FoodlifyExceptionApp value)? app,
-    TResult? Function(_$FoodlifyExceptionUnknown value)? unknown,
-  }) {
-    return unknown?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$FoodlifyExceptionServer value)? server,
-    TResult Function(_$FoodlifyExceptionNoInternet value)? noInternet,
-    TResult Function(_$FoodlifyExceptionApp value)? app,
-    TResult Function(_$FoodlifyExceptionUnknown value)? unknown,
-    required TResult orElse(),
-  }) {
-    if (unknown != null) {
-      return unknown(this);
-    }
-    return orElse();
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$FoodlifyExceptionApp);
 }
 
-abstract class _$FoodlifyExceptionUnknown implements FoodlifyException {
-  const factory _$FoodlifyExceptionUnknown() = _$$FoodlifyExceptionUnknownImpl;
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FoodlifyException.app()';
 }
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _$FoodlifyExceptionUnknown implements FoodlifyException {
+  const _$FoodlifyExceptionUnknown();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$FoodlifyExceptionUnknown);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FoodlifyException.unknown()';
+}
+
+
+}
+
+
+
+
+// dart format on
