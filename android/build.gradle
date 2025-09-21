@@ -26,7 +26,7 @@ subprojects {
     // add this line for onesignal_flutter to work in android device
     afterEvaluate {
         android {
-            compileSdkVersion 34
+            compileSdkVersion 35
         }
     }
 }

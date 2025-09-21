@@ -11,7 +11,7 @@ class PersonalizedScreen extends StatefulWidget {
 }
 
 class _PersonalizedScreenState extends State<PersonalizedScreen> {
-  final List<String> _descriptions = [
+  final List<String> _descriptions = const [
     'Family',
     'Individual',
     'Student',
@@ -20,71 +20,78 @@ class _PersonalizedScreenState extends State<PersonalizedScreen> {
     'Health Conscious',
   ];
 
-  final List<String> _goals = [
+  final List<String> _goals = const [
     'Order food',
     'Foodlify AI',
     'Grocery Shopping',
     'Get medicine',
     'Look up new vendors',
     'Order food for a friend',
-    'Discounts'
+    'Bulk',
   ];
 
   final Set<String> _selectedDescriptions = {};
   final Set<String> _selectedGoals = {};
 
-  Widget _buildChip(String label, bool selected, VoidCallback onTap) {
-    return GestureDetector(
+  Widget _chip(String label, bool selected, VoidCallback onTap) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(32),
       onTap: onTap,
       child: Chip(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         label: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               label,
               style: TextStyle(
-                color: selected ? Colors.white : blackColor,
                 fontFamily: kFontFamily,
+                color: selected ? Colors.white : blackColor,
+                fontWeight: FontWeight.w500,
               ),
             ),
-            if (selected)
-              const Padding(
-                padding: EdgeInsets.only(left: 4.0),
-                child: Icon(Icons.close, size: 16, color: Colors.white),
-              ),
+            if (selected) ...[
+              const SizedBox(width: 6),
+              const Icon(Icons.close, size: 16, color: Colors.white),
+            ],
           ],
         ),
         backgroundColor: selected ? blackColor : Colors.white,
         shape: StadiumBorder(
-          side: BorderSide(color: selected ? blackColor : Colors.grey.shade300),
+          side: BorderSide(
+            color: selected ? blackColor : Colors.grey.shade300,
+            width: 1,
+          ),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       ),
     );
   }
 
-  Widget _buildChipSection(String title, List<String> items, Set<String> selectedSet) {
+  Widget _chipSection(String title, List<String> items, Set<String> selected) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title,
-            style: const TextStyle(
-              fontFamily: kFontFamily,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-            )),
-        const SizedBox(height: 10),
+        Text(
+          title,
+          style: const TextStyle(
+            fontFamily: kFontFamily,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: blackColor,
+          ),
+        ),
+        const SizedBox(height: 12),
         Wrap(
           spacing: 10,
           runSpacing: 10,
           children: items.map((item) {
-            final selected = selectedSet.contains(item);
-            return _buildChip(item, selected, () {
+            final isSelected = selected.contains(item);
+            return _chip(item, isSelected, () {
               setState(() {
-                if (selected) {
-                  selectedSet.remove(item);
+                if (isSelected) {
+                  selected.remove(item);
                 } else {
-                  selectedSet.add(item);
+                  selected.add(item);
                 }
               });
             });
@@ -98,44 +105,67 @@ class _PersonalizedScreenState extends State<PersonalizedScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Personalize your experience',
-            style: TextStyle(
-              fontFamily: kFontFamily,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            )),
-        leading: const BackButton(color: Colors.black),
+        title: const Text(
+          'Personalize your experience',
+          style: TextStyle(
+            fontFamily: kFontFamily,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: blackColor,
+          ),
+        ),
+        // leading: const BackButton(color: blackColor),
         backgroundColor: Colors.transparent,
+        automaticallyImplyLeading: false,
         elevation: 0,
+        // centerTitle: false,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildChipSection('What best describes you?', _descriptions, _selectedDescriptions),
-            const SizedBox(height: 30),
-            _buildChipSection('What will you be using Foodlify for?', _goals, _selectedGoals),
-            const Spacer(),
-            ElevatedButton(
-              onPressed: () {
-                // Next step
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const SetLocationScreen()),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primaryColor,
-                minimumSize: const Size.fromHeight(48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+
+      // Main scrollable content with safe insets
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _chipSection('What best describes you?', _descriptions, _selectedDescriptions),
+              const SizedBox(height: 28),
+              _chipSection('What will you be using Foodlify for?', _goals, _selectedGoals),
+
+              // Extra space so the last chips don't hide behind bottom bar when scrolling
+              const SizedBox(height: 100),
+            ],
+          ),
+        ),
+      ),
+
+      // Fixed bottom CTA with breathing room above the home indicator
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+        child: SizedBox(
+          height: 56,
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SetLocationScreen()),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: primaryColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
               ),
-              child: const Text(
-                'Continue',
-                style: TextStyle(color: Colors.white, fontFamily: kFontFamily),
+              elevation: 0,
+              textStyle: const TextStyle(
+                fontFamily: kFontFamily,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
               ),
             ),
-          ],
+            child: const Text('Continue', style: TextStyle(color: Colors.white)),
+          ),
         ),
       ),
     );

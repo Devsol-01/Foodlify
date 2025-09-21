@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // class FoodlieColors {
-const primaryColor = Color(0xFFFF7F50);
+const primaryColor = Color(0xFFFF6226);
 const disabledColor1 = Color(0xffE3E3E4);
 // const secondaryPrimaryColor = Color(0xFFFF6600);
 const primaryColorLight = Color(0xFFFEDBCF);
@@ -34,3 +34,11 @@ const lightBlue = Color(0xFFDEE8FD);
 const red = Colors.red;
 const error = Color(0xffBA1A1A);
 const errorLight = Color(0xffFFDAD6);
+const couponColor = Color(0xFFF6A704);
+const kBG = Color(0xFFF7F7FF);
+const kText = Color(0xFF222222);
+const kSub = Color(0xFF878787);
+const kFont = 'Satoshi'; // set in pubspec
+
+TextStyle sat(double s, {FontWeight w = FontWeight.w500, Color c = kText}) =>
+    TextStyle(fontFamily: kFont, fontSize: s, fontWeight: w, color: c);

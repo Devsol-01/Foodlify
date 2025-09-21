@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodlify/core/constants/colors.dart';
 
 import '../../../../../core/widgets/header/home_header.dart';
 import '../../../../../core/widgets/search_filters/search_filter_bar.dart';
@@ -25,13 +26,13 @@ class _DashboardState extends State<Dashboard> {
       token: 'restaurant',
     ),
     CollectionItem(
-      label: 'Grocery',
+      label: 'Groceries',
       assetPath: 'assets/icons/grocery.svg',
       background: const Color(0xFFFBE7DB),
       token: 'grocery',
     ),
     CollectionItem(
-      label: 'Pharmacy',
+      label: 'Pharmacies',
       assetPath: 'assets/icons/pharmacy.svg',
       background: const Color(0xFFE9F3FF),
       token: 'pharmacy',
@@ -64,83 +65,82 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F7FF),
-      body: SafeArea(
-        child: Column(
-          children: [
-            // ───────────── Header
-            HomeHeaderCompact(
-              firstName: 'Daniel', // or null/'' for guest
-              address: '20 Kofo Abayomi',
-              locationSvgAsset: 'assets/icons/location_pin.svg',
-              couponSvgAsset: 'assets/icons/coupon.svg',
-              bagSvgAsset: 'assets/icons/bag_header.svg',
-              couponCount: 12, // shows 9+
-              cartCount: 2,
-              onTapCoupon: () {},
-              onTapCart: () {},
-              onTapDropdown: (_) => const AddressPickerPage(),
-            ),
-            const SizedBox(height: 10),
+      body: Column(
+        children: [
+          Container(height: 50, color: whiteColor,),
+          // ───────────── Header
+          HomeHeaderCompact(
+            firstName: 'Daniel', // or null/'' for guest
+            address: '20 Kofo Abayomi',
+            locationSvgAsset: 'assets/icons/location_pin.svg',
+            couponSvgAsset: 'assets/icons/coupon.svg',
+            bagSvgAsset: 'assets/icons/bag_header.svg',
+            couponCount: 12, // shows 9+
+            cartCount: 2,
+            onTapCoupon: () {},
+            onTapCart: () {},
+            onTapDropdown: (_) => const AddressPickerPage(),
+          ),
+          const SizedBox(height: 10),
 
-            // ───────────── Search + Filter
-            SearchFilterBar(
-              searchSvgAsset: 'assets/icons/search.svg',
-              slidersSvgAsset: 'assets/icons/sliders.svg',
-              sortSelected: false,
-              priceSelected: true,
-              offersSelected: true,
-              ratingsSelected: false,
-              onTapSort: () {},
-              onTapPrice: () {},
-              onTapOffers: () {},
-              onTapRatings: () {},
-              onResetAll: () {},
-            ),
-            const SizedBox(height: 10),
+          // ───────────── Search + Filter
+          SearchFilterBar(
+            searchSvgAsset: 'assets/icons/search.svg',
+            slidersSvgAsset: 'assets/icons/sliders.svg',
+            sortSelected: false,
+            priceSelected: true,
+            offersSelected: true,
+            ratingsSelected: false,
+            onTapSort: () {},
+            onTapPrice: () {},
+            onTapOffers: () {},
+            onTapRatings: () {},
+            onResetAll: () {},
+          ),
+          const SizedBox(height: 10),
 
-            // ───────────── Content
-            Expanded(
-              child: CustomScrollView(
-                slivers: [
-                  // Collections grid
-                  SliverToBoxAdapter(
-                    child: CollectionMenu(
-                      items: _demoItems,
-                      moreItems: _moreItems,
-                      onSelect: (token) {
-                        setState(() => selectedToken = token);
-                        // TODO: feed/filter with selectedToken
-                      },
-                      // loading: true, // skeleton
-                    ),
+          // ───────────── Content
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                // Collections grid
+                SliverToBoxAdapter(
+                  child: CollectionMenu(
+                    items: _demoItems,
+                    moreItems: _moreItems,
+                    onSelect: (token) {
+                      setState(() => selectedToken = token);
+                      // TODO: feed/filter with selectedToken
+                    },
+                    // loading: true, // skeleton
                   ),
+                ),
 
-                  // Token debug readout (remove later)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                      child: Text(
-                        'Current token: $selectedToken',
-                        style: const TextStyle(
-                          fontFamily: 'Satoshi',
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF4C4C4C),
-                        ),
+                // Token debug readout (remove later)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                    child: Text(
+                      'Current token: $selectedToken',
+                      style: const TextStyle(
+                        fontFamily: 'Satoshi',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF4C4C4C),
                       ),
                     ),
                   ),
+                ),
 
-                  // Feed sections (products + vendors)
-                  // const GroupedFeedDemo(),
+                // Feed sections (products + vendors)
+                // const GroupedFeedDemo(),
 
-                  // Bottom spacer
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                ],
-              ),
+                // Bottom spacer
+                const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

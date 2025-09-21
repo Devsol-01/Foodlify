@@ -1,274 +1,296 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:foodlify/core/constants/colors.dart';
-import 'package:foodlify/core/constants/foodlify_style.dart';
-import 'package:foodlify/features/auth/presentation/pages/getstarted/register_account.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
 
-import '../../../../../core/helpers/animations/foodlify_animation.dart';
-import '../../../../../core/helpers/country_code_widget.dart';
-import '../../../../../core/models/country_code.dart';
-import '../login/login_screen.dart';
+import '../../../../../core/constants/colors.dart';          // primaryColor, whiteColor, sat(), kText, kSub
+import '../../../../../core/constants/foodlify_style.dart';  // kFontFamily
+import '../../../../../core/models/country_code.dart' as cc; // alias to avoid Country type clash
+import '../getstarted/otp_screen.dart';
 
-
-
-class GetStarted extends StatefulWidget {
-  const GetStarted({super.key});
-
+class AuthScreen extends StatefulWidget {
+  const AuthScreen({super.key});
   @override
-  State<GetStarted> createState() => _GetStartedState();
+  State<AuthScreen> createState() => _AuthScreenState();
 }
 
-class _GetStartedState extends State<GetStarted> with SingleTickerProviderStateMixin {
-  bool usePhone = true;
+class _AuthScreenState extends State<AuthScreen> {
+  bool useEmail = true;
 
-  final _emailController = TextEditingController();
-  final _phoneController = TextEditingController();
+  final _email = TextEditingController();
+  final _phone = TextEditingController();
 
-  late AnimationController _animController;
-  late Animation<Offset> _slideAnimation;
-  late Animation<double> _fadeAnimation;
+  late cc.Country _selected;
 
   @override
   void initState() {
     super.initState();
-    _animController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 500),
-    );
-    _slideAnimation = Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
-    _fadeAnimation = Tween<double>(begin: 0, end: 1)
-        .animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
-    _animController.forward();
+    _selected = cc.countries.first; // default
   }
 
   @override
   void dispose() {
-    _animController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
+    _email.dispose();
+    _phone.dispose();
     super.dispose();
   }
 
+  double _scale(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    return (w / 390).clamp(0.85, 1.25);
+  }
+
+  double _cap(double v, double s) => v * s;
+
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
+    final s = _scale(context);
+
+    // header image metrics
+    final headerH = _cap(240, s);
+    final badgeSize = _cap(112, s);
+    final badgeOverlap = badgeSize / 2;
+
+    // input visuals
+    final inputFill = Colors.white;
+    final inputHint = Colors.black.withOpacity(.35);
+    final inputText = const TextStyle(fontFamily: kFontFamily, fontSize: 15);
+    final outline = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(_cap(14, s)),
+      borderSide: const BorderSide(color: Colors.black12),
+    );
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
-      body: AnimatedScreenWrapper(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        top: true,
+        bottom: false,
         child: Stack(
           children: [
-            Positioned.fill(
-              child: SvgPicture.asset(
-                'assets/svgs/background.svg',
-                fit: BoxFit.cover, // Ensure the background covers the entire screen without distortion
+            // 1) top background
+            Positioned(
+              top: 0, left: 0, right: 0, height: headerH,
+              child: Image.asset(
+                'assets/images/background.png',
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                filterQuality: FilterQuality.high,
               ),
             ),
-            SafeArea(
-              child: FadeTransition(
-                opacity: _fadeAnimation,
-                child: SlideTransition(
-                  position: _slideAnimation,
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
 
-                          ],
-                        ),
-                      ),
-                      Center(
+            // 2) white sheet
+            Positioned.fill(
+              top: headerH - badgeOverlap,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                child: Container(
+                  color: Colors.white,
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.fromLTRB(
+                      _cap(24, s),
+                      _cap(badgeOverlap + 20, s),
+                      _cap(24, s),
+                      _cap(24, s),
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 560),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Image.asset('assets/images/foodlify.jpg', height: 60),
-                            Text('Foodlify', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: kFontFamily, color: primaryColor,),),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
-                      Expanded(
-                        flex: 15,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+                            // Title
+                            Text(
+                              "Let’s Get Started",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: kFontFamily,
+                                fontSize: _cap(20, s),
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black,
+                              ),
                             ),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  const Text(
-                                    'Welcome to Foodlify!',
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: kFontFamily,
-                                      color: Colors.black,
-                                    ),
+                            SizedBox(height: _cap(8, s)),
+                            Text(
+                              'Order meals, pick up prescriptions, and shop\n'
+                                  'groceries or household essentials—all with ease.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: kFontFamily,
+                                fontSize: _cap(14, s),
+                                height: 1.45,
+                                color: Colors.black.withOpacity(0.75),
+                              ),
+                            ),
+                            SizedBox(height: _cap(20, s)),
+
+                            // ─── TOP INPUT (switches Email <-> Phone)
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 200),
+                              switchInCurve: Curves.easeOut,
+                              switchOutCurve: Curves.easeIn,
+                              child: useEmail
+                                  ? _EmailField(
+                                key: const ValueKey('emailField'),
+                                controller: _email,
+                                s: s,
+                                inputFill: inputFill,
+                                hintColor: inputHint,
+                                outline: outline,
+                                inputText: inputText,
+                              )
+                                  : CountryDropdownPhoneField(
+                                key: const ValueKey('phoneField'),
+                                controller: _phone,
+                                initialCountry: _selected,
+                                onCountryChanged: (c) {
+                                  setState(() => _selected = c);
+                                },
+                                scale: s,
+                                inputFill: inputFill,
+                                hintColor: inputHint,
+                                outline: outline,
+                                inputText: inputText,
+                              ),
+                            ),
+
+                            SizedBox(height: _cap(16, s)),
+
+                            // ─── Primary CTA (text depends on mode)
+                            SizedBox(
+                              width: double.infinity,
+                              height: _cap(56, s),
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (_) => const VerifyOtpScreen()),
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: primaryColor,
+                                  foregroundColor: Colors.white,
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(_cap(14, s)),
                                   ),
-                                  const SizedBox(height: 8),
-                                  const Text(
-                                    'Simplify your household shopping with Foodlify. Just a few details to get started!',
+                                  textStyle: TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: _cap(16, s),
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                child: Text(
+                                  useEmail ? 'Continue with Email' : 'Continue with Mobile',
+                                  style: const TextStyle(
+                                    fontFamily: kFontFamily,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            SizedBox(height: _cap(16, s)),
+
+                            // ─── Or divider
+                            Row(
+                              children: [
+                                const Expanded(child: Divider(color: Colors.black12)),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: _cap(10, s)),
+                                  child: Text(
+                                    'Or',
                                     style: TextStyle(
-                                      fontSize: 14,
-                                      height: 1.5,
                                       fontFamily: kFontFamily,
+                                      fontSize: _cap(13, s),
                                       color: Colors.black87,
                                     ),
                                   ),
-                                  const SizedBox(height: 16),
-                                  usePhone
-                                      ? CustomPhoneInput(controller: _phoneController)
-                                      : _EmailInput(controller: _emailController),
-                                  const SizedBox(height: 10),
-                                  ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(builder: (context) => const CreateAccount()),
-                                      );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: primaryColor,
-                                      padding: const EdgeInsets.symmetric(vertical: 13),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      usePhone ? 'Sign up with Phone number' : 'Sign up with Email address',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontFamily: kFontFamily,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const Text(
-                                        'Already have an account?',
-                                        style: TextStyle(fontSize: 13, fontFamily: kFontFamily),
-                                      ),
-                                      TextButton(
-                                        onPressed: () {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(builder: (context) => const LoginScreen()),
-                                          );
-                                        },
-                                        child: const Text(
-                                          'Login',
-                                          style: TextStyle(color: primaryColor, fontSize: 13),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 6),
-                                  const Row(
-                                    children: [
-                                      Expanded(child: Divider(color: Colors.black12)),
-                                      Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 8.0),
-                                        child: Text(
-                                          'Or',
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            color: Colors.black87,
-                                            fontFamily: kFontFamily,
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(child: Divider(color: Colors.black12)),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-                                  OutlinedButton(
-                                    onPressed: () => setState(() => usePhone = !usePhone),
-                                    style: OutlinedButton.styleFrom(
-                                      backgroundColor: Colors.white,
-                                      padding: const EdgeInsets.symmetric(vertical: 14),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      usePhone ? 'Sign up with Email address' : 'Sign up with Phone number',
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        color: Colors.black87,
-                                        fontFamily: kFontFamily,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  const _SocialButtons(),
-                                  TextButton(
-                                    onPressed: () {},
-                                    child: const Text(
-                                      'Continue as a Guest',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: blackColor,
-                                        fontFamily: kFontFamily,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
+                                ),
+                                const Expanded(child: Divider(color: Colors.black12)),
+                              ],
+                            ),
+                            SizedBox(height: _cap(14, s)),
 
-                                  Center(
-                                    child: Text.rich(
-                                      TextSpan(
-                                        text: 'By signing up, you agree you have read ',
-                                        style: const TextStyle(fontSize: 12, fontFamily: kFontFamily, color: Colors.black),
-                                        children: [
-                                          TextSpan(
-                                            text: 'Terms & Condition ',
-                                            style: const TextStyle(color: primaryColor, fontWeight: FontWeight.w600),
-                                            recognizer: TapGestureRecognizer()
-                                              ..onTap = () {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(builder: (_) => const TermsScreen()),
-                                                );
-                                              },
-                                          ),
-                                          const TextSpan(text: 'and '),
-                                          TextSpan(
-                                            text: 'Privacy Policy',
-                                            style: const TextStyle(color: primaryColor, fontWeight: FontWeight.w600),
-                                            recognizer: TapGestureRecognizer()
-                                              ..onTap = () {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(builder: (_) => const PrivacyScreen()),
-                                                );
-                                              },
-                                          ),
-                                        ],
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
+                            // ─── Secondary switcher button (toggles the top input)
+                            _SocialButton(
+                              label: useEmail ? 'Continue with Mobile' : 'Continue with Email',
+                              asset: useEmail ? 'assets/svgs/phone.svg' : 'assets/svgs/mail.svg',
+                              s: s,
+                              onPressed: () => setState(() => useEmail = !useEmail),
+                            ),
+                            SizedBox(height: _cap(12, s)),
+
+                            // Google
+                            _SocialButton(
+                              label: 'Continue with Google',
+                              asset: 'assets/svgs/google_icon.svg',
+                              s: s,
+                              onPressed: () {},
+                            ),
+                            SizedBox(height: _cap(12, s)),
+
+                            // Apple
+                            _SocialButton(
+                              label: 'Continue with Apple',
+                              asset: 'assets/svgs/apple_icon.svg',
+                              s: s,
+                              onPressed: () {},
+                            ),
+
+                            SizedBox(height: _cap(18, s)),
+
+                            // Terms
+                            Text.rich(
+                              TextSpan(
+                                text:
+                                'By tapping “Continue” with Email, Mobile, Google, Apple, you agree you have read ',
+                                style: TextStyle(
+                                  fontFamily: kFontFamily,
+                                  fontSize: _cap(12, s),
+                                  color: Colors.black.withOpacity(0.85),
+                                ),
+                                children: const [
+                                  TextSpan(
+                                    text: 'Terms & Condition',
+                                    style: TextStyle(color: primaryColor, fontWeight: FontWeight.w700),
+                                  ),
+                                  TextSpan(text: ' and '),
+                                  TextSpan(
+                                    text: 'Privacy Policy',
+                                    style: TextStyle(color: primaryColor, fontWeight: FontWeight.w700),
                                   ),
                                 ],
                               ),
+                              textAlign: TextAlign.center,
                             ),
-                          ),
+                          ],
                         ),
-                      )
-                    ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // 3) logo badge
+            Positioned(
+              top: headerH - badgeSize,
+              left: 0, right: 0,
+              child: Center(
+                child: Container(
+                  width: badgeSize,
+                  height: badgeSize,
+                  decoration: const BoxDecoration(
+                    color: primaryColor,
+                    shape: BoxShape.circle,
+                    boxShadow: [BoxShadow(color: Color(0x26F58726), blurRadius: 24, spreadRadius: 4, offset: Offset(0, 10))],
+                  ),
+                  child: Center(
+                    child: Image.asset(
+                      'assets/images/logo.png',
+                      width: _cap(60, s),
+                      height: _cap(60, s),
+                      filterQuality: FilterQuality.high,
+                    ),
                   ),
                 ),
               ),
@@ -280,189 +302,324 @@ class _GetStartedState extends State<GetStarted> with SingleTickerProviderStateM
   }
 }
 
-class _PhoneInput extends StatelessWidget {
+/// ───────────────── Sub-widgets ─────────────────
+
+class _EmailField extends StatelessWidget {
   final TextEditingController controller;
-  const _PhoneInput({required this.controller});
+  final double s;
+  final Color inputFill;
+  final Color hintColor;
+  final OutlineInputBorder outline;
+  final TextStyle inputText;
+
+  const _EmailField({
+    super.key,
+    required this.controller,
+    required this.s,
+    required this.inputFill,
+    required this.hintColor,
+    required this.outline,
+    required this.inputText,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Phone number',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            fontFamily: kFontFamily,
-            color: Colors.black,
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.emailAddress,
+      cursorColor: Colors.black,
+      style: inputText.copyWith(fontSize: 15 * s),
+      decoration: InputDecoration(
+        hintText: 'Label@email.com',
+        hintStyle: TextStyle(color: hintColor, fontFamily: kFontFamily, fontSize: 14 * s),
+        filled: true,
+        fillColor: inputFill,
+        isDense: true,
+        contentPadding: EdgeInsets.symmetric(horizontal: 12 * s, vertical: 14 * s),
+        prefixIcon: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12 * s),
+          child: SvgPicture.asset(
+            'assets/svgs/mail.svg',
+            width: 18 * s,
+            height: 18 * s,
+            colorFilter: const ColorFilter.mode(Colors.black54, BlendMode.srcIn),
           ),
         ),
-        const SizedBox(height: 6),
-        IntlPhoneField(
-          controller: controller,
-          initialCountryCode: 'NG',
-          dropdownTextStyle: const TextStyle(
-            fontSize: 14,
-            fontFamily: kFontFamily,
-            color: blackColor,
-            fontWeight: FontWeight.w500,
-          ),
-          disableLengthCheck: true,
-          decoration: InputDecoration(
-            hintText: '9076123455',
-            hintStyle: TextStyle(color: Colors.grey),
-            counterText: '',
-            fillColor: Colors.white,
-            filled: true,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: Colors.black),
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-          onChanged: (phone) {
-            print('Complete Number: ${phone.completeNumber}');
-          },
-        ),
-      ],
+        prefixIconConstraints: BoxConstraints(minWidth: 42 * s, minHeight: 42 * s),
+        enabledBorder: outline,
+        focusedBorder: outline.copyWith(borderSide: const BorderSide(color: Colors.black)),
+      ),
     );
   }
 }
 
-
-class _EmailInput extends StatelessWidget {
+/// Reusable inline dropdown phone field (searchable)
+class CountryDropdownPhoneField extends StatefulWidget {
   final TextEditingController controller;
-  const _EmailInput({required this.controller});
+  final cc.Country initialCountry;
+  final ValueChanged<cc.Country> onCountryChanged;
+  final double scale;
+
+  // match email visuals
+  final Color inputFill;
+  final Color hintColor;
+  final OutlineInputBorder outline;
+  final TextStyle inputText;
+
+  const CountryDropdownPhoneField({
+    super.key,
+    required this.controller,
+    required this.initialCountry,
+    required this.onCountryChanged,
+    required this.scale,
+    required this.inputFill,
+    required this.hintColor,
+    required this.outline,
+    required this.inputText,
+  });
+
+  @override
+  State<CountryDropdownPhoneField> createState() =>
+      _CountryDropdownPhoneFieldState();
+}
+
+class _CountryDropdownPhoneFieldState extends State<CountryDropdownPhoneField> {
+  late cc.Country _selected;
+  final _search = TextEditingController();
+  final LayerLink _link = LayerLink();
+  OverlayEntry? _overlay;
+  List<cc.Country> _list = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initialCountry;
+    _list = cc.countries;
+  }
+
+  void _toggleDropdown() {
+    if (_overlay == null) {
+      _overlay = _buildOverlay();
+      Overlay.of(context).insert(_overlay!);
+    } else {
+      _overlay?.remove();
+      _overlay = null;
+    }
+  }
+
+  OverlayEntry _buildOverlay() {
+    final renderBox = context.findRenderObject() as RenderBox;
+    final size = renderBox.size;
+    final s = widget.scale;
+
+    return OverlayEntry(
+      builder: (context) {
+        return Positioned(
+          width: size.width,
+          child: CompositedTransformFollower(
+            link: _link,
+            showWhenUnlinked: false,
+            offset: Offset(0, size.height + 4),
+            child: Material(
+              elevation: 4,
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                color: whiteColor,
+                constraints: const BoxConstraints(maxHeight: 300),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // search bar
+                    Padding(
+                      padding: EdgeInsets.all(8 * s),
+                      child: TextField(
+                        controller: _search,
+                        onChanged: (q) {
+                          setState(() {
+                            _list = cc.countries
+                                .where((c) =>
+                            c.name.toLowerCase().contains(q.toLowerCase()) ||
+                                c.dialCode.contains(q) ||
+                                c.code.toLowerCase().contains(q.toLowerCase()))
+                                .toList();
+                          });
+                          _overlay?.markNeedsBuild();
+                        },
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(Icons.search, size: 20),
+                          hintText: 'Search country or code',
+                          hintStyle: TextStyle(fontFamily: kFontFamily, fontSize: 14, ),
+                          isDense: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 8,
+                            horizontal: 12,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    // list
+                    Flexible(
+                      child: ListView.separated(
+                        padding: EdgeInsets.zero,
+                        itemCount: _list.length,
+                        separatorBuilder: (_, __) => const Divider(height: 1),
+                        itemBuilder: (_, i) {
+                          final c = _list[i];
+                          return ListTile(
+                            onTap: () {
+                              setState(() => _selected = c);
+                              widget.onCountryChanged(c);
+                              _toggleDropdown();
+                            },
+                            leading: _CircleFlag(asset: c.flagAsset, size: 20),
+                            title: Text(
+                              '${c.name} (${c.code})',
+                              style: const TextStyle(fontFamily: kFontFamily),
+                            ),
+                            trailing: Text(
+                              c.dialCode,
+                              style: const TextStyle(
+                                fontFamily: kFontFamily,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _overlay?.remove();
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Email address',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
+    final s = widget.scale;
+    return CompositedTransformTarget(
+      link: _link,
+      child: TextField(
+        controller: widget.controller,
+        keyboardType: TextInputType.phone,
+        cursorColor: Colors.black,
+        style: widget.inputText.copyWith(fontSize: 15 * s),
+        decoration: InputDecoration(
+          hintText: 'Enter phone number',
+          hintStyle: TextStyle(
             fontFamily: kFontFamily,
-            color: Colors.black,
+            fontSize: 14 * s,
+            color: widget.hintColor,
           ),
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          keyboardType: TextInputType.emailAddress,
-          decoration: InputDecoration(
-            hintText: 'email@domain.com',
-            filled: true,
-            fillColor: Colors.white,
-            prefixIcon: const Icon(Icons.email_outlined),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
+          filled: true,
+          fillColor: widget.inputFill,
+          isDense: true,
+          contentPadding: EdgeInsets.symmetric(horizontal: 12 * s, vertical: 14 * s),
+          prefixIcon: InkWell(
+            onTap: _toggleDropdown,
+            borderRadius: BorderRadius.circular(10 * s),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8 * s),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _CircleFlag(asset: _selected.flagAsset, size: 18 * s),
+                  SizedBox(width: 6 * s),
+                  Text(
+                    _selected.dialCode,
+                    style: TextStyle(
+                      fontFamily: kFontFamily,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13 * s,
+                    ),
+                  ),
+                  SizedBox(width: 6 * s),
+                  const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: Colors.black54),
+                  Container(width: 1, height: 18, margin: EdgeInsets.only(left: 8 * s), color: Colors.black12),
+                ],
+              ),
             ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: Colors.black),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           ),
-          style: const TextStyle(
-            fontSize: 16,
-            fontFamily: kFontFamily,
-          ),
+          prefixIconConstraints: BoxConstraints(minWidth: 76 * s, minHeight: 42 * s),
+          enabledBorder: widget.outline,
+          focusedBorder: widget.outline.copyWith(borderSide: const BorderSide(color: Colors.black)),
         ),
-      ],
+      ),
     );
   }
 }
 
-
-class _SocialButtons extends StatelessWidget {
-  const _SocialButtons();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _SvgSocialButton(
-          asset: 'assets/svgs/google_icon.svg',
-          width: 145, // Control width of the Google button
-        ),
-        SizedBox(width: 25),
-        _SvgSocialButton(
-          asset: 'assets/svgs/apple_icon.svg',
-          width: 145, // Control width of the Apple button
-        ),
-      ],
-    );
-  }
-}
-
-class _SvgSocialButton extends StatelessWidget {
+class _SocialButton extends StatelessWidget {
+  final String label;
   final String asset;
-  final VoidCallback? onPressed;
-  final double width; // Added width parameter
+  final double s;
+  final VoidCallback onPressed;
 
-  const _SvgSocialButton(
-      {required this.asset, this.onPressed, required this.width});
+  const _SocialButton({
+    required this.label,
+    required this.asset,
+    required this.s,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onPressed ?? () {},
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(vertical: 12), // Adjust padding
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+    return SizedBox(
+      height: 52 * s,
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Colors.white,
+          side: const BorderSide(color: Colors.black12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14 * s)),
+          padding: EdgeInsets.symmetric(horizontal: 12 * s),
         ),
-        side: const BorderSide(color: Colors.black12),
-        // elevation: 2, // Light elevation for shadow effect
+        child: Row(
+          children: [
+            SvgPicture.asset(asset, width: 22 * s, height: 22 * s),
+            SizedBox(width: 12 * s),
+            Expanded(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontFamily: kFontFamily, fontSize: 15 * s, color: Colors.black),
+              ),
+            ),
+            Opacity(opacity: 0, child: SizedBox(width: 22 * s, height: 22 * s)),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class _CircleFlag extends StatelessWidget {
+  final String asset;
+  final double size;
+  const _CircleFlag({required this.asset, required this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipOval(
       child: SizedBox(
-        width: width, // Control button width
-        child: SvgPicture.asset(
-          asset,
-          height: 24,
-          width: 24,
-          fit: BoxFit.contain, // Ensures the SVG fits within the button
-        ),
-      ),
-    );
-  }
-}
-
-
-class TermsScreen extends StatelessWidget {
-  const TermsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Terms & Conditions')),
-      body: const Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Text('Terms and conditions content goes here.'),
-      ),
-    );
-  }
-}
-
-class PrivacyScreen extends StatelessWidget {
-  const PrivacyScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Privacy Policy')),
-      body: const Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Text('Privacy policy content goes here.'),
+        width: size,
+        height: size,
+        child: SvgPicture.asset(asset, fit: BoxFit.cover),
       ),
     );
   }

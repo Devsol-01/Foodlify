@@ -1,7 +1,10 @@
 // In your scaffold page
 import 'package:flutter/material.dart';
 
+import '../../../../orders/presentation/pages/cart/cart_page.dart';
 import '../dashboard/dashboard.dart';
+import '../profile/profile_page.dart';
+import '../store/store_page.dart';
 import 'home_nav_widget.dart';
 
 class HomeShell extends StatefulWidget {
@@ -14,7 +17,7 @@ class _HomeShellState extends State<HomeShell> {
   int index = 0;
   final pages = const [
     Dashboard(),
-    SearchPage(),
+    StorePage(),
     AIAssistantPage(),
     OrdersPage(),
     ProfilePage(),
@@ -22,7 +25,7 @@ class _HomeShellState extends State<HomeShell> {
 
   final items = const [
     NavSpec('Home', 'assets/icons/home.svg'),
-    NavSpec('Search', 'assets/icons/search.svg'),
+    NavSpec('Shopping', 'assets/icons/shop.svg'),
     NavSpec('AI Assistant', 'assets/icons/robot.svg'),
     NavSpec('Orders', 'assets/icons/bag.svg'),
     NavSpec('Profile', 'assets/icons/user.svg'),
@@ -50,16 +53,6 @@ class _HomeShellState extends State<HomeShell> {
 
 
 
-class SearchPage extends StatelessWidget {
-  const SearchPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Search Page')),
-    );
-  }
-}
 
 class AIAssistantPage extends StatelessWidget {
   const AIAssistantPage({super.key});
@@ -72,24 +65,5 @@ class AIAssistantPage extends StatelessWidget {
   }
 }
 
-class OrdersPage extends StatelessWidget {
-  const OrdersPage({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Orders Page')),
-    );
-  }
-}
 
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Profile Page')),
-    );
-  }
-}

@@ -58,7 +58,7 @@ class CollectionCard extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: kFontFamily,
                   fontSize: isTablet ? 18 : 12,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w500,
                   color: const Color(0xFF1D1D1F),
                   letterSpacing: -0.2,
                 ),
