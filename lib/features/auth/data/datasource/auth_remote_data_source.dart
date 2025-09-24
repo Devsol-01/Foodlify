@@ -5,13 +5,7 @@ import '../../../../core/network/api_client.dart'; // adjust to your ApiClient p
 import '../../domain/entities/auth_entities.dart';
 import '../../domain/entities/auth_value_object.dart';
 
-// lib/features/auth/data/datasource/auth_remote_data_source.dart
 import 'dart:async';
-import 'package:dartz/dartz.dart';
-import 'package:injectable/injectable.dart';
-
-
-import '../../domain/entities/auth_failure.dart';
 
 /// Remote source contract (throws on error; repo maps to Either<AuthFailure, T>)
 abstract class AuthRemoteDataSource {
@@ -21,17 +15,17 @@ abstract class AuthRemoteDataSource {
   Future<AuthSession> verifyOtp({
     required OtpContact contact,
     required OtpCode code,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   });
 
   // Social
   Future<AuthSession> signInWithGoogle({
     required SocialIdToken idToken,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   });
   Future<AuthSession> signInWithApple({
     required SocialIdToken idToken,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   });
 
   // Guest
@@ -77,12 +71,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<AuthSession> verifyOtp({
     required OtpContact contact,
     required OtpCode code,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   }) async {
     final res = await _api.post('/auth/otp/verify', body: {
       ..._contactJson(contact),
       'code': code.getOrCrash(),
-      'device': _deviceJson(device),
+      // 'device': _deviceJson(device),
     });
     return _mapAuthSession(res);
   }
@@ -92,11 +86,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthSession> signInWithGoogle({
     required SocialIdToken idToken,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   }) async {
     final res = await _api.post('/auth/google', body: {
       'idToken': idToken.getOrCrash(),
-      'device': _deviceJson(device),
+      // 'device': _deviceJson(device),
     });
     return _mapAuthSession(res);
   }
@@ -104,11 +98,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthSession> signInWithApple({
     required SocialIdToken idToken,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   }) async {
     final res = await _api.post('/auth/apple', body: {
       'idToken': idToken.getOrCrash(),
-      'device': _deviceJson(device),
+      // 'device': _deviceJson(device),
     });
     return _mapAuthSession(res);
   }

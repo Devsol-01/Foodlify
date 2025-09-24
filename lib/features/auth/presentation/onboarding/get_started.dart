@@ -9,7 +9,6 @@ import '../pages/getstarted/get_started_page.dart';
 
 class GetStartedPage extends StatefulWidget {
   const GetStartedPage({super.key});
-
   @override
   State<GetStartedPage> createState() => _GetStartedPageState();
 }
@@ -22,24 +21,9 @@ class _GetStartedPageState extends State<GetStartedPage>
 
   // -------- Categories --------
   final List<String> labels = const [
-    "Foodlify AI",
-    "Health Diet",
-    "Family",
-    "Campus",
-    "Kitchen",
-    "Delivery",
-    "Deal",
-    "MarketPlace",
-    "Drinks",
-    "Office",
-    "Deals",
-    "Coupon",
-    "Groceries",
-    "Shopping Mail",
-    "Group Order",
-    "Hangout",
-    "Pharmacies",
-    "Foodlify Pass",
+    "Foodlify AI", "Health Diet", "Family", "Campus", "Kitchen", "Delivery",
+    "Deal", "MarketPlace", "Drinks", "Office", "Deals", "Coupon", "Groceries",
+    "Shopping Mail", "Group Order", "Hangout", "Pharmacies", "Foodlify Pass",
   ];
 
   // LOTTIE (.json) assets
@@ -68,11 +52,8 @@ class _GetStartedPageState extends State<GetStartedPage>
 
   // Soft pastel color cycle
   final List<Color> pastels = const [
-    Color(0xFFF5EDFD),
-    Color(0xFFE6F4EA),
-    Color(0xFFFFF4D9),
-    Color(0xFFE7F3FF),
-    Color(0xFFFDEFEF),
+    Color(0xFFF5EDFD), Color(0xFFE6F4EA), Color(0xFFFFF4D9),
+    Color(0xFFE7F3FF), Color(0xFFFDEFEF),
   ];
 
   @override
@@ -84,10 +65,9 @@ class _GetStartedPageState extends State<GetStartedPage>
     )..forward();
 
     _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
-    _slide = Tween<Offset>(
-      begin: const Offset(0, -0.10),
-      end: Offset.zero,
-    ).chain(CurveTween(curve: Curves.easeOutCubic)).animate(_controller);
+    _slide = Tween<Offset>(begin: const Offset(0, -0.10), end: Offset.zero)
+        .chain(CurveTween(curve: Curves.easeOutCubic))
+        .animate(_controller);
   }
 
   @override
@@ -163,21 +143,19 @@ class _GetStartedPageState extends State<GetStartedPage>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              Image.asset('assets/images/getstarted.png', height: 28),
-              const SizedBox(width: 6),
-              const Text(
-                'FOODLIFY',
-                style: TextStyle(
-                  color: primaryColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.2,
-                ),
+          Row(children: [
+            Image.asset('assets/images/getstarted.png', height: 28),
+            const SizedBox(width: 6),
+            const Text(
+              'FOODLIFY',
+              style: TextStyle(
+                color: primaryColor,
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.2,
               ),
-            ],
-          ),
+            ),
+          ]),
           TextButton(
             onPressed: () {
               // TODO: Implement guest navigation
@@ -209,9 +187,9 @@ class _GetStartedPageState extends State<GetStartedPage>
           height: btnHeight,
           child: FilledButton(
             onPressed: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const AuthScreen()));
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const AuthScreen()),
+              );
             },
             style: FilledButton.styleFrom(
               backgroundColor: primaryColor,
@@ -301,16 +279,16 @@ class _AutoScrollRowState extends State<_AutoScrollRow> {
     // Animate to the target position
     controller
         .animateTo(
-          targetScroll,
-          duration: widget.scrollDuration,
-          curve: Curves.linear,
-        )
+      targetScroll,
+      duration: widget.scrollDuration,
+      curve: Curves.linear,
+    )
         .then((_) {
-          // When animation completes, restart it.
-          if (mounted) {
-            _autoScroll();
-          }
-        });
+      // When animation completes, restart it.
+      if (mounted) {
+        _autoScroll();
+      }
+    });
   }
 
   @override
@@ -333,8 +311,7 @@ class _AutoScrollRowState extends State<_AutoScrollRow> {
         controller: controller,
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: sidePad),
-        physics: const NeverScrollableScrollPhysics(),
-        // Disable user scrolling
+        physics: const NeverScrollableScrollPhysics(), // Disable user scrolling
         itemCount: loopItems.length,
         separatorBuilder: (_, __) => SizedBox(width: itemGap),
         itemBuilder: (context, index) {
@@ -348,10 +325,7 @@ class _AutoScrollRowState extends State<_AutoScrollRow> {
             children: [
               if (lottie != null || icon != null)
                 Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: padH,
-                    vertical: padV,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: padH, vertical: padV),
                   decoration: BoxDecoration(
                     color: color,
                     borderRadius: BorderRadius.circular(radius),
@@ -380,7 +354,6 @@ class _Graphic extends StatelessWidget {
   final String? lottie;
   final String? icon;
   final double size;
-
   const _Graphic({this.lottie, this.icon, required this.size});
 
   @override
@@ -421,7 +394,6 @@ class _Graphic extends StatelessWidget {
 class _Label extends StatelessWidget {
   final String text;
   final double fontSize;
-
   const _Label(this.text, this.fontSize);
 
   @override
@@ -437,41 +409,20 @@ class _Label extends StatelessWidget {
 
     switch (text) {
       case 'Health Diet':
-        return Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: 'Health ',
-                style: base.copyWith(color: Colors.green),
-              ),
-              TextSpan(text: 'Diet', style: base),
-            ],
-          ),
-        );
+        return Text.rich(TextSpan(children: [
+          TextSpan(text: 'Health ', style: base.copyWith(color: Colors.green)),
+          TextSpan(text: 'Diet', style: base),
+        ]));
       case 'Foodlify Pass':
-        return Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: 'Foodlify ',
-                style: base.copyWith(color: primaryColor),
-              ),
-              TextSpan(text: 'Pass', style: base),
-            ],
-          ),
-        );
+        return Text.rich(TextSpan(children: [
+          TextSpan(text: 'Foodlify ', style: base.copyWith(color: primaryColor)),
+          TextSpan(text: 'Pass', style: base),
+        ]));
       case 'Foodlify AI':
-        return Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: 'Foodlify ',
-                style: base.copyWith(color: primaryColor),
-              ),
-              TextSpan(text: 'AI', style: base),
-            ],
-          ),
-        );
+        return Text.rich(TextSpan(children: [
+          TextSpan(text: 'Foodlify ', style: base.copyWith(color: primaryColor)),
+          TextSpan(text: 'AI', style: base),
+        ]));
       default:
         return Text(text, style: base);
     }

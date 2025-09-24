@@ -34,13 +34,13 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<AuthFailure, AuthSession>> verifyOtp({
     required OtpContact contact,
     required OtpCode code,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   }) async {
     try {
       final session = await _remote.verifyOtp(
         contact: contact,
         code: code,
-        device: device,
+        // device: device,
       );
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);
@@ -54,12 +54,12 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<AuthFailure, AuthSession>> signInWithGoogle({
     required SocialIdToken idToken,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   }) async {
     try {
       final session = await _remote.signInWithGoogle(
         idToken: idToken,
-        device: device,
+        // device: device,
       );
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);
@@ -71,12 +71,12 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<AuthFailure, AuthSession>> signInWithApple({
     required SocialIdToken idToken,
-    required DeviceInfo device,
+    // required DeviceInfo device,
   }) async {
     try {
       final session = await _remote.signInWithApple(
         idToken: idToken,
-        device: device,
+        // device: device,
       );
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);

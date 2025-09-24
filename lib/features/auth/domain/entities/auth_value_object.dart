@@ -30,20 +30,53 @@ class OtpCode extends ValueObject<String> {
   const OtpCode._(this.value);
 }
 
+// ──────────────────────────────────────────────────────────────
+// OTP Contact
+// ──────────────────────────────────────────────────────────────
+
+enum OtpMethod { email, phone }
+
 abstract class OtpContact extends ValueObject<String> {
-  const OtpContact();
+  final OtpMethod method;
+  const OtpContact(this.method);
+
+  /// "email" | "phone"
+  String get methodString => method.name;
+
+  /// { "contact": "<email-or-phone>", "method": "email|phone" }
+  Map<String, dynamic> toJson() => {
+    'contact': getOrCrash(),
+    'method': methodString,
+  };
+
+  /// Convenience factories
+  factory OtpContact.fromEmail(EmailAddress email) => OtpEmailContact(email);
+  factory OtpContact.fromPhone(PhoneNumber phone) => OtpPhoneContact(phone);
+
+  /// Union-like helper
+  T when<T>({
+    required T Function(PhoneNumber phone) phone,
+    required T Function(EmailAddress email) email,
+  }) {
+    if (this is OtpPhoneContact) {
+      return phone((this as OtpPhoneContact).phone);
+    }
+    return email((this as OtpEmailContact).email);
+  }
 }
 
 class OtpPhoneContact extends OtpContact {
   final PhoneNumber phone;
-  OtpPhoneContact(this.phone);
+  OtpPhoneContact(this.phone) : super(OtpMethod.phone);
+
   @override
   Either<ValueFailure<String>, String> get value => phone.value;
 }
 
 class OtpEmailContact extends OtpContact {
   final EmailAddress email;
-  OtpEmailContact(this.email);
+  OtpEmailContact(this.email) : super(OtpMethod.email);
+
   @override
   Either<ValueFailure<String>, String> get value => email.value;
 }

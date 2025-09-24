@@ -1,5 +1,5 @@
-// lib/features/auth/data/datasources/auth_local_data_source.dart
 import 'dart:convert';
+
 import 'package:injectable/injectable.dart';
 import '../../../../core/storage/key_value_store.dart';
 import '../../domain/entities/auth_entities.dart';
@@ -9,17 +9,20 @@ abstract class AuthLocalDataSource {
   Future<AuthSession?> readSession();
   Future<void> clearSession();
 
-  // Optional helpers (device/push/geo) keep them close to auth for now
+  // Optional helpers (device/push/geo)
   Future<void> saveDevice(DeviceInfo device);
   Future<DeviceInfo?> readDevice();
 
   Future<void> saveLastGeo(GeoSnapshot snapshot);
   Future<GeoSnapshot?> readLastGeo();
+
+  // 👇 Add this helper
+  Future<String?> readAccessToken();
 }
 
 @LazySingleton(as: AuthLocalDataSource)
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
-  static const _kSession = 'secure.auth.session'; // use secure store in real impl
+  static const _kSession = 'secure.auth.session';
   static const _kDevice  = 'secure.device.info';
   static const _kGeo     = 'kv.geo.last';
 
@@ -28,7 +31,6 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<void> saveSession(AuthSession session) async {
-    // TODO: Replace with SessionDto.toJson()
     final json = jsonEncode({
       'userId': session.userId.getOrCrash(),
       'isGuest': session.isGuest,
@@ -54,6 +56,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     final raw = await _store.read(_kSession);
     if (raw == null) return null;
     final map = jsonDecode(raw) as Map<String, dynamic>;
+    // Keep unimplemented for now until your DTOs are ready:
     // TODO: return SessionDto.fromJson(map).toDomain();
     return null;
   }
@@ -65,7 +68,6 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     await _store.remove(_kGeo);
   }
 
-  // ---------- Device ----------
   @override
   Future<void> saveDevice(DeviceInfo device) async {
     final json = jsonEncode({
@@ -86,7 +88,6 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     return null;
   }
 
-  // ---------- Geo ----------
   @override
   Future<void> saveLastGeo(GeoSnapshot snapshot) async {
     final json = jsonEncode({
@@ -105,5 +106,19 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     final map = jsonDecode(raw) as Map<String, dynamic>;
     // TODO: GeoSnapshotDto.fromJson(map).toDomain()
     return null;
+  }
+
+  // 👇 Minimal helper to get token now (no DTOs needed)
+  @override
+  Future<String?> readAccessToken() async {
+    final raw = await _store.read(_kSession);
+    if (raw == null) return null;
+    try {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      final token = map['accessToken'] as String?;
+      return (token != null && token.isNotEmpty) ? token : null;
+    } catch (_) {
+      return null;
+    }
   }
 }
