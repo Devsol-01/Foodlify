@@ -5,6 +5,7 @@ import '../../../../../core/widgets/header/home_header.dart';
 import '../../../../../core/widgets/search_filters/search_filter_bar.dart';
 import '../../widgets/grouped_feed.dart';
 import '../collection_menu/parts/collection_menu.dart';
+import '../coupon/coupons.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -77,7 +78,14 @@ class _DashboardState extends State<Dashboard> {
             bagSvgAsset: 'assets/icons/bag_header.svg',
             couponCount: 12, // shows 9+
             cartCount: 2,
-            onTapCoupon: () {},
+            onTapCoupon: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => PromotionsPage(),
+                ),
+              );
+            },
             onTapCart: () {},
             onTapDropdown: (_) => const AddressPickerPage(),
           ),
