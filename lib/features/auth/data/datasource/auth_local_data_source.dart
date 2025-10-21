@@ -23,8 +23,8 @@ abstract class AuthLocalDataSource {
 @LazySingleton(as: AuthLocalDataSource)
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   static const _kSession = 'secure.auth.session';
-  static const _kDevice  = 'secure.device.info';
-  static const _kGeo     = 'kv.geo.last';
+  static const _kDevice = 'secure.device.info';
+  static const _kGeo = 'kv.geo.last';
 
   final KeyValueStore _store;
   AuthLocalDataSourceImpl(this._store);

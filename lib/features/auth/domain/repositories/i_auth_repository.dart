@@ -16,6 +16,20 @@ abstract class AuthRepository {
     // required DeviceInfo device,
   });
 
+// ── Login flow ─────────────────────────────────────────────
+  Future<Either<AuthFailure, AuthSession>> loginWithEmailPassword({
+    required EmailAddress email,
+    required Password password,
+  });
+
+  // ── Register flow ────────────────────────────────────────
+  Future<Either<AuthFailure, AuthSession>> registerWithEmailPassword({
+    required EmailAddress email,
+    required Password password,
+    required FirstName firstName,
+    LastName? lastName,
+  });
+
   // ── Social login ─────────────────────────────────────────
   Future<Either<AuthFailure, AuthSession>> signInWithGoogle({
     required SocialIdToken idToken,

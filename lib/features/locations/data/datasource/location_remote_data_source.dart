@@ -10,7 +10,10 @@ abstract class ILocationRemoteDataSource {
   Future<PermissionState> ensurePermissions();
 
   /// platform current location (throws on permission/service issues)
-  Future<GeoSnapshot> getCurrentSnapshot({Duration? timeout, bool highAccuracy = true});
+  Future<GeoSnapshot> getCurrentSnapshot({
+    Duration? timeout,
+    bool highAccuracy = true,
+  });
 
   /// platform last known (nullable if platform has none)
   Future<GeoSnapshot?> getLastKnownSnapshot();

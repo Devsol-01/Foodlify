@@ -13,7 +13,10 @@ class GetHomeFeed {
     String? collection,
     String? geoHashOrCity,
   }) {
-    return repo.getHomeFeed(collection: collection, geoHashOrCity: geoHashOrCity);
+    return repo.getHomeFeed(
+      collection: collection,
+      geoHashOrCity: geoHashOrCity,
+    );
   }
 }
 
@@ -37,6 +40,9 @@ class PrefetchSectionPage {
     required String viewMoreToken,
     required String cursor,
   }) {
-    return repo.prefetchSectionPage(viewMoreToken: viewMoreToken, nextCursor: cursor);
+    return repo.prefetchSectionPage(
+      viewMoreToken: viewMoreToken,
+      nextCursor: cursor,
+    );
   }
 }

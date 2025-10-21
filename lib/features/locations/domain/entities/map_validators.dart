@@ -5,19 +5,23 @@ import '../../../../core/entities/failure.dart';
 // Reuse your ValueFailure by adding general-purpose cases:
 Either<ValueFailure<double>, double> validateLatitude(double input) {
   if (input >= -90 && input <= 90) return right(input);
-  return left(ValueFailure.custom(failedValue: input, message: 'Invalid latitude'));
+  return left(
+    ValueFailure.custom(failedValue: input, message: 'Invalid latitude'),
+  );
 }
 
 Either<ValueFailure<double>, double> validateLongitude(double input) {
   if (input >= -180 && input <= 180) return right(input);
-  return left(ValueFailure.custom(failedValue: input, message: 'Invalid longitude'));
+  return left(
+    ValueFailure.custom(failedValue: input, message: 'Invalid longitude'),
+  );
 }
 
 Either<ValueFailure<String>, String> validateNonEmptyMax(
-    String input, {
-      int max = 120,
-      bool allowMultiline = false,
-    }) {
+  String input, {
+  int max = 120,
+  bool allowMultiline = false,
+}) {
   if (input.trim().isEmpty) {
     return left(ValueFailure.empty(failedValue: input));
   }
@@ -35,7 +39,12 @@ Either<ValueFailure<String>, String> validateIsoCountry2(String input) {
   final ok = RegExp(r'^[A-Z]{2}$').hasMatch(s);
   return ok
       ? right(s)
-      : left(ValueFailure.custom(failedValue: input, message: 'Invalid ISO country code (alpha-2)'));
+      : left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Invalid ISO country code (alpha-2)',
+          ),
+        );
 }
 
 Either<ValueFailure<String>, String> validatePostalCode(String input) {

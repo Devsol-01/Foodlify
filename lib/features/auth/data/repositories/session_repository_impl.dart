@@ -4,7 +4,6 @@ import '../../../../applications/usecases/session_repository.dart';
 import '../../../../core/config/log_repository.dart';
 import '../../domain/entities/auth_entities.dart';
 
-
 /// Keys for secure store
 class _Keys {
   static const sessionJson = 'auth_session_json';
@@ -50,7 +49,13 @@ class SessionRepositoryImpl implements SessionRepository {
     _cached = session;
     final encoded = _encodeSession(session);
     await store.write(_Keys.sessionJson, encoded);
-    log.info('session_saved', context: {'guest': session.isGuest, 'expiry': session.expiry.toIso8601String()});
+    log.info(
+      'session_saved',
+      context: {
+        'guest': session.isGuest,
+        'expiry': session.expiry.toIso8601String(),
+      },
+    );
   }
 
   @override

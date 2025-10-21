@@ -10,16 +10,26 @@ const _kBG = Color(0xFFF7F7FF);
 class Shimmer extends StatefulWidget {
   final Widget child;
   final Duration duration;
-  const Shimmer({super.key, required this.child, this.duration = const Duration(milliseconds: 1400)});
+  const Shimmer({
+    super.key,
+    required this.child,
+    this.duration = const Duration(milliseconds: 1400),
+  });
 
   @override
   State<Shimmer> createState() => _ShimmerState();
 }
 
 class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: widget.duration)..repeat();
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: widget.duration,
+  )..repeat();
   @override
-  void dispose() { _c.dispose(); super.dispose(); }
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +70,8 @@ class _Block extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width, height: height,
+      width: width,
+      height: height,
       decoration: BoxDecoration(
         color: const Color(0xFFEDEDED),
         borderRadius: BorderRadius.circular(radius),
@@ -88,7 +99,10 @@ class StorePageSkeleton extends StatelessWidget {
             children: [
               // Header: "Store" + two pills (bell/cart)
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16 * s, vertical: 12 * s),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16 * s,
+                  vertical: 12 * s,
+                ),
                 child: Row(
                   children: [
                     _Block(width: 90 * s, height: 26 * s, radius: 8),
@@ -105,7 +119,13 @@ class StorePageSkeleton extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16 * s),
                 child: Row(
                   children: [
-                    Expanded(child: _Block(width: double.infinity, height: 44 * s, radius: 22)),
+                    Expanded(
+                      child: _Block(
+                        width: double.infinity,
+                        height: 44 * s,
+                        radius: 22,
+                      ),
+                    ),
                     SizedBox(width: 10 * s),
                     _Block(width: 84 * s, height: 44 * s, radius: 14),
                   ],
@@ -126,7 +146,11 @@ class StorePageSkeleton extends StatelessWidget {
                         child: ListView.separated(
                           padding: EdgeInsets.symmetric(horizontal: 12 * s),
                           scrollDirection: Axis.horizontal,
-                          itemBuilder: (_, __) => _Block(width: 120 * s, height: 72 * s, radius: 16),
+                          itemBuilder: (_, __) => _Block(
+                            width: 120 * s,
+                            height: 72 * s,
+                            radius: 16,
+                          ),
                           separatorBuilder: (_, __) => SizedBox(width: 10 * s),
                           itemCount: 5,
                         ),
@@ -137,7 +161,11 @@ class StorePageSkeleton extends StatelessWidget {
                       // "Shops near you" title
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 16 * s),
-                        child: _Block(width: 180 * s, height: 22 * s, radius: 6),
+                        child: _Block(
+                          width: 180 * s,
+                          height: 22 * s,
+                          radius: 6,
+                        ),
                       ),
                       SizedBox(height: 10 * s),
 
@@ -154,17 +182,35 @@ class StorePageSkeleton extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(16 * s),
-                              boxShadow: const [BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 2))],
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Color(0x0F000000),
+                                  blurRadius: 8,
+                                  offset: Offset(0, 2),
+                                ),
+                              ],
                             ),
                             padding: EdgeInsets.all(12 * s),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _Block(width: 44 * s, height: 44 * s, radius: 22), // circle avatar
+                                _Block(
+                                  width: 44 * s,
+                                  height: 44 * s,
+                                  radius: 22,
+                                ), // circle avatar
                                 SizedBox(height: 10 * s),
-                                _Block(width: 110 * s, height: 14 * s, radius: 6),
+                                _Block(
+                                  width: 110 * s,
+                                  height: 14 * s,
+                                  radius: 6,
+                                ),
                                 SizedBox(height: 6 * s),
-                                _Block(width: 70 * s, height: 12 * s, radius: 6),
+                                _Block(
+                                  width: 70 * s,
+                                  height: 12 * s,
+                                  radius: 6,
+                                ),
                               ],
                             ),
                           ),
@@ -248,14 +294,25 @@ class _BannerSkeletonCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16 * scale),
-        boxShadow: const [BoxShadow(color: Color(0x11000000), blurRadius: 8, offset: Offset(0, 2))],
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x11000000),
+            blurRadius: 8,
+            offset: Offset(0, 2),
+          ),
+        ],
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           Expanded(child: Container(color: const Color(0xFFEDEDED))),
           Padding(
-            padding: EdgeInsets.fromLTRB(12 * scale, 8 * scale, 12 * scale, 10 * scale),
+            padding: EdgeInsets.fromLTRB(
+              12 * scale,
+              8 * scale,
+              12 * scale,
+              10 * scale,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

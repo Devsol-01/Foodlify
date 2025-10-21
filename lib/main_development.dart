@@ -5,7 +5,7 @@ import 'package:foodlify/main.dart';
 
 import 'bootstrap.dart';
 
-void main()  async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env.development');
   await bootstrap(

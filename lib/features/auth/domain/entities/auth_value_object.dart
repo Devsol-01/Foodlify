@@ -19,6 +19,13 @@ class PhoneNumber extends ValueObject<String> {
       PhoneNumber._(validateMobileNumber(input));
   const PhoneNumber._(this.value);
 }
+/// Password with minimum 6 characters
+class Password extends ValueObject<String> {
+  @override
+  final Either<ValueFailure<String>, String> value;
+  factory Password(String input) => Password._(validatePassword(input));
+  const Password._(this.value);
+}
 
 /// 6-digit OTP code
 class OtpCode extends ValueObject<String> {

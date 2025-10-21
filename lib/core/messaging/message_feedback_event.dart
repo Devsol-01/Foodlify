@@ -14,7 +14,8 @@ class MessageOpened extends MessageFeedbackEvent {
 
 class NotificationActionTapped extends MessageFeedbackEvent {
   final String actionKey;
-  const NotificationActionTapped(String messageId, this.actionKey) : super(messageId);
+  const NotificationActionTapped(String messageId, this.actionKey)
+    : super(messageId);
 }
 
 class PermissionChanged extends MessageFeedbackEvent {

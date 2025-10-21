@@ -14,7 +14,7 @@ class AuthFailure with _$AuthFailure {
   // OTP / email
   const factory AuthFailure.emailAlreadyInUse() = EmailAlreadyInUse;
   const factory AuthFailure.invalidEmailAndPasswordCombination() =
-  InvalidEmailAndPasswordCombination; // if you ever add password
+      InvalidEmailAndPasswordCombination; // if you ever add password
   const factory AuthFailure.otpInvalid() = OtpInvalid;
   // Social
   const factory AuthFailure.googleSignInAborted() = GoogleSignInAborted;
@@ -24,7 +24,8 @@ class AuthFailure with _$AuthFailure {
   const factory AuthFailure.pinSetupFailed() = PinSetupFailed;
   const factory AuthFailure.accountNotFound() = AccountNotFound;
   // Escape hatch
-  const factory AuthFailure.custom({required String message}) = CustomAuthFailure;
+  const factory AuthFailure.custom({required String message}) =
+      CustomAuthFailure;
 }
 
 // Optional: map to user-friendly message
@@ -43,6 +44,7 @@ extension AuthFailureX on AuthFailure {
     invalidIdToken: () => 'Invalid identity token.',
     pinSetupFailed: () => 'Couldn’t set up your PIN.',
     accountNotFound: () => 'We couldn’t find that account.',
-    custom: (m) => m, cache: () =>'Already Cache',
+    custom: (m) => m,
+    cache: () => 'Already Cache',
   );
 }

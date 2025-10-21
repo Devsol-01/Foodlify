@@ -17,11 +17,14 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   // You can source these from your user model
   final String _name = 'Daniel Ade';
-  final ImageProvider _avatar = const AssetImage('assets/images/demo_avatar.png');
+  final ImageProvider _avatar = const AssetImage(
+    'assets/images/demo_avatar.png',
+  );
   final int _points = 0;
   final double _rating = 5.0;
   final String _walletRef = 'Referral code | 123456789';
-  final String _appVersion = 'v1.0.0'; // replace with package_info_plus if needed
+  final String _appVersion =
+      'v1.0.0'; // replace with package_info_plus if needed
 
   double get s => (MediaQuery.of(context).size.width / 390).clamp(0.85, 1.25);
 
@@ -40,9 +43,11 @@ class _ProfilePageState extends State<ProfilePage> {
                 padding: EdgeInsets.fromLTRB(12 * s, 6 * s, 12 * s, 6 * s),
                 child: Row(
                   children: [
-
                     SizedBox(width: 4 * s),
-                    Text('Account', style: sat(18 * s, w: FontWeight.w700, c: kText)),
+                    Text(
+                      'Account',
+                      style: sat(18 * s, w: FontWeight.w700, c: kText),
+                    ),
                   ],
                 ),
               ),
@@ -68,109 +73,112 @@ class _ProfilePageState extends State<ProfilePage> {
 
             // Section: Personal
             _SectionHeader(title: 'Personal', s: s),
-            SliverList.list(children: [
-              RowTileSvg(
-                s: s,
-                svgAsset: 'assets/svgs/user.svg',
-                label: 'Profile Details',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              _RowTile(
-                s: s,
-                icon: Icons.lock_reset_rounded,
-                label: 'Account Security',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              RowTileSvg(
-                s: s,
-                svgAsset: "assets/svgs/location.svg",
-                label: 'Delivery Address',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              RowTileSvg(
-                s: s,
-                svgAsset: "assets/svgs/heart_line.svg",
-                label: 'Favorites',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              RowTileSvg(
-                s: s,
-                svgAsset: "assets/svgs/discount-ticket.svg",
-                label: 'Manage FoodlifyPass',
-                onTap: () {},
-              ),
-            ]),
+            SliverList.list(
+              children: [
+                RowTileSvg(
+                  s: s,
+                  svgAsset: 'assets/svgs/user.svg',
+                  label: 'Profile Details',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                _RowTile(
+                  s: s,
+                  icon: Icons.lock_reset_rounded,
+                  label: 'Account Security',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                RowTileSvg(
+                  s: s,
+                  svgAsset: "assets/svgs/location.svg",
+                  label: 'Delivery Address',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                RowTileSvg(
+                  s: s,
+                  svgAsset: "assets/svgs/heart_line.svg",
+                  label: 'Favorites',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                RowTileSvg(
+                  s: s,
+                  svgAsset: "assets/svgs/discount-ticket.svg",
+                  label: 'Manage FoodlifyPass',
+                  onTap: () {},
+                ),
+              ],
+            ),
 
             // Section: Services
             _SectionHeader(title: 'Services', s: s),
-            SliverList.list(children: [
-              _RowTile(
-                s: s,
-                icon: Icons.notifications_none_rounded,
-                label: 'Notification',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              RowTileSvg(
-                s: s,
-                svgAsset: "assets/svgs/users.svg",
-                label: 'Referrals',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              _RowTile(
-                s: s,
-                icon: Icons.storefront_outlined,
-                label: 'Become a vendor',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              _RowTile(
-                s: s,
-                icon: Icons.confirmation_number_outlined,
-                label: 'Subscriptions',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              _RowTile(
-                s: s,
-                icon: Icons.account_balance_wallet_outlined,
-                label: 'Add wallet',
-                onTap: () {},
-              ),
-            ]),
+            SliverList.list(
+              children: [
+                _RowTile(
+                  s: s,
+                  icon: Icons.notifications_none_rounded,
+                  label: 'Notification',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                RowTileSvg(
+                  s: s,
+                  svgAsset: "assets/svgs/users.svg",
+                  label: 'Referrals',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                _RowTile(
+                  s: s,
+                  icon: Icons.storefront_outlined,
+                  label: 'Become a vendor',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                _RowTile(
+                  s: s,
+                  icon: Icons.confirmation_number_outlined,
+                  label: 'Subscriptions',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                _RowTile(
+                  s: s,
+                  icon: Icons.account_balance_wallet_outlined,
+                  label: 'Add wallet',
+                  onTap: () {},
+                ),
+              ],
+            ),
 
             // Section: Account & Support
             _SectionHeader(title: 'Account & Support', s: s),
-            SliverList.list(children: [
-              _RowTile(
-                s: s,
-                icon: Icons.help_outline_rounded,
-                label: 'Support',
-                onTap: () {},
-              ),
-              _DividerInset(s: s),
-              _RowTile(
-                s: s,
-                icon: Icons.description_outlined,
-                label: 'Legal',
-                onTap: () {},
-              ),
-            ]),
+            SliverList.list(
+              children: [
+                _RowTile(
+                  s: s,
+                  icon: Icons.help_outline_rounded,
+                  label: 'Support',
+                  onTap: () {},
+                ),
+                _DividerInset(s: s),
+                _RowTile(
+                  s: s,
+                  icon: Icons.description_outlined,
+                  label: 'Legal',
+                  onTap: () {},
+                ),
+              ],
+            ),
 
             // Bottom space + version
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16 * s, 28 * s, 16 * s, 28 * s),
                 child: Center(
-                  child: Text(
-                    _appVersion,
-                    style: sat(12 * s, c: kSub),
-                  ),
+                  child: Text(_appVersion, style: sat(12 * s, c: kSub)),
                 ),
               ),
             ),
@@ -195,7 +203,10 @@ class _SectionHeader extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(16 * s, 12 * s, 16 * s, 12 * s),
         color: const Color(0xFFF6F6F8),
-        child: Text(title, style: sat(16 * s, w: FontWeight.w700, c: kText)),
+        child: Text(
+          title,
+          style: sat(16 * s, w: FontWeight.w700, c: kText),
+        ),
       ),
     );
   }
@@ -206,7 +217,12 @@ class _RowTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  const _RowTile({required this.s, required this.icon, required this.label, required this.onTap});
+  const _RowTile({
+    required this.s,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -218,7 +234,9 @@ class _RowTile extends StatelessWidget {
           children: [
             Icon(icon, size: 22 * s, color: kSub),
             SizedBox(width: 14 * s),
-            Expanded(child: Text(label, style: sat(15 * s, c: kText))),
+            Expanded(
+              child: Text(label, style: sat(15 * s, c: kText)),
+            ),
             const Icon(Icons.chevron_right_rounded, color: kSub),
           ],
         ),
@@ -227,17 +245,16 @@ class _RowTile extends StatelessWidget {
   }
 }
 
-
 class RowTileSvg extends StatelessWidget {
   final double s;
-  final String svgAsset;              // e.g. 'assets/svgs/profile.svg'
+  final String svgAsset; // e.g. 'assets/svgs/profile.svg'
   final String label;
   final VoidCallback onTap;
 
   /// Optional tweaks
-  final double svgSize;               // default ~22
-  final Color svgColor;               // defaults to kSub
-  final Widget? trailing;             // defaults to chevron
+  final double svgSize; // default ~22
+  final Color svgColor; // defaults to kSub
+  final Widget? trailing; // defaults to chevron
 
   const RowTileSvg({
     super.key,
@@ -267,7 +284,9 @@ class RowTileSvg extends StatelessWidget {
             ),
             SizedBox(width: 14 * s),
             // Label
-            Expanded(child: Text(label, style: sat(15 * s, c: kText))),
+            Expanded(
+              child: Text(label, style: sat(15 * s, c: kText)),
+            ),
             // Trailing (chevron by default)
             trailing ?? const Icon(Icons.chevron_right_rounded, color: kSub),
           ],
@@ -292,7 +311,8 @@ class _DividerInset extends StatelessWidget {
 class _Hairline extends StatelessWidget {
   const _Hairline();
   @override
-  Widget build(BuildContext context) => Container(height: 8, color: const Color(0xFFF6F6F8));
+  Widget build(BuildContext context) =>
+      Container(height: 8, color: const Color(0xFFF6F6F8));
 }
 
 // ───────────────── Enhanced Profile Header (reusable) ─────────────────
@@ -359,7 +379,11 @@ class ProfileHeaderEnhanced extends StatelessWidget {
                           color: primaryColor,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.camera_alt_rounded, size: 14 * s, color: Colors.white),
+                        child: Icon(
+                          Icons.camera_alt_rounded,
+                          size: 14 * s,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
@@ -382,7 +406,11 @@ class ProfileHeaderEnhanced extends StatelessWidget {
                           color: const Color(0xFFFEEFE4),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Icons.smart_toy_rounded, size: 16 * s, color: primaryColor),
+                        child: Icon(
+                          Icons.smart_toy_rounded,
+                          size: 16 * s,
+                          color: primaryColor,
+                        ),
                       ),
                     ),
                   ),
@@ -391,7 +419,11 @@ class ProfileHeaderEnhanced extends StatelessWidget {
             ),
           ),
           SizedBox(height: 14 * s),
-          Text(name, textAlign: TextAlign.center, style: sat(18 * s, w: FontWeight.w700, c: kText)),
+          Text(
+            name,
+            textAlign: TextAlign.center,
+            style: sat(18 * s, w: FontWeight.w700, c: kText),
+          ),
           SizedBox(height: 10 * s),
           // Row(
           //   mainAxisAlignment: MainAxisAlignment.center,
@@ -432,7 +464,10 @@ class ProfileHeaderEnhanced extends StatelessWidget {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Copied', style: sat(13 * s, c: Colors.white)),
+                    content: Text(
+                      'Copied',
+                      style: sat(13 * s, c: Colors.white),
+                    ),
                     duration: const Duration(milliseconds: 900),
                     behavior: SnackBarBehavior.floating,
                     backgroundColor: Colors.black87,
@@ -454,7 +489,12 @@ class _TinyRoundChip extends StatelessWidget {
   final Widget child;
   final Color bg;
   final BoxBorder? border;
-  const _TinyRoundChip({required this.size, required this.child, required this.bg, this.border});
+  const _TinyRoundChip({
+    required this.size,
+    required this.child,
+    required this.bg,
+    this.border,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -465,7 +505,13 @@ class _TinyRoundChip extends StatelessWidget {
         color: bg,
         shape: BoxShape.circle,
         border: border,
-        boxShadow: const [BoxShadow(color: Color(0x15000000), blurRadius: 10, offset: Offset(0, 4))],
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x15000000),
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
       ),
       child: child,
     );
@@ -518,7 +564,8 @@ class _BadgePill extends StatelessWidget {
           SizedBox(width: 8 * s),
           Text(
             label,
-            style: labelStyle ??
+            style:
+                labelStyle ??
                 TextStyle(
                   fontFamily: kFontFamily,
                   fontWeight: FontWeight.w700,
@@ -536,7 +583,11 @@ class _IdCopyPill extends StatelessWidget {
   final double s;
   final String text;
   final VoidCallback onCopy;
-  const _IdCopyPill({required this.s, required this.text, required this.onCopy});
+  const _IdCopyPill({
+    required this.s,
+    required this.text,
+    required this.onCopy,
+  });
 
   @override
   Widget build(BuildContext context) {

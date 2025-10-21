@@ -24,7 +24,7 @@ class StoreHeaderCompact extends StatelessWidget {
 
   // layout
   final EdgeInsets? padding; // horizontal padding around header row
-  final double? height;      // header row height
+  final double? height; // header row height
 
   const StoreHeaderCompact({
     super.key,
@@ -165,11 +165,11 @@ class _IconPill extends StatelessWidget {
 /// No extra filter chips/tags — just the field.
 /// ─────────────────────────────────────────────────────────────────────────
 class StoreSearchBar extends StatelessWidget {
-  final EdgeInsets? padding;         // keep same horizontal as header for perfect align
+  final EdgeInsets? padding; // keep same horizontal as header for perfect align
   final String hintText;
-  final String searchSvgAsset;       // left icon
-  final String slidersSvgAsset;      // right icon (filters icon)
-  final VoidCallback? onTapSliders;  // tap on right icon
+  final String searchSvgAsset; // left icon
+  final String slidersSvgAsset; // right icon (filters icon)
+  final VoidCallback? onTapSliders; // tap on right icon
   final TextEditingController? controller;
 
   const StoreSearchBar({

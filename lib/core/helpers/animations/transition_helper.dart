@@ -16,10 +16,7 @@ Route createRoute(Widget page, TransitionType transitionType) {
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
       switch (transitionType) {
         case TransitionType.fade:
-          return FadeTransition(
-            opacity: animation,
-            child: child,
-          );
+          return FadeTransition(opacity: animation, child: child);
         case TransitionType.slideRight:
           return SlideTransition(
             position: Tween<Offset>(
@@ -54,18 +51,12 @@ Route createRoute(Widget page, TransitionType transitionType) {
           );
         case TransitionType.scale:
           return ScaleTransition(
-            scale: Tween<double>(
-              begin: 0.0,
-              end: 1.0,
-            ).animate(animation),
+            scale: Tween<double>(begin: 0.0, end: 1.0).animate(animation),
             child: child,
           );
         case TransitionType.rotate:
           return RotationTransition(
-            turns: Tween<double>(
-              begin: 0.0,
-              end: 1.0,
-            ).animate(animation),
+            turns: Tween<double>(begin: 0.0, end: 1.0).animate(animation),
             child: child,
           );
       }

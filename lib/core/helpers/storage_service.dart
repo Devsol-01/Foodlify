@@ -7,7 +7,7 @@ StorageService get storageService => Get.find();
 
 class StorageService {
   Logger logger = Logger('StorageService');
-   GetStorage storage = GetStorage();
+  GetStorage storage = GetStorage();
 
   static final StorageService _cache = StorageService._internal();
 
@@ -15,7 +15,7 @@ class StorageService {
     return _cache;
   }
 
-   RxString subscriptionId = "".obs;
+  RxString subscriptionId = "".obs;
 
   StorageService._internal() {
     init();
@@ -47,7 +47,4 @@ class StorageService {
     logger.log('removing data with key');
     return storage.remove(key);
   }
-
-
-  
 }

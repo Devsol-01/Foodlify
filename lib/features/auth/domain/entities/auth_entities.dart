@@ -3,7 +3,9 @@ import 'auth_value_object.dart';
 
 /// ---- Enums ----
 enum AuthProvider { otpPhone, otpEmail, google, apple, guest }
+
 enum DevicePlatform { android, ios, web, desktop }
+
 enum PermissionSetting { granted, denied, limited, notDetermined }
 
 /// ---- Entities (plain Dart, immutable-by-convention) ----
@@ -62,6 +64,7 @@ class PermissionState {
 
 class GeoSnapshot {
   final GeoPointVO point;
+
   /// Accuracy in meters (nullable).
   final double? accuracyMeters;
   final DateTime timestamp;
@@ -92,9 +95,9 @@ class UserProfile {
   final DateTime createdAt;
 
   /// Optional enrichment
-  final Gender? gender;           // normalized: male/female/non_binary/unspecified
-  final Birthday? birthday;   // "MM/DD" or empty
-  final ReferralCode? referral;   // A-Z0-9 (<=16) or empty
+  final Gender? gender; // normalized: male/female/non_binary/unspecified
+  final Birthday? birthday; // "MM/DD" or empty
+  final ReferralCode? referral; // A-Z0-9 (<=16) or empty
 
   /// Linked-provider flags
   final bool hasGoogle;
@@ -152,11 +155,7 @@ class LinkedAccounts {
     this.hasOtp = false,
   });
 
-  LinkedAccounts copyWith({
-    bool? hasGoogle,
-    bool? hasApple,
-    bool? hasOtp,
-  }) {
+  LinkedAccounts copyWith({bool? hasGoogle, bool? hasApple, bool? hasOtp}) {
     return LinkedAccounts(
       hasGoogle: hasGoogle ?? this.hasGoogle,
       hasApple: hasApple ?? this.hasApple,

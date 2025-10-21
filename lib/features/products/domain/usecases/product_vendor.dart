@@ -16,7 +16,10 @@ class GetVendorDetails {
     required VendorId vendorId,
     String? geoHashOrCity,
   }) {
-    return repo.getVendorDetails(vendorId: vendorId, geoHashOrCity: geoHashOrCity);
+    return repo.getVendorDetails(
+      vendorId: vendorId,
+      geoHashOrCity: geoHashOrCity,
+    );
   }
 }
 

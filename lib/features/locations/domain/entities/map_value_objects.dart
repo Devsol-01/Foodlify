@@ -11,10 +11,14 @@ class Latitude extends ValueObject<double> {
 
   factory Latitude(double input) {
     if (input < -90 || input > 90) {
-      return Latitude._(left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Latitude must be between -90 and 90',
-      )));
+      return Latitude._(
+        left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Latitude must be between -90 and 90',
+          ),
+        ),
+      );
     }
     return Latitude._(right(input));
   }
@@ -29,10 +33,14 @@ class Longitude extends ValueObject<double> {
 
   factory Longitude(double input) {
     if (input < -180 || input > 180) {
-      return Longitude._(left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Longitude must be between -180 and 180',
-      )));
+      return Longitude._(
+        left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Longitude must be between -180 and 180',
+          ),
+        ),
+      );
     }
     return Longitude._(right(input));
   }
@@ -45,8 +53,9 @@ class AddressLine extends ValueObject<String> {
   @override
   final Either<ValueFailure<String>, String> value;
 
-  factory AddressLine(String input) =>
-      AddressLine._(validateRequiredString(input, message: 'Address line required'));
+  factory AddressLine(String input) => AddressLine._(
+    validateRequiredString(input, message: 'Address line required'),
+  );
 
   const AddressLine._(this.value);
 }
@@ -78,8 +87,9 @@ class PostalCode extends ValueObject<String> {
   @override
   final Either<ValueFailure<String>, String> value;
 
-  factory PostalCode(String input) =>
-      PostalCode._(validateRequiredString(input, message: 'Postal code required'));
+  factory PostalCode(String input) => PostalCode._(
+    validateRequiredString(input, message: 'Postal code required'),
+  );
 
   const PostalCode._(this.value);
 }
@@ -92,10 +102,14 @@ class CountryCode2 extends ValueObject<String> {
   factory CountryCode2(String input) {
     final normalized = input.toUpperCase();
     if (normalized.length != 2) {
-      return CountryCode2._(left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Country code must be ISO Alpha-2',
-      )));
+      return CountryCode2._(
+        left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Country code must be ISO Alpha-2',
+          ),
+        ),
+      );
     }
     return CountryCode2._(right(normalized));
   }
@@ -117,18 +131,21 @@ class PlaceLabel extends ValueObject<String> {
 /// GeoPoint (lat/lng pair)
 class GeoPointVO extends ValueObject<Tuple2<Latitude, Longitude>> {
   @override
-  final Either<ValueFailure<Tuple2<Latitude, Longitude>>, Tuple2<Latitude, Longitude>> value;
+  final Either<
+    ValueFailure<Tuple2<Latitude, Longitude>>,
+    Tuple2<Latitude, Longitude>
+  >
+  value;
 
-  factory GeoPointVO({
-    required Latitude lat,
-    required Longitude lng,
-  }) {
+  factory GeoPointVO({required Latitude lat, required Longitude lng}) {
     if (!lat.isValid() || !lng.isValid()) {
       return GeoPointVO._(
-        left(ValueFailure.custom(
-          failedValue: Tuple2(lat, lng),
-          message: 'Invalid GeoPoint: latitude or longitude out of range',
-        )),
+        left(
+          ValueFailure.custom(
+            failedValue: Tuple2(lat, lng),
+            message: 'Invalid GeoPoint: latitude or longitude out of range',
+          ),
+        ),
       );
     }
     return GeoPointVO._(right(Tuple2(lat, lng)));
@@ -138,17 +155,15 @@ class GeoPointVO extends ValueObject<Tuple2<Latitude, Longitude>> {
 
   /// Crash-only getters
   double get latOrCrash => value.fold(
-        (_) => throw Exception('Invalid latitude'),
-        (pair) => pair.value1.getOrCrash(),
+    (_) => throw Exception('Invalid latitude'),
+    (pair) => pair.value1.getOrCrash(),
   );
 
   double get lngOrCrash => value.fold(
-        (_) => throw Exception('Invalid longitude'),
-        (pair) => pair.value2.getOrCrash(),
+    (_) => throw Exception('Invalid longitude'),
+    (pair) => pair.value2.getOrCrash(),
   );
 }
-
-
 
 /// Accuracy (meters). Optional in entities, but VO ensures non-negative.
 class AccuracyMeters extends ValueObject<double> {
@@ -156,10 +171,14 @@ class AccuracyMeters extends ValueObject<double> {
   final Either<ValueFailure<double>, double> value;
   factory AccuracyMeters(double input) {
     if (input < 0) {
-      return AccuracyMeters._(left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Accuracy cannot be negative',
-      )));
+      return AccuracyMeters._(
+        left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Accuracy cannot be negative',
+          ),
+        ),
+      );
     }
     return AccuracyMeters._(right(input));
   }

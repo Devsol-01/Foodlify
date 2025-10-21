@@ -20,10 +20,7 @@ class AnimatedAppear extends StatelessWidget {
       builder: (context, double value, childWidget) {
         return Transform.translate(
           offset: Offset(0, value),
-          child: Opacity(
-            opacity: 1 - (value / offsetY),
-            child: childWidget,
-          ),
+          child: Opacity(opacity: 1 - (value / offsetY), child: childWidget),
         );
       },
       child: child,

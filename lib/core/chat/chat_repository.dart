@@ -19,5 +19,10 @@ abstract class ChatRepository {
   Future<void> nack(String messageId, {Duration? delay});
 
   /// Signal typing indicator for a role.
-  Future<void> typing(PubSubTopic topic, {required String conversationId, required String actorId, required bool isTyping});
+  Future<void> typing(
+    PubSubTopic topic, {
+    required String conversationId,
+    required String actorId,
+    required bool isTyping,
+  });
 }

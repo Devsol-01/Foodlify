@@ -18,14 +18,17 @@ class ApiException implements Exception {
   final dynamic statusCode;
   final dynamic data;
 
-  ApiException(
-      {required this.message, required this.statusCode, required this.data});
+  ApiException({
+    required this.message,
+    required this.statusCode,
+    required this.data,
+  });
 
   factory ApiException.fromJson(Map<String, dynamic> json) => ApiException(
-        message: json['message'],
-        statusCode: json['status'],
-        data: json['data'],
-      );
+    message: json['message'],
+    statusCode: json['status'],
+    data: json['data'],
+  );
 
   @override
   String toString() => 'ApiException: $message (status code: $statusCode)';

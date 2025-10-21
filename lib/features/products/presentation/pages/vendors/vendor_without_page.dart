@@ -11,13 +11,22 @@ class VendorPage extends StatelessWidget {
     final s = MediaQuery.of(context).size.width / 390.0;
 
     // fixed heights (rounded to whole px so Sliver geometry is valid)
-    final double headerH = (56 * s).roundToDouble();          // app bar row
-    final double searchH = (12 * s                          // top pad
-        + 46 * s                                            // search box
-        + 12 * s                                            // gap
-        + 42 * s                                            // tabs row
-        + 10 * s)                                           // bottom pad
-        .roundToDouble();
+    final double headerH = (56 * s).roundToDouble(); // app bar row
+    final double searchH =
+        (12 *
+                    s // top pad
+                    +
+                46 *
+                    s // search box
+                    +
+                12 *
+                    s // gap
+                    +
+                42 *
+                    s // tabs row
+                    +
+                10 * s) // bottom pad
+            .roundToDouble();
 
     return Scaffold(
       backgroundColor: whiteColor,
@@ -56,7 +65,7 @@ class VendorPage extends StatelessWidget {
                   scale: s,
                   title: 'Tokio Smash Burger',
                   subtitle:
-                  'Double beef, cheddar, grilled onions, house sauce.',
+                      'Double beef, cheddar, grilled onions, house sauce.',
                   priceText: '₦5,000.00',
                   // replace with your asset
                   imageAsset: 'assets/demo/food_1.jpg',
@@ -86,7 +95,7 @@ class VendorPage extends StatelessWidget {
                   scale: s,
                   title: 'Miso Salmon Bowl',
                   subtitle:
-                  'Char-grilled salmon fillet with miso glaze, sticky rice.',
+                      'Char-grilled salmon fillet with miso glaze, sticky rice.',
                   priceText: '₦3,000.00',
                   imageAsset: 'assets/demo/food_5.jpg',
                 ),
@@ -188,7 +197,7 @@ class _SearchTabsCard extends StatelessWidget {
                     color: Color(0x14000000),
                     blurRadius: 10,
                     offset: Offset(0, 2),
-                  )
+                  ),
                 ],
               ),
               padding: EdgeInsets.symmetric(horizontal: 14 * scale),
@@ -219,12 +228,12 @@ class _SearchTabsCard extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16 * scale),
               scrollDirection: Axis.horizontal,
               children: [
-                _TabChip(label: 'All',     active: true,  s: scale),
-                _TabChip(label: 'Menu',    s: scale),
-                _TabChip(label: 'Chips',   s: scale),
+                _TabChip(label: 'All', active: true, s: scale),
+                _TabChip(label: 'Menu', s: scale),
+                _TabChip(label: 'Chips', s: scale),
                 _TabChip(label: 'Protein', s: scale),
-                _TabChip(label: 'Sides',   s: scale),
-                _TabChip(label: 'Drinks',  s: scale),
+                _TabChip(label: 'Sides', s: scale),
+                _TabChip(label: 'Drinks', s: scale),
                 SizedBox(width: 8 * scale),
               ],
             ),
@@ -254,9 +263,11 @@ class _TabChip extends StatelessWidget {
         children: [
           Text(
             label,
-            style: sat(15 * s,
-                w: active ? FontWeight.w500 : FontWeight.w400,
-                c: active ? kText : kSub),
+            style: sat(
+              15 * s,
+              w: active ? FontWeight.w500 : FontWeight.w400,
+              c: active ? kText : kSub,
+            ),
           ),
           SizedBox(height: 6 * s),
           AnimatedContainer(
@@ -286,7 +297,11 @@ class _FixedHeaderDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => height;
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => child;
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) => child;
 
   @override
   bool shouldRebuild(covariant _FixedHeaderDelegate oldDelegate) =>
@@ -312,7 +327,12 @@ class _MenuRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16 * scale, 12 * scale, 16 * scale, 12 * scale),
+      padding: EdgeInsets.fromLTRB(
+        16 * scale,
+        12 * scale,
+        16 * scale,
+        12 * scale,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -349,10 +369,7 @@ class _MenuRow extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 10 * scale),
-                    Text(
-                      priceText,
-                      style: sat(14 * scale, w: FontWeight.w600),
-                    ),
+                    Text(priceText, style: sat(14 * scale, w: FontWeight.w600)),
                   ],
                 ),
                 SizedBox(height: 8 * scale),
@@ -369,11 +386,24 @@ class _MenuRow extends StatelessWidget {
                   height: 42 * scale,
                   child: OutlinedButton.icon(
                     onPressed: () {},
-                    icon: Icon(Icons.add_rounded, size: 20 * scale, color: primaryColor),
-                    label: Text('Add', style: sat(15 * scale, w: FontWeight.w500, c: primaryColor)),
+                    icon: Icon(
+                      Icons.add_rounded,
+                      size: 20 * scale,
+                      color: primaryColor,
+                    ),
+                    label: Text(
+                      'Add',
+                      style: sat(
+                        15 * scale,
+                        w: FontWeight.w500,
+                        c: primaryColor,
+                      ),
+                    ),
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(color: primaryColor, width: 1),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                       padding: EdgeInsets.symmetric(horizontal: 18 * scale),
                       foregroundColor: primaryColor,
                     ),
@@ -415,20 +445,32 @@ class _CartBar extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16 * scale),
           child: Row(
             children: [
-              Text('View cart', style: sat(16 * scale, w: FontWeight.w600, c: Colors.white)),
+              Text(
+                'View cart',
+                style: sat(16 * scale, w: FontWeight.w600, c: Colors.white),
+              ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(999),
                 ),
-                child: Text('$count', style: sat(14 * scale, w: FontWeight.w700, c: Colors.white)),
+                child: Text(
+                  '$count',
+                  style: sat(14 * scale, w: FontWeight.w700, c: Colors.white),
+                ),
               ),
               SizedBox(width: 10 * scale),
               const Icon(Icons.shopping_bag_outlined, color: Colors.white),
               SizedBox(width: 10 * scale),
-              Text(totalText, style: sat(16 * scale, w: FontWeight.w700, c: Colors.white)),
+              Text(
+                totalText,
+                style: sat(16 * scale, w: FontWeight.w700, c: Colors.white),
+              ),
             ],
           ),
         ),

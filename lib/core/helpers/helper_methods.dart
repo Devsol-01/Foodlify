@@ -13,10 +13,11 @@ Color hexToColor(String hexString) {
   return Color(int.parse(buffer.toString(), radix: 16));
 }
 
-double sumGrandTotal2(
-    {required double amount,
-    required double deliveryFee,
-    required double vat}) {
+double sumGrandTotal2({
+  required double amount,
+  required double deliveryFee,
+  required double vat,
+}) {
   double total = amount + deliveryFee + vat;
 
   return total;
@@ -98,9 +99,10 @@ DateTime _parseTime(String time, DateTime now) {
   }
 }
 
-
-String abbreviatefirstAndLastName(
-    {required String firstName, required String lastName}) {
+String abbreviatefirstAndLastName({
+  required String firstName,
+  required String lastName,
+}) {
   if (firstName.isEmpty || lastName.isEmpty) {
     return '';
   }
@@ -129,11 +131,16 @@ class SafeCachedNetworkImageProvider extends CachedNetworkImageProvider {
   final ImageProvider? fallbackImage;
   final int? decode;
 
-  const SafeCachedNetworkImageProvider(super.url,
-      {this.fallbackImage, this.decode});
+  const SafeCachedNetworkImageProvider(
+    super.url, {
+    this.fallbackImage,
+    this.decode,
+  });
 
   ImageStreamCompleter load(
-      CachedNetworkImageProvider key, ImageDecoderCallback decode) {
+    CachedNetworkImageProvider key,
+    ImageDecoderCallback decode,
+  ) {
     try {
       return super.loadImage(key, decode);
     } catch (e) {
@@ -177,7 +184,8 @@ double calculateDistance({
   double dLon = lon2Rad - lon1Rad;
 
   // Haversine formula
-  double a = sin(dLat / 2) * sin(dLat / 2) +
+  double a =
+      sin(dLat / 2) * sin(dLat / 2) +
       cos(lat1Rad) * cos(lat2Rad) * sin(dLon / 2) * sin(dLon / 2);
   double c = 2 * atan2(sqrt(a), sqrt(1 - a));
 
@@ -257,10 +265,7 @@ String formatDateAsDigit({required String isoString}) {
 
 Future<dynamic> routeTo(BuildContext context, Route<dynamic> route) {
   return Future.delayed(const Duration(milliseconds: 300), () {
-    Navigator.push(
-      context,
-      route,
-    );
+    Navigator.push(context, route);
   });
 }
 

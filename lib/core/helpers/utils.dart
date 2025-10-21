@@ -9,17 +9,21 @@ var nairaFormat = NumberFormat.simpleCurrency(name: 'NGN');
 NumberFormat currency(context) {
   Locale locale = Localizations.localeOf(context);
   var format = NumberFormat.simpleCurrency(
-      locale: Platform.localeName, name: 'NGN', decimalDigits: 2);
+    locale: Platform.localeName,
+    name: 'NGN',
+    decimalDigits: 2,
+  );
   return format;
 }
-
 
 class DNumberInputFormatter extends TextInputFormatter {
   final NumberFormat _formatter = NumberFormat("#,###", "en_US");
 
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     // Remove any non-digit characters (including commas)
     String newText = newValue.text.replaceAll(RegExp(r'[^\d]'), '');
 
@@ -50,4 +54,3 @@ class DNumberInputFormatter extends TextInputFormatter {
     return int.parse(formattedString.replaceAll(RegExp(r'[^\d]'), ''));
   }
 }
-

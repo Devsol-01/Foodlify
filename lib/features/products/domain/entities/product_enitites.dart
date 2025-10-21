@@ -2,7 +2,6 @@ import 'package:foodlify/features/products/domain/entities/product_type_entities
 
 import 'product_value_objects.dart';
 
-
 /// Lightweight vendor card
 class VendorSummary {
   final VendorId id;
@@ -14,12 +13,12 @@ class VendorSummary {
   final ImageUrl? heroImageUrl;
 
   /// Reputation & metrics
-  final Rating rating;       // e.g. 4.5 (0..5)
-  final int ratingCount;     // e.g. 152
+  final Rating rating; // e.g. 4.5 (0..5)
+  final int ratingCount; // e.g. 152
 
   /// Logistics
-  final Money deliveryFee;   // currency-aware
-  final EtaMinutes eta;      // e.g. 25–35 mins encapsulated in VO
+  final Money deliveryFee; // currency-aware
+  final EtaMinutes eta; // e.g. 25–35 mins encapsulated in VO
   final DistanceKm distance; // distance VO
 
   /// State
@@ -27,9 +26,9 @@ class VendorSummary {
   final bool isFavorite;
 
   /// Classification / marketing
-  final List<String> tags;        // e.g. ["fast_food","burger"]
-  final List<String> categories;  // e.g. ["american","grill"]
-  final List<String> promos;      // small labels like "10% off"
+  final List<String> tags; // e.g. ["fast_food","burger"]
+  final List<String> categories; // e.g. ["american","grill"]
+  final List<String> promos; // small labels like "10% off"
   final List<String> collections; // e.g. ["restaurant","pharmacy","grocery"]
 
   const VendorSummary({
@@ -90,7 +89,6 @@ class VendorSummary {
     );
   }
 }
-
 
 /// Lightweight product card
 class ItemSummary {
@@ -153,7 +151,6 @@ class SearchEntry {
   });
 }
 
-
 /// Category entity (UI-friendly name + machine token)
 class Category {
   final String id; // uuid or slug
@@ -193,8 +190,6 @@ class Collection {
     this.backgroundHex,
   });
 }
-
-
 
 /// Simple type aliases (you can replace with dedicated VOs if you prefer).
 typedef Cursor = String; // server paging cursor
@@ -260,7 +255,6 @@ class MenuSectionPage {
 }
 
 /// Optional richer vendor profile used by the vendor screen.
-
 
 class VendorDetails extends VendorSummary {
   final String? description;

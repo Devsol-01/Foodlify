@@ -6,5 +6,6 @@ class PermissionResult {
 
   const PermissionResult({required this.status, required this.didPrompt});
 
-  bool get isGranted => status == PermissionStatus.granted || status == PermissionStatus.limited;
+  bool get isGranted =>
+      status == PermissionStatus.granted || status == PermissionStatus.limited;
 }

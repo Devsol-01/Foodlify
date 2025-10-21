@@ -14,9 +14,9 @@ class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
   // Tunables — nice & slow
   static const kWaitBeforeExplode = Duration(seconds: 2);
-  static const kBreathDur  = Duration(milliseconds: 900);
-  static const kExplodeDur = Duration(milliseconds: 900);  // was 600
-  static const kFadeToNext = Duration(milliseconds: 800);  // was 300
+  static const kBreathDur = Duration(milliseconds: 900);
+  static const kExplodeDur = Duration(milliseconds: 900); // was 600
+  static const kFadeToNext = Duration(milliseconds: 800); // was 300
 
   // Breathing
   late final AnimationController _breath;
@@ -35,9 +35,10 @@ class _SplashScreenState extends State<SplashScreen>
 
     // 1) Breathing loop
     _breath = AnimationController(vsync: this, duration: kBreathDur);
-    _scale = Tween(begin: 0.96, end: 1.04)
-        .chain(CurveTween(curve: Curves.easeInOut))
-        .animate(_breath);
+    _scale = Tween(
+      begin: 0.96,
+      end: 1.04,
+    ).chain(CurveTween(curve: Curves.easeInOut)).animate(_breath);
     _breath.repeat(reverse: true);
 
     // 2) Explode overlay
@@ -68,23 +69,25 @@ class _SplashScreenState extends State<SplashScreen>
         transitionDuration: kFadeToNext,
         pageBuilder: (_, __, ___) => const AuthScreen(),
         transitionsBuilder: (_, anim, __, child) {
-          final curved = CurvedAnimation(parent: anim, curve: Curves.easeOutCubic);
-          final fade   = curved;
-          final slide  = Tween<Offset>(begin: const Offset(0, 0.02), end: Offset.zero)
-              .chain(CurveTween(curve: Curves.easeOut))
-              .animate(curved);
-          final scale  = Tween<double>(begin: 0.98, end: 1.0)
-              .chain(CurveTween(curve: Curves.easeOutCubic))
-              .animate(curved);
+          final curved = CurvedAnimation(
+            parent: anim,
+            curve: Curves.easeOutCubic,
+          );
+          final fade = curved;
+          final slide = Tween<Offset>(
+            begin: const Offset(0, 0.02),
+            end: Offset.zero,
+          ).chain(CurveTween(curve: Curves.easeOut)).animate(curved);
+          final scale = Tween<double>(
+            begin: 0.98,
+            end: 1.0,
+          ).chain(CurveTween(curve: Curves.easeOutCubic)).animate(curved);
 
           return FadeTransition(
             opacity: fade,
             child: SlideTransition(
               position: slide,
-              child: ScaleTransition(
-                scale: scale,
-                child: child,
-              ),
+              child: ScaleTransition(scale: scale, child: child),
             ),
           );
         },

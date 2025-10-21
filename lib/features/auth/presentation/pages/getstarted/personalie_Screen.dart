@@ -128,9 +128,17 @@ class _PersonalizedScreenState extends State<PersonalizedScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _chipSection('What best describes you?', _descriptions, _selectedDescriptions),
+              _chipSection(
+                'What best describes you?',
+                _descriptions,
+                _selectedDescriptions,
+              ),
               const SizedBox(height: 28),
-              _chipSection('What will you be using Foodlify for?', _goals, _selectedGoals),
+              _chipSection(
+                'What will you be using Foodlify for?',
+                _goals,
+                _selectedGoals,
+              ),
 
               // Extra space so the last chips don't hide behind bottom bar when scrolling
               const SizedBox(height: 100),
@@ -164,7 +172,10 @@ class _PersonalizedScreenState extends State<PersonalizedScreen> {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            child: const Text('Continue', style: TextStyle(color: Colors.white)),
+            child: const Text(
+              'Continue',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ),
       ),

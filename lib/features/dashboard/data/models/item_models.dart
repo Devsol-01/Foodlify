@@ -8,13 +8,13 @@ enum ProductKind { food, drink, grocery, pharmacy, beauty, household, other }
 /// Minimal card data used in rails/grids across verticals.
 class ItemSummary {
   final String id;
-  final ProductKind kind;         // NEW
+  final ProductKind kind; // NEW
   final String vendorId;
   final String vendorName;
   final String title;
   final String imageUrl;
-  final Price price;              // with discount support
-  final bool hasOptions;          // true => open option picker
+  final Price price; // with discount support
+  final bool hasOptions; // true => open option picker
   final bool isFavorite;
   final double rating;
   final List<PromoBadge> promos;
@@ -39,16 +39,16 @@ class ItemSummary {
 }
 
 class Price {
-  final Money current;       // effective price
-  final Money? compareAt;    // crossed-out original price
-  final Unit? per;           // e.g. per "500 ml", "1 pack", "1 tablet"
+  final Money current; // effective price
+  final Money? compareAt; // crossed-out original price
+  final Unit? per; // e.g. per "500 ml", "1 pack", "1 tablet"
   const Price({required this.current, this.compareAt, this.per});
 }
 
 class Unit {
-  final String label;        // "500 ml", "1 tablet", "2L", "250 g"
-  final double? quantity;    // numeric if useful
-  final String? system;      // "ml","g","tablet","pack"
+  final String label; // "500 ml", "1 tablet", "2L", "250 g"
+  final double? quantity; // numeric if useful
+  final String? system; // "ml","g","tablet","pack"
   const Unit({required this.label, this.quantity, this.system});
 }
 
@@ -56,8 +56,8 @@ class Unit {
 class ItemDetails {
   final ItemSummary base;
   final String? description;
-  final List<OptionGroup> groups;     // empty for simple items
-  final ItemAttributes attrs;         // NEW: vertical specific fields
+  final List<OptionGroup> groups; // empty for simple items
+  final ItemAttributes attrs; // NEW: vertical specific fields
   final String? etag;
   final DateTime? lastModified;
 
@@ -74,19 +74,19 @@ class ItemDetails {
 /// Attribute bag: populate only what applies to that vertical.
 class ItemAttributes {
   // Food/Drink
-  final List<Allergen> allergens;     // e.g. ["nuts","gluten"]
-  final Nutrition? nutrition;         // kcal, protein, etc.
+  final List<Allergen> allergens; // e.g. ["nuts","gluten"]
+  final Nutrition? nutrition; // kcal, protein, etc.
   // Drinks
-  final double? alcoholByVolume;      // % ABV
+  final double? alcoholByVolume; // % ABV
   // Pharmacy
   final bool? requiresPrescription;
-  final String? activeIngredients;    // "Paracetamol 500mg"
-  final String? dosage;               // "1 tablet every 8 hours"
+  final String? activeIngredients; // "Paracetamol 500mg"
+  final String? dosage; // "1 tablet every 8 hours"
   final DateTime? expiryDate;
   // Grocery/Household
-  final String? packInfo;             // "6 x 330ml", "2 rolls"
+  final String? packInfo; // "6 x 330ml", "2 rolls"
   // Generic
-  final Map<String, String> extra;    // flexible map for future
+  final Map<String, String> extra; // flexible map for future
 
   const ItemAttributes({
     this.allergens = const [],
@@ -102,11 +102,11 @@ class ItemAttributes {
 }
 
 class Nutrition {
-  final int kcal;                // per portion or per 100g (state which in label)
+  final int kcal; // per portion or per 100g (state which in label)
   final double proteinG;
   final double fatG;
   final double carbsG;
-  final String basisLabel;       // "per serving" / "per 100g"
+  final String basisLabel; // "per serving" / "per 100g"
   const Nutrition({
     required this.kcal,
     required this.proteinG,
@@ -116,7 +116,11 @@ class Nutrition {
   });
 }
 
-class Allergen { final String id; final String label; const Allergen(this.id, this.label); }
+class Allergen {
+  final String id;
+  final String label;
+  const Allergen(this.id, this.label);
+}
 
 /// Option groups (single/multi) for add-ons, sizes, packs, etc.
 class OptionGroup {
@@ -140,8 +144,8 @@ enum GroupType { single, multi }
 
 class OptionItem {
   final String id;
-  final String label;             // "Large 500ml", "With Cheese"
-  final Money? priceDelta;        // +₦300 (null/0 = free)
+  final String label; // "Large 500ml", "With Cheese"
+  final Money? priceDelta; // +₦300 (null/0 = free)
   final bool available;
   const OptionItem({
     required this.id,
@@ -153,8 +157,8 @@ class OptionItem {
 
 /// Compliance bits shared across verticals (age, region, etc.)
 class ComplianceFlags {
-  final bool ageRestricted;       // e.g. alcohol
-  final int? minAge;              // 18 / 21
+  final bool ageRestricted; // e.g. alcohol
+  final int? minAge; // 18 / 21
   final List<String> regionLocks; // blocked markets
   const ComplianceFlags({
     this.ageRestricted = false,

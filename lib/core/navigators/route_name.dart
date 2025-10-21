@@ -33,7 +33,7 @@ class RouteName {
   static const String favorites = '/favorites';
   static const String checkoutPage = '/checkoutPage';
   static const String viewCoupon = '/viewCoupon';
-   static const String couponsPage = '/couponsPage';
+  static const String couponsPage = '/couponsPage';
   static const String referralPage = '/referralPage';
   static const String orderTracking = '/order_tracking';
   static const String foodlifyAiDashboard = '/foodlify_ai_dashboard';
@@ -44,9 +44,4 @@ class RouteName {
   static const String groceryDetails = '/groceryDetails';
 
   //----------------------------------------------------------------
-
-
-  
-
- 
 }

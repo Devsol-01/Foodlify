@@ -32,7 +32,10 @@ class AddressEntity {
 
   /// Safe display (returns null if any required VO invalid).
   String? tryFullAddress() {
-    if (!line1.isValid() || !city.isValid() || !state.isValid() || !countryCode.isValid()) {
+    if (!line1.isValid() ||
+        !city.isValid() ||
+        !state.isValid() ||
+        !countryCode.isValid()) {
       return null;
     }
     final parts = <String>[
@@ -48,8 +51,8 @@ class AddressEntity {
 
 /// Represents a saved place (e.g., Home, Work, Guest).
 class SavedPlace {
-  final String id;            // DB identity (uuid)
-  final PlaceLabel label;     // "Home", "Work", "Guest"
+  final String id; // DB identity (uuid)
+  final PlaceLabel label; // "Home", "Work", "Guest"
   final AddressEntity address;
   final bool isDefault;
 

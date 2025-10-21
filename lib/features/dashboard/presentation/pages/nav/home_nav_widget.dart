@@ -11,9 +11,9 @@ class AppBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onChanged;
   final Color? background;
-  final Color? activeColor;   // defaults to Theme.of(context).primaryColor
+  final Color? activeColor; // defaults to Theme.of(context).primaryColor
   final Color? inactiveColor; // defaults to Colors.grey
-  final Color? tapOverlay;    // light grey tap feedback
+  final Color? tapOverlay; // light grey tap feedback
   final EdgeInsets? padding;
 
   final List<NavSpec> items;
@@ -43,7 +43,8 @@ class AppBottomNav extends StatelessWidget {
     final isTablet = width >= 720;
     final iconSize = isTablet ? 28.0 : 24.0;
     final fontSize = isTablet ? 14.0 : 12.0;
-    final pad = padding ??
+    final pad =
+        padding ??
         EdgeInsets.only(
           left: isTablet ? 24 : 12,
           right: isTablet ? 24 : 12,
@@ -143,7 +144,9 @@ class _NavItemState extends State<_NavItem> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(
-            color: _scale < 1.0 ? widget.overlayColor : Colors.transparent, // light grey on press
+            color: _scale < 1.0
+                ? widget.overlayColor
+                : Colors.transparent, // light grey on press
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(

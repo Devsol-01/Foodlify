@@ -158,37 +158,39 @@ class _OrdersPageState extends State<OrdersPage> {
                       onPressed: !hasCart
                           ? null
                           : () async {
-                        final idx = 0; // open first line for demo
-                        final line = _cartOrders[idx];
+                              final idx = 0; // open first line for demo
+                              final line = _cartOrders[idx];
 
-                        final res = await showOrderReviewSheet<ORSResult>(
-                          context,
-                          item: line.toORSItem(
-                            extras: const [], // map your own extras if any
-                          ),
-                          subtotalText: line.subtotalText,
-                          onDelete: () {
-                            setState(() => _cartOrders.removeAt(idx));
-                            Navigator.pop(context);
-                          },
-                          onEditExtras: () {},
-                          onAddMore: () {},
-                        );
+                              final res = await showOrderReviewSheet<ORSResult>(
+                                context,
+                                item: line.toORSItem(
+                                  extras:
+                                      const [], // map your own extras if any
+                                ),
+                                subtotalText: line.subtotalText,
+                                onDelete: () {
+                                  setState(() => _cartOrders.removeAt(idx));
+                                  Navigator.pop(context);
+                                },
+                                onEditExtras: () {},
+                                onAddMore: () {},
+                              );
 
-                        if (!mounted || res == null) return;
+                              if (!mounted || res == null) return;
 
-                        // If you keep numeric totals, recompute here then format `.00`.
-                        // For now we keep subtotalText as-is.
-                        final updated = line.copyWith(
-                          qty: res.qty,
-                          usedPack: res.usedPack,
-                          // subtotalText: newFormatted,
-                        );
+                              // If you keep numeric totals, recompute here then format `.00`.
+                              // For now we keep subtotalText as-is.
+                              final updated = line.copyWith(
+                                qty: res.qty,
+                                usedPack: res.usedPack,
+                                // subtotalText: newFormatted,
+                              );
 
-                        setState(() {
-                          _cartOrders[idx] = updated; // replace, don't mutate
-                        });
-                      },
+                              setState(() {
+                                _cartOrders[idx] =
+                                    updated; // replace, don't mutate
+                              });
+                            },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primaryColor,
                         foregroundColor: Colors.white,
@@ -308,10 +310,10 @@ class _OrderCardData {
   final String address;
 
   // Order Review Sheet fields
-  final String title;       // line title
-  final String subtitle;    // line subtitle
-  final String imageAsset;  // line image
-  final String priceText;   // unit price (formatted)
+  final String title; // line title
+  final String subtitle; // line subtitle
+  final String imageAsset; // line image
+  final String priceText; // unit price (formatted)
   final int qty;
   final bool usedPack;
   final String subtotalText; // formatted subtotal

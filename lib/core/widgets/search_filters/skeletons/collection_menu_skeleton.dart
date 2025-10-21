@@ -6,10 +6,14 @@ class CollectionMenuSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = MediaQuery.of(context).size.width ?? MediaQuery.of(context).size.width;
+    final w =
+        MediaQuery.of(context).size.width ?? MediaQuery.of(context).size.width;
     final isTablet = w >= 720;
     final cols = isTablet ? 4 : 3;
-    final pad = EdgeInsets.symmetric(horizontal: isTablet ? 24 : 16, vertical: isTablet ? 14 : 12);
+    final pad = EdgeInsets.symmetric(
+      horizontal: isTablet ? 24 : 16,
+      vertical: isTablet ? 14 : 12,
+    );
     final gap = isTablet ? 16.0 : 12.0;
 
     Widget skeletonCard() => _Shimmer(
@@ -30,7 +34,11 @@ class CollectionMenuSkeleton extends StatelessWidget {
           return Wrap(
             runSpacing: gap,
             spacing: gap,
-            children: List.generate(6, (_) => SizedBox(width: itemW, height: itemH, child: skeletonCard())),
+            children: List.generate(
+              6,
+              (_) =>
+                  SizedBox(width: itemW, height: itemH, child: skeletonCard()),
+            ),
           );
         },
       ),
@@ -46,12 +54,18 @@ class _Shimmer extends StatefulWidget {
   State<_Shimmer> createState() => _ShimmerState();
 }
 
-class _ShimmerState extends State<_Shimmer> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-  AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat();
+class _ShimmerState extends State<_Shimmer>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  )..repeat();
 
   @override
-  void dispose() { _c.dispose(); super.dispose(); }
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,8 +77,10 @@ class _ShimmerState extends State<_Shimmer> with SingleTickerProviderStateMixin 
         return ShaderMask(
           blendMode: BlendMode.srcATop,
           shaderCallback: (r) => LinearGradient(
-            begin: Alignment(-1, 0), end: Alignment(2, 0),
-            colors: [base, hi, base], stops: const [0.35, 0.5, 0.65],
+            begin: Alignment(-1, 0),
+            end: Alignment(2, 0),
+            colors: [base, hi, base],
+            stops: const [0.35, 0.5, 0.65],
             transform: GradientRotation(8 * math.pi / 180),
           ).createShader(r),
           child: widget.child,

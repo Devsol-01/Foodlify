@@ -36,8 +36,11 @@ class SFChip extends StatelessWidget {
             Text(label, style: SFTokens.chipText(context, selected: selected)),
             if (showChevron) ...[
               const SizedBox(width: 4),
-              Icon(Icons.keyboard_arrow_down_rounded,
-                  size: 12, color: selected ? Colors.white : SFTokens.text),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 12,
+                color: selected ? Colors.white : SFTokens.text,
+              ),
             ],
           ],
         ),

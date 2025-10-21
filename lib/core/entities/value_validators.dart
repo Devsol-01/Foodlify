@@ -2,7 +2,6 @@ import 'package:dartz/dartz.dart';
 import 'failure.dart';
 // import 'package:kt_dart/kt.dart';
 
-
 Either<ValueFailure<String>, String> validateEmailAddress(String input) {
   const emailRegex =
       r"""^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"""; // use this regex
@@ -46,8 +45,9 @@ Either<ValueFailure<String>, String> validateMobileNumber(String input) {
 }
 
 Either<ValueFailure<String>, String> validateBvn(String input) {
-  final bvnRegex =
-      RegExp(r'^\d{11}$'); // only digits, exactly 11; // exactly 11 digits
+  final bvnRegex = RegExp(
+    r'^\d{11}$',
+  ); // only digits, exactly 11; // exactly 11 digits
   if (bvnRegex.hasMatch(input)) {
     return right(input);
   } else {
@@ -74,15 +74,13 @@ Either<ValueFailure<String>, String> validateSingleLine(String input) {
   }
 }
 
-
 Either<ValueFailure<String>, String> validateMaxStringLength(
-    String input, int maxLength) {
+  String input,
+  int maxLength,
+) {
   return input.length <= maxLength
       ? right(input)
-      : left(ValueFailure.exceedingLength(
-    failedValue: input,
-    max: maxLength,
-  ));
+      : left(ValueFailure.exceedingLength(failedValue: input, max: maxLength));
 }
 
 /// Basic not-empty validator
@@ -94,22 +92,19 @@ Either<ValueFailure<String>, String> validateStringNotEmpty(String input) {
 
 /// Not-empty validator with custom error message
 Either<ValueFailure<String>, String> validateRequiredString(
-    String input, {
-      required String message,
-    }) {
+  String input, {
+  required String message,
+}) {
   return input.trim().isEmpty
-      ? left(ValueFailure.custom(
-    failedValue: input,
-    message: message,
-  ))
+      ? left(ValueFailure.custom(failedValue: input, message: message))
       : right(input);
 }
 
-
-
 Either<ValueFailure<String>, String> validateRegex(
-    String input, String pattern, {required String message}
-    ) {
+  String input,
+  String pattern, {
+  required String message,
+}) {
   final re = RegExp(pattern);
   if (!re.hasMatch(input)) {
     return left(ValueFailure.custom(failedValue: input, message: message));

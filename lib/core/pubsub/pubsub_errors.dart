@@ -1,6 +1,6 @@
 /// Errors that can occur in pub/sub transport.
 class PubSubError implements Exception {
-  final String code;       // e.g., "connect_failed", "unauthorized", "stream_closed"
+  final String code; // e.g., "connect_failed", "unauthorized", "stream_closed"
   final String message;
   final Object? cause;
   final StackTrace? stack;

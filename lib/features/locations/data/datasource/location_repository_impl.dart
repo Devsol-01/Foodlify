@@ -40,8 +40,10 @@ class LocationRepositoryImpl implements ILocationRepository {
     bool highAccuracy = true,
   }) async {
     try {
-      final s = await remote
-          .getCurrentSnapshot(timeout: timeout, highAccuracy: highAccuracy);
+      final s = await remote.getCurrentSnapshot(
+        timeout: timeout,
+        highAccuracy: highAccuracy,
+      );
       await local.saveSnapshot(s);
       return right(s);
     } on TimeoutException {
@@ -82,7 +84,9 @@ class LocationRepositoryImpl implements ILocationRepository {
 
   // ───────── Geocoding ─────────
   @override
-  Future<Either<LocationFailure, AddressEntity>> reverseGeocode(GeoPointVO p) async {
+  Future<Either<LocationFailure, AddressEntity>> reverseGeocode(
+    GeoPointVO p,
+  ) async {
     try {
       final a = await remote.reverseGeocode(p);
       return right(a);
@@ -96,7 +100,9 @@ class LocationRepositoryImpl implements ILocationRepository {
   }
 
   @override
-  Future<Either<LocationFailure, AddressEntity>> forwardGeocode(String q) async {
+  Future<Either<LocationFailure, AddressEntity>> forwardGeocode(
+    String q,
+  ) async {
     try {
       final a = await remote.forwardGeocode(q);
       return right(a);
@@ -111,9 +117,13 @@ class LocationRepositoryImpl implements ILocationRepository {
 
   // ───────── Stream ─────────
   @override
-  Stream<Either<LocationFailure, GeoSnapshot>> watchSnapshots({bool highAccuracy = false}) async* {
+  Stream<Either<LocationFailure, GeoSnapshot>> watchSnapshots({
+    bool highAccuracy = false,
+  }) async* {
     try {
-      await for (final snap in remote.watchSnapshots(highAccuracy: highAccuracy)) {
+      await for (final snap in remote.watchSnapshots(
+        highAccuracy: highAccuracy,
+      )) {
         // Optionally cache each tick
         unawaited(local.saveSnapshot(snap));
         yield right(snap);
@@ -141,7 +151,8 @@ class LocationRepositoryImpl implements ILocationRepository {
   }
 
   @override
-  Future<Either<LocationFailure, Option<GeoSnapshot>>> getCachedSnapshot() async {
+  Future<Either<LocationFailure, Option<GeoSnapshot>>>
+  getCachedSnapshot() async {
     try {
       final s = await local.readSnapshot();
       return right(optionOf(s));
@@ -156,8 +167,13 @@ class LocationRepositoryImpl implements ILocationRepository {
 /// - from Geolocator: PermissionDeniedException, LocationServiceDisabledException, etc.
 /// - from Dio/HTTP: SocketException, DioException, etc.
 class _PermissionDenied implements Exception {}
+
 class _PermissionPermanentlyDenied implements Exception {}
+
 class _ServiceDisabled implements Exception {}
+
 class _PositionUnavailable implements Exception {}
+
 class _NetworkError implements Exception {}
+
 class _GeocodingFailed implements Exception {}

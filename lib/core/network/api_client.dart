@@ -9,11 +9,11 @@ class ApiClient {
 
   // JSON POST
   Future<Map<String, dynamic>> post(
-      String path, {
-        Map<String, dynamic>? body,
-        Map<String, String>? headers,
-        Map<String, dynamic>? query,
-      }) async {
+    String path, {
+    Map<String, dynamic>? body,
+    Map<String, String>? headers,
+    Map<String, dynamic>? query,
+  }) async {
     try {
       final resp = await _dio.post<Map<String, dynamic>>(
         path,
@@ -29,10 +29,10 @@ class ApiClient {
 
   // JSON GET
   Future<Map<String, dynamic>> get(
-      String path, {
-        Map<String, String>? headers,
-        Map<String, dynamic>? query,
-      }) async {
+    String path, {
+    Map<String, String>? headers,
+    Map<String, dynamic>? query,
+  }) async {
     try {
       final resp = await _dio.get<Map<String, dynamic>>(
         path,

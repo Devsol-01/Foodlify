@@ -1,4 +1,3 @@
-
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -31,21 +30,54 @@ class HomeHeaderSkeleton extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _SkLine(width: 140, height: isTablet ? 14 : 12, animated: !reduceMotion, margin: const EdgeInsets.only(bottom: 8)),
+                _SkLine(
+                  width: 140,
+                  height: isTablet ? 14 : 12,
+                  animated: !reduceMotion,
+                  margin: const EdgeInsets.only(bottom: 8),
+                ),
                 Row(
                   children: [
-                    _SkBox(width: 16, height: 16, radius: 8, animated: !reduceMotion, margin: const EdgeInsets.only(right: 6)),
-                    Expanded(child: _SkLine(height: isTablet ? 22 : 18, radius: 8, animated: !reduceMotion)),
+                    _SkBox(
+                      width: 16,
+                      height: 16,
+                      radius: 8,
+                      animated: !reduceMotion,
+                      margin: const EdgeInsets.only(right: 6),
+                    ),
+                    Expanded(
+                      child: _SkLine(
+                        height: isTablet ? 22 : 18,
+                        radius: 8,
+                        animated: !reduceMotion,
+                      ),
+                    ),
                     const SizedBox(width: 18),
-                    _SkBox(width: 18, height: 18, radius: 6, animated: !reduceMotion),
+                    _SkBox(
+                      width: 18,
+                      height: 18,
+                      radius: 6,
+                      animated: !reduceMotion,
+                    ),
                   ],
                 ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          _SkBox(width: isTablet ? 66 : 56, height: isTablet ? 38 : 32, radius: 20, animated: !reduceMotion, margin: const EdgeInsets.only(right: 10)),
-          _SkBox(width: isTablet ? 52 : 46, height: isTablet ? 38 : 32, radius: 20, animated: !reduceMotion),
+          _SkBox(
+            width: isTablet ? 66 : 56,
+            height: isTablet ? 38 : 32,
+            radius: 20,
+            animated: !reduceMotion,
+            margin: const EdgeInsets.only(right: 10),
+          ),
+          _SkBox(
+            width: isTablet ? 52 : 46,
+            height: isTablet ? 38 : 32,
+            radius: 20,
+            animated: !reduceMotion,
+          ),
         ],
       ),
     );
@@ -56,7 +88,13 @@ class _SkBox extends StatelessWidget {
   final double width, height, radius;
   final bool animated;
   final EdgeInsets? margin;
-  const _SkBox({required this.width, required this.height, this.radius = 10, this.animated = true, this.margin});
+  const _SkBox({
+    required this.width,
+    required this.height,
+    this.radius = 10,
+    this.animated = true,
+    this.margin,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +112,13 @@ class _SkBox extends StatelessWidget {
 }
 
 class _SkLine extends _SkBox {
-  const _SkLine({super.width = double.infinity, super.height = 12, super.radius = 6, super.animated = true, super.margin});
+  const _SkLine({
+    super.width = double.infinity,
+    super.height = 12,
+    super.radius = 6,
+    super.animated = true,
+    super.margin,
+  });
 }
 
 class _SkCircle extends StatelessWidget {
@@ -87,7 +131,10 @@ class _SkCircle extends StatelessWidget {
     final c = Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(color: Color(0xFFE9E9E9), shape: BoxShape.circle),
+      decoration: const BoxDecoration(
+        color: Color(0xFFE9E9E9),
+        shape: BoxShape.circle,
+      ),
     );
     return animated ? _Shimmer(child: c) : c;
   }
@@ -100,10 +147,17 @@ class _Shimmer extends StatefulWidget {
   State<_Shimmer> createState() => _ShimmerState();
 }
 
-class _ShimmerState extends State<_Shimmer> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat();
+class _ShimmerState extends State<_Shimmer>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  )..repeat();
   @override
-  void dispose() { _c.dispose(); super.dispose(); }
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

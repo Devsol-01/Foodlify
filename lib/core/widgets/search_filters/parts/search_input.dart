@@ -32,7 +32,12 @@ class SFSearchInput extends StatelessWidget {
       child: Row(
         children: [
           if (searchSvgAsset != null) ...[
-            SvgPicture.asset(searchSvgAsset!, width: 22, height: 22, color: SFTokens.textSubtle),
+            SvgPicture.asset(
+              searchSvgAsset!,
+              width: 22,
+              height: 22,
+              color: SFTokens.textSubtle,
+            ),
             const SizedBox(width: 10),
           ],
           Expanded(

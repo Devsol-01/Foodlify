@@ -57,8 +57,10 @@ class SearchFilterBar extends StatelessWidget {
     final pad = SFTokens.horizontalPad(context);
 
     return Container(
-      color: Colors.white,                         // white background
-      padding: EdgeInsets.symmetric(vertical: 12),// top/bottom padding requested
+      color: Colors.white, // white background
+      padding: EdgeInsets.symmetric(
+        vertical: 12,
+      ), // top/bottom padding requested
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -84,8 +86,12 @@ class SearchFilterBar extends StatelessWidget {
           const SizedBox(height: SFTokens.vGap),
           // Chips row
           SFChipsScroller(
-            showReset: (onResetAll != null) &&
-                (sortSelected || priceSelected || offersSelected || ratingsSelected),
+            showReset:
+                (onResetAll != null) &&
+                (sortSelected ||
+                    priceSelected ||
+                    offersSelected ||
+                    ratingsSelected),
             onReset: onResetAll,
             sortSelected: sortSelected,
             priceSelected: priceSelected,

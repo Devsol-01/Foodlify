@@ -35,7 +35,9 @@ class SFChipsScroller extends StatelessWidget {
       height: SFTokens.chipHeight(context),
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: SFTokens.horizontalPad(context).left),
+        padding: EdgeInsets.symmetric(
+          horizontal: SFTokens.horizontalPad(context).left,
+        ),
         children: [
           if (showReset) ...[
             SFResetChip(onTap: onReset),
@@ -45,9 +47,18 @@ class SFChipsScroller extends StatelessWidget {
           const SizedBox(width: SFTokens.hGap),
           SFChip(label: 'Combo', selected: priceSelected, onTap: onTapPrice),
           const SizedBox(width: SFTokens.hGap),
-          SFChip(label: 'Best Offers', selected: offersSelected, showChevron: false, onTap: onTapOffers),
+          SFChip(
+            label: 'Best Offers',
+            selected: offersSelected,
+            showChevron: false,
+            onTap: onTapOffers,
+          ),
           const SizedBox(width: SFTokens.hGap),
-          SFChip(label: 'Ratings', selected: ratingsSelected, onTap: onTapRatings),
+          SFChip(
+            label: 'Ratings',
+            selected: ratingsSelected,
+            onTap: onTapRatings,
+          ),
         ],
       ),
     );

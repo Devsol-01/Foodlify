@@ -1,5 +1,5 @@
 class Assets {
-/////  SVG Image
+  /////  SVG Image
   static const foodlySplash = "assets/svgs/foodly_splash1.svg";
   static const linear1 = "assets/svgs/linear-1.svg";
   static const linear2 = "assets/svgs/linear-2.svg";
@@ -141,7 +141,7 @@ class Assets {
   static const curve = "assets/images/curve.png";
   static const weQuickPay = "assets/images/wequickpay.png";
   static const aiBackrgound = "assets/images/ai_background.png";
-//----------------------------------------------------------------
+  //----------------------------------------------------------------
   static const aiBurger = "assets/lottie/ai_animation.gif";
   static const aiError = "assets/images/background_error.png";
 }

@@ -35,7 +35,7 @@ mixin Validators {
     return null;
   }
 
-// Updated validator function
+  // Updated validator function
   String? validateAmount(String? value) {
     if (value == null || value.isEmpty) {
       return 'Amount cannot be empty';
@@ -82,8 +82,9 @@ mixin Validators {
     }
 
     // Password should contain at least one uppercase letter, one lowercase letter, one number, and one special character
-    final RegExp passwordRegex =
-        RegExp(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#\$&*~]).{8,}$');
+    final RegExp passwordRegex = RegExp(
+      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#\$&*~]).{8,}$',
+    );
     if (!passwordRegex.hasMatch(password)) {
       return "Password should contain at least one uppercase letter, one lowercase letter, one number, and one special character";
     }
@@ -102,8 +103,9 @@ mixin Validators {
     }
 
     // Password should contain at least one uppercase letter, one lowercase letter, one number, and one special character
-    final RegExp passwordRegex =
-        RegExp(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#\$&*~]).{8,}$');
+    final RegExp passwordRegex = RegExp(
+      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#\$&*~]).{8,}$',
+    );
     if (!passwordRegex.hasMatch(confirmPassword)) {
       return "Password should contain at least one uppercase letter, one lowercase letter, one number, and one special character";
     }

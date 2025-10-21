@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/tokens.dart';
 
 class SFFilterSheet extends StatelessWidget {
-  final Widget? body;         // optional: you can pass a Column of sections later
+  final Widget? body; // optional: you can pass a Column of sections later
   final VoidCallback? onReset;
   final VoidCallback? onApply;
   final String title;
@@ -29,9 +29,14 @@ class SFFilterSheet extends StatelessWidget {
           children: [
             // Handle
             const SizedBox(height: 8),
-            Container(width: 40, height: 4, decoration: BoxDecoration(
-              color: SFTokens.line, borderRadius: BorderRadius.circular(2),
-            )),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: SFTokens.line,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
             const SizedBox(height: 12),
 
             // Title
@@ -78,7 +83,13 @@ class SFFilterSheet extends StatelessWidget {
               ),
               decoration: const BoxDecoration(
                 color: SFTokens.bg,
-                boxShadow: [BoxShadow(color: Color(0x11000000), blurRadius: 10, offset: Offset(0, -2))],
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x11000000),
+                    blurRadius: 10,
+                    offset: Offset(0, -2),
+                  ),
+                ],
               ),
               child: Row(
                 children: [
@@ -87,10 +98,15 @@ class SFFilterSheet extends StatelessWidget {
                       onPressed: onReset,
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                         side: const BorderSide(color: SFTokens.line),
                       ),
-                      child: Text('Reset', style: SFTokens.filterButtonText(context)),
+                      child: Text(
+                        'Reset',
+                        style: SFTokens.filterButtonText(context),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -100,9 +116,17 @@ class SFFilterSheet extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: SFTokens.dark,
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
-                      child: Text('Apply', style: SFTokens.filterButtonText(context, inverse: true)),
+                      child: Text(
+                        'Apply',
+                        style: SFTokens.filterButtonText(
+                          context,
+                          inverse: true,
+                        ),
+                      ),
                     ),
                   ),
                 ],

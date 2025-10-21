@@ -12,6 +12,5 @@ class SignInApple {
   Future<Either<AuthFailure, AuthSession>> call({
     required SocialIdToken idToken,
     // required DeviceInfo device,
-  }) =>
-      _repo.signInWithApple(idToken: idToken);
+  }) => _repo.signInWithApple(idToken: idToken);
 }

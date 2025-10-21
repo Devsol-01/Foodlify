@@ -28,7 +28,8 @@ MediaQueryData getScreenSize(BuildContext context) {
   double closestSizeDiff = double.infinity;
 
   for (var size in testScreenSizes) {
-    final double diff = (size.size.width - screenWidth).abs() +
+    final double diff =
+        (size.size.width - screenWidth).abs() +
         (size.size.height - screenHeight).abs();
     if (diff < closestSizeDiff) {
       selectedSize = size;
@@ -38,6 +39,5 @@ MediaQueryData getScreenSize(BuildContext context) {
 
   return selectedSize;
 }
-
 
 Future<void> prepareApp() async {}

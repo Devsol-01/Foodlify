@@ -15,7 +15,7 @@ class VendorSummary {
   final bool isOpen;
   final bool isFavorite;
   final List<String> collections; // e.g. ["pharmacy","grocery"]
-  final Vertical vertical;        // NEW: dominant vertical of this vendor
+  final Vertical vertical; // NEW: dominant vertical of this vendor
   const VendorSummary({
     required this.id,
     required this.name,
@@ -36,15 +36,46 @@ class VendorSummary {
   });
 }
 
-enum Vertical { restaurant, grocery, pharmacy, drinks, beauty, household, generic }
+enum Vertical {
+  restaurant,
+  grocery,
+  pharmacy,
+  drinks,
+  beauty,
+  household,
+  generic,
+}
 
-class DistanceInfo { final double kilometers; const DistanceInfo(this.kilometers); }
-class EtaInfo { final int minutes; const EtaInfo(this.minutes); }
+class DistanceInfo {
+  final double kilometers;
+  const DistanceInfo(this.kilometers);
+}
+
+class EtaInfo {
+  final int minutes;
+  const EtaInfo(this.minutes);
+}
+
 class DeliveryInfo {
-  final String mode;     // "courier" | "pickup" | "both"
-  final Money? fee;      // null means “Free”
+  final String mode; // "courier" | "pickup" | "both"
+  final Money? fee; // null means “Free”
   const DeliveryInfo({required this.mode, this.fee});
 }
-class PromoBadge { final String text; final String? iconSvg; const PromoBadge(this.text,{this.iconSvg}); }
-class LabelTag { final String id; final String label; const LabelTag(this.id, this.label); }
-class Money { final String currency; final int minor; const Money(this.currency, this.minor); }
+
+class PromoBadge {
+  final String text;
+  final String? iconSvg;
+  const PromoBadge(this.text, {this.iconSvg});
+}
+
+class LabelTag {
+  final String id;
+  final String label;
+  const LabelTag(this.id, this.label);
+}
+
+class Money {
+  final String currency;
+  final int minor;
+  const Money(this.currency, this.minor);
+}

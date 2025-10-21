@@ -53,9 +53,7 @@ class ThemeService {
 
   // Private Method to Get HiveBox Storage theme Setting value and Return it
   AppThemeMode _getTheme() {
-    String? themeModeString = storageService.fetch(
-      'themeMode',
-    );
+    String? themeModeString = storageService.fetch('themeMode');
     switch (themeModeString) {
       case 'dark':
         return AppThemeMode.dark;

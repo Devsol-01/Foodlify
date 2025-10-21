@@ -12,9 +12,7 @@ ThemeData LightThemeData() {
     ),
     scaffoldBackgroundColor: pureWhite,
     visualDensity: VisualDensity.adaptivePlatformDensity,
-    iconTheme: const IconThemeData(
-      color: blackColor,
-    ),
+    iconTheme: const IconThemeData(color: blackColor),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: Colors.transparent,
     ),

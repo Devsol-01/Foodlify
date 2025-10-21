@@ -4,5 +4,7 @@ import 'device_registration_response.dart';
 
 abstract class DeviceRegistrationRepository {
   /// Registers device  info (device id, os, model, push token) with backend.
-  Future<Result<DeviceRegistrationResponse>> registerDevice(DeviceRegistrationRequest request);
+  Future<Result<DeviceRegistrationResponse>> registerDevice(
+    DeviceRegistrationRequest request,
+  );
 }

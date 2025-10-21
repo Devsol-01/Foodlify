@@ -7,5 +7,6 @@ import '../repositories/i_auth_repository.dart';
 class StartOtp {
   final AuthRepository _repo;
   StartOtp(this._repo);
-  Future<Either<AuthFailure, Unit>> call(OtpContact contact) => _repo.startOtp(contact: contact);
+  Future<Either<AuthFailure, Unit>> call(OtpContact contact) =>
+      _repo.startOtp(contact: contact);
 }

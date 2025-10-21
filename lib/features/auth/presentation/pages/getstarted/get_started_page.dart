@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../../core/constants/colors.dart';          // primaryColor, whiteColor, sat(), kText, kSub
-import '../../../../../core/constants/foodlify_style.dart';  // kFontFamily
-import '../../../../../core/models/country_code.dart' as cc; // alias to avoid Country type clash
+import '../../../../../core/constants/colors.dart'; // primaryColor, whiteColor, sat(), kText, kSub
+import '../../../../../core/constants/foodlify_style.dart'; // kFontFamily
+import '../../../../../core/models/country_code.dart'
+    as cc; // alias to avoid Country type clash
 import '../getstarted/otp_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -67,7 +68,10 @@ class _AuthScreenState extends State<AuthScreen> {
           children: [
             // 1) top background
             Positioned(
-              top: 0, left: 0, right: 0, height: headerH,
+              top: 0,
+              left: 0,
+              right: 0,
+              height: headerH,
               child: Image.asset(
                 'assets/images/background.png',
                 fit: BoxFit.cover,
@@ -80,7 +84,9 @@ class _AuthScreenState extends State<AuthScreen> {
             Positioned.fill(
               top: headerH - badgeOverlap,
               child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(28),
+                ),
                 child: Container(
                   color: Colors.white,
                   child: SingleChildScrollView(
@@ -110,7 +116,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             SizedBox(height: _cap(8, s)),
                             Text(
                               'Order meals, pick up prescriptions, and shop\n'
-                                  'groceries or household essentials—all with ease.',
+                              'groceries or household essentials—all with ease.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontFamily: kFontFamily,
@@ -128,27 +134,27 @@ class _AuthScreenState extends State<AuthScreen> {
                               switchOutCurve: Curves.easeIn,
                               child: useEmail
                                   ? _EmailField(
-                                key: const ValueKey('emailField'),
-                                controller: _email,
-                                s: s,
-                                inputFill: inputFill,
-                                hintColor: inputHint,
-                                outline: outline,
-                                inputText: inputText,
-                              )
+                                      key: const ValueKey('emailField'),
+                                      controller: _email,
+                                      s: s,
+                                      inputFill: inputFill,
+                                      hintColor: inputHint,
+                                      outline: outline,
+                                      inputText: inputText,
+                                    )
                                   : CountryDropdownPhoneField(
-                                key: const ValueKey('phoneField'),
-                                controller: _phone,
-                                initialCountry: _selected,
-                                onCountryChanged: (c) {
-                                  setState(() => _selected = c);
-                                },
-                                scale: s,
-                                inputFill: inputFill,
-                                hintColor: inputHint,
-                                outline: outline,
-                                inputText: inputText,
-                              ),
+                                      key: const ValueKey('phoneField'),
+                                      controller: _phone,
+                                      initialCountry: _selected,
+                                      onCountryChanged: (c) {
+                                        setState(() => _selected = c);
+                                      },
+                                      scale: s,
+                                      inputFill: inputFill,
+                                      hintColor: inputHint,
+                                      outline: outline,
+                                      inputText: inputText,
+                                    ),
                             ),
 
                             SizedBox(height: _cap(16, s)),
@@ -161,7 +167,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                 onPressed: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (_) => const VerifyOtpScreen()),
+                                    MaterialPageRoute(
+                                      builder: (_) => const VerifyOtpScreen(),
+                                    ),
                                   );
                                 },
                                 style: ElevatedButton.styleFrom(
@@ -169,7 +177,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                   foregroundColor: Colors.white,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(_cap(14, s)),
+                                    borderRadius: BorderRadius.circular(
+                                      _cap(14, s),
+                                    ),
                                   ),
                                   textStyle: TextStyle(
                                     fontFamily: kFontFamily,
@@ -178,7 +188,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                   ),
                                 ),
                                 child: Text(
-                                  useEmail ? 'Continue with Email' : 'Continue with Mobile',
+                                  useEmail
+                                      ? 'Continue with Email'
+                                      : 'Continue with Mobile',
                                   style: const TextStyle(
                                     fontFamily: kFontFamily,
                                     fontSize: 16,
@@ -193,9 +205,13 @@ class _AuthScreenState extends State<AuthScreen> {
                             // ─── Or divider
                             Row(
                               children: [
-                                const Expanded(child: Divider(color: Colors.black12)),
+                                const Expanded(
+                                  child: Divider(color: Colors.black12),
+                                ),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: _cap(10, s)),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: _cap(10, s),
+                                  ),
                                   child: Text(
                                     'Or',
                                     style: TextStyle(
@@ -205,17 +221,24 @@ class _AuthScreenState extends State<AuthScreen> {
                                     ),
                                   ),
                                 ),
-                                const Expanded(child: Divider(color: Colors.black12)),
+                                const Expanded(
+                                  child: Divider(color: Colors.black12),
+                                ),
                               ],
                             ),
                             SizedBox(height: _cap(14, s)),
 
                             // ─── Secondary switcher button (toggles the top input)
                             _SocialButton(
-                              label: useEmail ? 'Continue with Mobile' : 'Continue with Email',
-                              asset: useEmail ? 'assets/svgs/phone.svg' : 'assets/svgs/mail.svg',
+                              label: useEmail
+                                  ? 'Continue with Mobile'
+                                  : 'Continue with Email',
+                              asset: useEmail
+                                  ? 'assets/svgs/phone.svg'
+                                  : 'assets/svgs/mail.svg',
                               s: s,
-                              onPressed: () => setState(() => useEmail = !useEmail),
+                              onPressed: () =>
+                                  setState(() => useEmail = !useEmail),
                             ),
                             SizedBox(height: _cap(12, s)),
 
@@ -242,7 +265,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             Text.rich(
                               TextSpan(
                                 text:
-                                'By tapping “Continue” with Email, Mobile, Google, Apple, you agree you have read ',
+                                    'By tapping “Continue” with Email, Mobile, Google, Apple, you agree you have read ',
                                 style: TextStyle(
                                   fontFamily: kFontFamily,
                                   fontSize: _cap(12, s),
@@ -251,12 +274,18 @@ class _AuthScreenState extends State<AuthScreen> {
                                 children: const [
                                   TextSpan(
                                     text: 'Terms & Condition',
-                                    style: TextStyle(color: primaryColor, fontWeight: FontWeight.w700),
+                                    style: TextStyle(
+                                      color: primaryColor,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
                                   TextSpan(text: ' and '),
                                   TextSpan(
                                     text: 'Privacy Policy',
-                                    style: TextStyle(color: primaryColor, fontWeight: FontWeight.w700),
+                                    style: TextStyle(
+                                      color: primaryColor,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -274,7 +303,8 @@ class _AuthScreenState extends State<AuthScreen> {
             // 3) logo badge
             Positioned(
               top: headerH - badgeSize,
-              left: 0, right: 0,
+              left: 0,
+              right: 0,
               child: Center(
                 child: Container(
                   width: badgeSize,
@@ -282,7 +312,14 @@ class _AuthScreenState extends State<AuthScreen> {
                   decoration: const BoxDecoration(
                     color: primaryColor,
                     shape: BoxShape.circle,
-                    boxShadow: [BoxShadow(color: Color(0x26F58726), blurRadius: 24, spreadRadius: 4, offset: Offset(0, 10))],
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color(0x26F58726),
+                        blurRadius: 24,
+                        spreadRadius: 4,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
                   ),
                   child: Center(
                     child: Image.asset(
@@ -331,23 +368,38 @@ class _EmailField extends StatelessWidget {
       style: inputText.copyWith(fontSize: 15 * s),
       decoration: InputDecoration(
         hintText: 'Label@email.com',
-        hintStyle: TextStyle(color: hintColor, fontFamily: kFontFamily, fontSize: 14 * s),
+        hintStyle: TextStyle(
+          color: hintColor,
+          fontFamily: kFontFamily,
+          fontSize: 14 * s,
+        ),
         filled: true,
         fillColor: inputFill,
         isDense: true,
-        contentPadding: EdgeInsets.symmetric(horizontal: 12 * s, vertical: 14 * s),
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 12 * s,
+          vertical: 14 * s,
+        ),
         prefixIcon: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12 * s),
           child: SvgPicture.asset(
             'assets/svgs/mail.svg',
             width: 18 * s,
             height: 18 * s,
-            colorFilter: const ColorFilter.mode(Colors.black54, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(
+              Colors.black54,
+              BlendMode.srcIn,
+            ),
           ),
         ),
-        prefixIconConstraints: BoxConstraints(minWidth: 42 * s, minHeight: 42 * s),
+        prefixIconConstraints: BoxConstraints(
+          minWidth: 42 * s,
+          minHeight: 42 * s,
+        ),
         enabledBorder: outline,
-        focusedBorder: outline.copyWith(borderSide: const BorderSide(color: Colors.black)),
+        focusedBorder: outline.copyWith(
+          borderSide: const BorderSide(color: Colors.black),
+        ),
       ),
     );
   }
@@ -437,10 +489,16 @@ class _CountryDropdownPhoneFieldState extends State<CountryDropdownPhoneField> {
                         onChanged: (q) {
                           setState(() {
                             _list = cc.countries
-                                .where((c) =>
-                            c.name.toLowerCase().contains(q.toLowerCase()) ||
-                                c.dialCode.contains(q) ||
-                                c.code.toLowerCase().contains(q.toLowerCase()))
+                                .where(
+                                  (c) =>
+                                      c.name.toLowerCase().contains(
+                                        q.toLowerCase(),
+                                      ) ||
+                                      c.dialCode.contains(q) ||
+                                      c.code.toLowerCase().contains(
+                                        q.toLowerCase(),
+                                      ),
+                                )
                                 .toList();
                           });
                           _overlay?.markNeedsBuild();
@@ -448,7 +506,10 @@ class _CountryDropdownPhoneFieldState extends State<CountryDropdownPhoneField> {
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.search, size: 20),
                           hintText: 'Search country or code',
-                          hintStyle: TextStyle(fontFamily: kFontFamily, fontSize: 14, ),
+                          hintStyle: TextStyle(
+                            fontFamily: kFontFamily,
+                            fontSize: 14,
+                          ),
                           isDense: true,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -528,7 +589,10 @@ class _CountryDropdownPhoneFieldState extends State<CountryDropdownPhoneField> {
           filled: true,
           fillColor: widget.inputFill,
           isDense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 12 * s, vertical: 14 * s),
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 12 * s,
+            vertical: 14 * s,
+          ),
           prefixIcon: InkWell(
             onTap: _toggleDropdown,
             borderRadius: BorderRadius.circular(10 * s),
@@ -548,15 +612,29 @@ class _CountryDropdownPhoneFieldState extends State<CountryDropdownPhoneField> {
                     ),
                   ),
                   SizedBox(width: 6 * s),
-                  const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: Colors.black54),
-                  Container(width: 1, height: 18, margin: EdgeInsets.only(left: 8 * s), color: Colors.black12),
+                  const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 18,
+                    color: Colors.black54,
+                  ),
+                  Container(
+                    width: 1,
+                    height: 18,
+                    margin: EdgeInsets.only(left: 8 * s),
+                    color: Colors.black12,
+                  ),
                 ],
               ),
             ),
           ),
-          prefixIconConstraints: BoxConstraints(minWidth: 76 * s, minHeight: 42 * s),
+          prefixIconConstraints: BoxConstraints(
+            minWidth: 76 * s,
+            minHeight: 42 * s,
+          ),
           enabledBorder: widget.outline,
-          focusedBorder: widget.outline.copyWith(borderSide: const BorderSide(color: Colors.black)),
+          focusedBorder: widget.outline.copyWith(
+            borderSide: const BorderSide(color: Colors.black),
+          ),
         ),
       ),
     );
@@ -586,7 +664,9 @@ class _SocialButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.white,
           side: const BorderSide(color: Colors.black12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14 * s)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14 * s),
+          ),
           padding: EdgeInsets.symmetric(horizontal: 12 * s),
         ),
         child: Row(
@@ -597,10 +677,17 @@ class _SocialButton extends StatelessWidget {
               child: Text(
                 label,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: kFontFamily, fontSize: 15 * s, color: Colors.black),
+                style: TextStyle(
+                  fontFamily: kFontFamily,
+                  fontSize: 15 * s,
+                  color: Colors.black,
+                ),
               ),
             ),
-            Opacity(opacity: 0, child: SizedBox(width: 22 * s, height: 22 * s)),
+            Opacity(
+              opacity: 0,
+              child: SizedBox(width: 22 * s, height: 22 * s),
+            ),
           ],
         ),
       ),

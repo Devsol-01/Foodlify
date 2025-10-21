@@ -27,10 +27,15 @@ class Money extends ValueObject<int> {
 
   factory Money(String currency, int minor) {
     if (minor < 0) {
-      return Money._(currency, left(ValueFailure.custom(
-        failedValue: minor,
-        message: 'Money must be >= 0',
-      )));
+      return Money._(
+        currency,
+        left(
+          ValueFailure.custom(
+            failedValue: minor,
+            message: 'Money must be >= 0',
+          ),
+        ),
+      );
     }
     return Money._(currency, right(minor));
   }
@@ -44,10 +49,14 @@ class Percent extends ValueObject<int> {
   final Either<ValueFailure<int>, int> value;
   factory Percent(int input) {
     if (input < 0 || input > 100) {
-      return Percent._(left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Percent must be 0–100',
-      )));
+      return Percent._(
+        left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Percent must be 0–100',
+          ),
+        ),
+      );
     }
     return Percent._(right(input));
   }
@@ -60,10 +69,14 @@ class Rating extends ValueObject<double> {
   final Either<ValueFailure<double>, double> value;
   factory Rating(double input) {
     if (input < 0 || input > 5) {
-      return Rating._(left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Rating must be 0–5',
-      )));
+      return Rating._(
+        left(
+          ValueFailure.custom(
+            failedValue: input,
+            message: 'Rating must be 0–5',
+          ),
+        ),
+      );
     }
     return Rating._(right(input));
   }
@@ -74,11 +87,16 @@ class Rating extends ValueObject<double> {
 class DistanceKm extends ValueObject<double> {
   @override
   final Either<ValueFailure<double>, double> value;
-  factory DistanceKm(double input) =>
-      DistanceKm._(input < 0 ? left(ValueFailure.custom(
-        failedValue: input,
-        message: 'Distance must be positive',
-      )) : right(input));
+  factory DistanceKm(double input) => DistanceKm._(
+    input < 0
+        ? left(
+            ValueFailure.custom(
+              failedValue: input,
+              message: 'Distance must be positive',
+            ),
+          )
+        : right(input),
+  );
   const DistanceKm._(this.value);
 }
 
@@ -86,11 +104,16 @@ class DistanceKm extends ValueObject<double> {
 class EtaMinutes extends ValueObject<int> {
   @override
   final Either<ValueFailure<int>, int> value;
-  factory EtaMinutes(int input) =>
-      EtaMinutes._(input < 0 ? left(ValueFailure.custom(
-        failedValue: input,
-        message: 'ETA must be >= 0',
-      )) : right(input));
+  factory EtaMinutes(int input) => EtaMinutes._(
+    input < 0
+        ? left(
+            ValueFailure.custom(
+              failedValue: input,
+              message: 'ETA must be >= 0',
+            ),
+          )
+        : right(input),
+  );
   const EtaMinutes._(this.value);
 }
 
@@ -107,8 +130,7 @@ class QueryText extends ValueObject<String> {
   @override
   final Either<ValueFailure<String>, String> value;
   factory QueryText(String input) => QueryText._(
-    validateMaxStringLength(input.trim(), 80)
-        .flatMap(validateStringNotEmpty),
+    validateMaxStringLength(input.trim(), 80).flatMap(validateStringNotEmpty),
   );
   const QueryText._(this.value);
 }
@@ -117,17 +139,16 @@ class QueryText extends ValueObject<String> {
 class Cursor extends ValueObject<String> {
   @override
   final Either<ValueFailure<String>, String> value;
-  factory Cursor(String input) =>
-      Cursor._(validateStringNotEmpty(input));
+  factory Cursor(String input) => Cursor._(validateStringNotEmpty(input));
   const Cursor._(this.value);
 }
 
 class CategoryName extends ValueObject<String> {
   @override
   final Either<ValueFailure<String>, String> value;
-  factory CategoryName(String input) =>
-      CategoryName._(validateMaxStringLength(input.trim(), 40)
-          .flatMap(validateStringNotEmpty));
+  factory CategoryName(String input) => CategoryName._(
+    validateMaxStringLength(input.trim(), 40).flatMap(validateStringNotEmpty),
+  );
   const CategoryName._(this.value);
 }
 
@@ -135,9 +156,9 @@ class CategoryName extends ValueObject<String> {
 class TagName extends ValueObject<String> {
   @override
   final Either<ValueFailure<String>, String> value;
-  factory TagName(String input) =>
-      TagName._(validateMaxStringLength(input.trim(), 30)
-          .flatMap(validateStringNotEmpty));
+  factory TagName(String input) => TagName._(
+    validateMaxStringLength(input.trim(), 30).flatMap(validateStringNotEmpty),
+  );
   const TagName._(this.value);
 }
 

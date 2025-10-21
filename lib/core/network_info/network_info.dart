@@ -7,9 +7,7 @@ abstract class NetworkInfo {
 
 @LazySingleton(as: NetworkInfo)
 class NetworkInfoImpl implements NetworkInfo {
-  NetworkInfoImpl(
-    this.dataConnectionChecker,
-  );
+  NetworkInfoImpl(this.dataConnectionChecker);
 
   final InternetConnectionChecker dataConnectionChecker;
 

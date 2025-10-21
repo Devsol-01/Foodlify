@@ -105,7 +105,9 @@ class HomeHeaderCompact extends StatelessWidget {
                         radius: 16, // adjust size as needed
                         backgroundColor: const Color(0xFFFFEFE9),
                         child: Text(
-                          (firstName!.trim().isNotEmpty ? firstName![0].toUpperCase() : ''),
+                          (firstName!.trim().isNotEmpty
+                              ? firstName![0].toUpperCase()
+                              : ''),
                           style: const TextStyle(
                             color: Colors.black,
                             fontWeight: FontWeight.w500,
@@ -113,7 +115,6 @@ class HomeHeaderCompact extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8), // space between avatar & text
-
                       // "Hello, Name" text
                       Expanded(
                         child: Text(
@@ -295,12 +296,15 @@ class _TapScaleState extends State<_TapScale> {
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown:
-          widget.onTap != null ? (_) => setState(() => _scale = 0.96) : null,
-      onTapCancel:
-          widget.onTap != null ? () => setState(() => _scale = 1.0) : null,
-      onTapUp:
-          widget.onTap != null ? (_) => setState(() => _scale = 1.0) : null,
+      onTapDown: widget.onTap != null
+          ? (_) => setState(() => _scale = 0.96)
+          : null,
+      onTapCancel: widget.onTap != null
+          ? () => setState(() => _scale = 1.0)
+          : null,
+      onTapUp: widget.onTap != null
+          ? (_) => setState(() => _scale = 1.0)
+          : null,
       onTap: widget.onTap,
       child: AnimatedScale(
         duration: const Duration(milliseconds: 120),
@@ -312,10 +316,10 @@ class _TapScaleState extends State<_TapScale> {
 }
 
 void _pushWithFadeSlide(
-    BuildContext context,
-    WidgetBuilder builder,
-    bool reduceMotion,
-    ) {
+  BuildContext context,
+  WidgetBuilder builder,
+  bool reduceMotion,
+) {
   if (reduceMotion) {
     Navigator.of(context).push(MaterialPageRoute(builder: builder));
     return;

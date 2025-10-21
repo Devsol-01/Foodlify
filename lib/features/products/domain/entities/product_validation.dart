@@ -9,10 +9,9 @@ Either<ValueFailure<String>, String> validateUuid(String input) {
   if (regex.hasMatch(input.trim())) {
     return right(input);
   } else {
-    return left(ValueFailure.custom(
-      failedValue: input,
-      message: 'Invalid UUID format',
-    ));
+    return left(
+      ValueFailure.custom(failedValue: input, message: 'Invalid UUID format'),
+    );
   }
 }
 
@@ -25,10 +24,9 @@ Either<ValueFailure<String>, String> validateUrl(String input) {
   if (regex.hasMatch(input.trim())) {
     return right(input);
   } else {
-    return left(ValueFailure.custom(
-      failedValue: input,
-      message: 'Invalid URL format',
-    ));
+    return left(
+      ValueFailure.custom(failedValue: input, message: 'Invalid URL format'),
+    );
   }
 }
 
@@ -37,9 +35,12 @@ Either<ValueFailure<String>, String> validateSlug(String input) {
   if (regex.hasMatch(input.trim())) {
     return right(input);
   } else {
-    return left(ValueFailure.custom(
-      failedValue: input,
-      message: 'Invalid slug: only lowercase letters, numbers, and hyphens allowed',
-    ));
+    return left(
+      ValueFailure.custom(
+        failedValue: input,
+        message:
+            'Invalid slug: only lowercase letters, numbers, and hyphens allowed',
+      ),
+    );
   }
 }

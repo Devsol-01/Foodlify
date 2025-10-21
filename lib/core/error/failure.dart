@@ -7,9 +7,8 @@ part 'failure.freezed.dart';
 @freezed
 class Failure with _$Failure {
   /// [ Failure.serverError] is a failure that is used to represent failure/error from server
-  const factory Failure.serverError({
-    required String message,
-  }) = _$ServerFailure;
+  const factory Failure.serverError({required String message}) =
+      _$ServerFailure;
 
   /// [ Failure.noInternet] is a failure that is used to represent failure/error from no internet
   const factory Failure.noInternet() = _$NoInternetFailure;
@@ -27,7 +26,8 @@ class ConvertFailureToString {
     return failure.map(
       app: (value) => 'An unknown error occurred',
       serverError: (failure) => failure.message,
-      noInternet: (failure) => 'Please check your internet connection and try again',
+      noInternet: (failure) =>
+          'Please check your internet connection and try again',
       unknown: (failure) => 'Unknown error',
     );
   }

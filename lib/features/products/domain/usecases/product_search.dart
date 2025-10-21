@@ -14,7 +14,12 @@ class SearchProducts {
     List<String> tags = const [],
     int limit = 20,
   }) {
-    return repo.searchProducts(query: query, collection: collection, tags: tags, limit: limit);
+    return repo.searchProducts(
+      query: query,
+      collection: collection,
+      tags: tags,
+      limit: limit,
+    );
   }
 }
 

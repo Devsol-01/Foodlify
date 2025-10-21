@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../../core/constants/colors.dart';          // primaryColor, whiteColor, kText, kSub
-import '../../../../../core/constants/foodlify_style.dart';  // sat()
+import '../../../../../core/constants/colors.dart'; // primaryColor, whiteColor, kText, kSub
+import '../../../../../core/constants/foodlify_style.dart'; // sat()
 
 // ---------- Display model ----------
 class CouponVM {
   final String id;
-  final String badge;        // "FIRST ORDER"
-  final String title;        // "₦2,000 OFF"
-  final String code;         // "WELCOME2000"
-  final String description;  // "Valid for orders above ₦5,000"
-  final String expiryText;   // "Exp — 30/09/2025"
+  final String badge; // "FIRST ORDER"
+  final String title; // "₦2,000 OFF"
+  final String code; // "WELCOME2000"
+  final String description; // "Valid for orders above ₦5,000"
+  final String expiryText; // "Exp — 30/09/2025"
   final CouponStatus status;
 
   const CouponVM({
@@ -107,48 +107,62 @@ class _PromotionsPageState extends State<PromotionsPage> {
     return Scaffold(
       backgroundColor: whiteColor,
       appBar: AppBar(
-        title: Text('Promotions', style: sat(18, w: FontWeight.w600, c: kText)),
+        title: Text(
+          'Promotions',
+          style: sat(18, w: FontWeight.w600, c: kText),
+        ),
         backgroundColor: whiteColor,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
         actions: hasData
             ? [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: TextButton(
-              onPressed: _openRedeemSheet,
-              style: TextButton.styleFrom(
-                backgroundColor: blackColor,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.confirmation_num_outlined, color: whiteColor, size: 18,),
-                  SizedBox(width: 10,),
-                  Text(
-                    'Redeem',
-                    style: sat(14, w: FontWeight.w600, c: whiteColor), // black text
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: TextButton(
+                    onPressed: _openRedeemSheet,
+                    style: TextButton.styleFrom(
+                      backgroundColor: blackColor,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.confirmation_num_outlined,
+                          color: whiteColor,
+                          size: 18,
+                        ),
+                        SizedBox(width: 10),
+                        Text(
+                          'Redeem',
+                          style: sat(
+                            14,
+                            w: FontWeight.w600,
+                            c: whiteColor,
+                          ), // black text
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
-          ),
-        ]
+                ),
+              ]
             : null,
       ),
       body: isLoading
           ? const _PromoSkeleton()
           : hasData
           ? _ListBody(
-        coupons: coupons,
-        onApply: (id) async {
-          // TODO: apply voucher API
-        },
-      )
+              coupons: coupons,
+              onApply: (id) async {
+                // TODO: apply voucher API
+              },
+            )
           : _EmptyState(onRedeemTap: _openRedeemSheet),
     );
   }
@@ -171,7 +185,10 @@ class _ListBody extends StatelessWidget {
         if (index == 0) {
           return Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 4),
-            child: Text('Available Promotions', style: sat(16, w: FontWeight.w700, c: kText)),
+            child: Text(
+              'Available Promotions',
+              style: sat(16, w: FontWeight.w700, c: kText),
+            ),
           );
         }
         final vm = coupons[index - 1];
@@ -216,9 +233,14 @@ class _EmptyState extends StatelessWidget {
                   backgroundColor: primaryColor,
                   foregroundColor: whiteColor,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                child: Text('Redeem a code', style: sat(14, w: FontWeight.w600, c: whiteColor)),
+                child: Text(
+                  'Redeem a code',
+                  style: sat(14, w: FontWeight.w600, c: whiteColor),
+                ),
               ),
             ),
           ],
@@ -251,11 +273,18 @@ class _RedeemSheetState extends State<_RedeemSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 36, height: 4,
-            decoration: BoxDecoration(color: kSub.withOpacity(0.3), borderRadius: BorderRadius.circular(2)),
+            width: 36,
+            height: 4,
+            decoration: BoxDecoration(
+              color: kSub.withOpacity(0.3),
+              borderRadius: BorderRadius.circular(2),
+            ),
           ),
           const SizedBox(height: 16),
-          Text('Redeem promo code', style: sat(16, w: FontWeight.w600, c: kText)),
+          Text(
+            'Redeem promo code',
+            style: sat(16, w: FontWeight.w600, c: kText),
+          ),
           const SizedBox(height: 16),
           TextField(
             controller: _controller,
@@ -263,7 +292,10 @@ class _RedeemSheetState extends State<_RedeemSheet> {
             decoration: InputDecoration(
               hintText: 'ENTER CODE',
               hintStyle: sat(14, w: FontWeight.w500, c: kSub),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: kSub.withOpacity(0.25)),
@@ -282,23 +314,35 @@ class _RedeemSheetState extends State<_RedeemSheet> {
               onPressed: _submitting || _controller.text.trim().isEmpty
                   ? null
                   : () async {
-                setState(() => _submitting = true);
-                try {
-                  await widget.onRedeem?.call(_controller.text.trim());
-                  if (mounted) Navigator.pop(context);
-                } finally {
-                  if (mounted) setState(() => _submitting = false);
-                }
-              },
+                      setState(() => _submitting = true);
+                      try {
+                        await widget.onRedeem?.call(_controller.text.trim());
+                        if (mounted) Navigator.pop(context);
+                      } finally {
+                        if (mounted) setState(() => _submitting = false);
+                      }
+                    },
               style: ElevatedButton.styleFrom(
                 backgroundColor: primaryColor,
                 foregroundColor: whiteColor,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: _submitting
-                  ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                  : Text('Redeem', style: sat(14, w: FontWeight.w700, c: whiteColor)),
+                  ? const SizedBox(
+                      height: 18,
+                      width: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Text(
+                      'Redeem',
+                      style: sat(14, w: FontWeight.w700, c: whiteColor),
+                    ),
             ),
           ),
         ],
@@ -314,7 +358,8 @@ class _CouponCard extends StatelessWidget {
 
   const _CouponCard({required this.vm, this.onApply});
 
-  bool get _isDisabled => vm.status == CouponStatus.expired || vm.status == CouponStatus.ineligible;
+  bool get _isDisabled =>
+      vm.status == CouponStatus.expired || vm.status == CouponStatus.ineligible;
 
   @override
   Widget build(BuildContext context) {
@@ -322,7 +367,13 @@ class _CouponCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: whiteColor,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 16, offset: Offset(0, 8))],
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 16,
+            offset: Offset(0, 8),
+          ),
+        ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -375,13 +426,24 @@ class _CouponCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: Text(vm.title, style: sat(16, w: FontWeight.w700, c: kText))),
+                        Expanded(
+                          child: Text(
+                            vm.title,
+                            style: sat(16, w: FontWeight.w700, c: kText),
+                          ),
+                        ),
                         const SizedBox(width: 8),
-                        Text(vm.expiryText, style: sat(12, w: FontWeight.w500, c: kSub)),
+                        Text(
+                          vm.expiryText,
+                          style: sat(12, w: FontWeight.w500, c: kSub),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(vm.code, style: sat(18, w: FontWeight.w700, c: kText)),
+                    Text(
+                      vm.code,
+                      style: sat(18, w: FontWeight.w700, c: kText),
+                    ),
                     const SizedBox(height: 6),
                     Text(
                       vm.description,
@@ -404,7 +466,7 @@ class _CouponCard extends StatelessWidget {
   Widget _buildAction() {
     switch (vm.status) {
       case CouponStatus.available:
-      // OUTLINED: white bg + primary border + primary text
+        // OUTLINED: white bg + primary border + primary text
         return OutlinedButton(
           onPressed: _isDisabled ? null : () async => onApply?.call(vm.id),
           style: OutlinedButton.styleFrom(
@@ -412,22 +474,32 @@ class _CouponCard extends StatelessWidget {
             foregroundColor: primaryColor,
             backgroundColor: whiteColor,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
-          child: Text('Apply code', style: sat(14, w: FontWeight.w600, c: primaryColor)),
+          child: Text(
+            'Apply code',
+            style: sat(14, w: FontWeight.w600, c: primaryColor),
+          ),
         );
 
       case CouponStatus.applied:
-      // Filled disabled look
+        // Filled disabled look
         return ElevatedButton(
           onPressed: null,
           style: ElevatedButton.styleFrom(
             backgroundColor: primaryColor.withOpacity(0.35),
             foregroundColor: whiteColor,
             padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
-          child: Text('Applied', style: sat(14, w: FontWeight.w700, c: whiteColor)),
+          child: Text(
+            'Applied',
+            style: sat(14, w: FontWeight.w700, c: whiteColor),
+          ),
         );
 
       case CouponStatus.expired:
@@ -454,7 +526,10 @@ class _DisabledPill extends StatelessWidget {
         color: kSub.withOpacity(0.06),
       ),
       alignment: Alignment.center,
-      child: Text(text, style: sat(13, w: FontWeight.w600, c: kSub)),
+      child: Text(
+        text,
+        style: sat(13, w: FontWeight.w600, c: kSub),
+      ),
     );
   }
 }
@@ -486,9 +561,9 @@ enum TicketEdge { left, right }
 class _TicketSidePainter extends CustomPainter {
   final Color color;
   final double notchRadius; // radius of each circular bite
-  final int bites;          // number of bites along the edge
+  final int bites; // number of bites along the edge
   final double cornerRadius;
-  final TicketEdge edge;    // which edge the bites sit on
+  final TicketEdge edge; // which edge the bites sit on
 
   _TicketSidePainter({
     required this.color,
@@ -501,7 +576,9 @@ class _TicketSidePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Orange base with rounded LEFT corners only (outer side)
-    final paint = Paint()..color = color..style = PaintingStyle.fill;
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
     final rect = RRect.fromRectAndCorners(
       Rect.fromLTWH(0, 0, size.width, size.height),
       topLeft: Radius.circular(cornerRadius),
@@ -510,13 +587,20 @@ class _TicketSidePainter extends CustomPainter {
     canvas.drawRRect(rect, paint);
 
     // Punch white bites on chosen edge (defaults to RIGHT, facing content)
-    final holes = Paint()..color = Colors.white..isAntiAlias = true;
+    final holes = Paint()
+      ..color = Colors.white
+      ..isAntiAlias = true;
     if (bites <= 0) return;
 
-    final positions = List<double>.generate(bites, (i) => (i + 1) / (bites + 1));
+    final positions = List<double>.generate(
+      bites,
+      (i) => (i + 1) / (bites + 1),
+    );
     for (final p in positions) {
       final cy = size.height * p;
-      final cx = edge == TicketEdge.right ? size.width : 0.0; // explicitly double
+      final cx = edge == TicketEdge.right
+          ? size.width
+          : 0.0; // explicitly double
       canvas.drawCircle(
         Offset(cx.toDouble(), cy.toDouble()),
         notchRadius.toDouble(),

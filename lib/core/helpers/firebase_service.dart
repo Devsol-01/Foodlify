@@ -4,7 +4,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:foodlify/core/helpers/helpers.dart';
 import 'package:get/get.dart';
 
-
 FirebaseService get firebaseService => Get.find();
 
 class FirebaseService {
@@ -29,7 +28,7 @@ class FirebaseService {
   Future<String> getDeviceToken() async {
     FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
     if (Platform.isIOS) {
-    await  firebaseMessaging.getAPNSToken().then((token) {
+      await firebaseMessaging.getAPNSToken().then((token) {
         deviceToken.value = token!;
         logger.log(" FCM token is $token and ${deviceToken.value}");
       });

@@ -15,8 +15,9 @@ class SFTokens {
   static const double hGap = 10;
   static const double vGap = 10;
 
-  static EdgeInsets horizontalPad(BuildContext c) =>
-      EdgeInsets.symmetric(horizontal: MediaQuery.of(c).size.width >= tabletBreakpoint ? 24 : 16);
+  static EdgeInsets horizontalPad(BuildContext c) => EdgeInsets.symmetric(
+    horizontal: MediaQuery.of(c).size.width >= tabletBreakpoint ? 24 : 16,
+  );
 
   // Colors
   static const Color bg = Colors.white;

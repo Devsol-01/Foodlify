@@ -69,14 +69,15 @@ class MoreCollectionsSheet extends StatelessWidget {
                 ),
                 itemCount: items.length,
                 separatorBuilder: (_, __) =>
-                const Divider(height: 1, color: Color(0xFFE5E5E7)),
+                    const Divider(height: 1, color: Color(0xFFE5E5E7)),
                 itemBuilder: (context, i) {
                   final it = items[i];
                   return ListTile(
                     onTap: () => onSelect?.call(it.token),
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal:
-                      MediaQuery.of(context).size.width >= 720 ? 8 : 4,
+                      horizontal: MediaQuery.of(context).size.width >= 720
+                          ? 8
+                          : 4,
                     ),
                     leading: CircleAvatar(
                       backgroundColor: const Color(0xFFF5F5F6),

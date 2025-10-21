@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../../../../core/widgets/search_filters/parts/chips_scroller.dart';
@@ -59,8 +58,10 @@ class StoreFilterBar extends StatelessWidget {
     final pad = SFTokens.horizontalPad(context);
 
     return Container(
-      color: Colors.white,                         // white background
-      padding: EdgeInsets.symmetric(vertical: 12),// top/bottom padding requested
+      color: Colors.white, // white background
+      padding: EdgeInsets.symmetric(
+        vertical: 12,
+      ), // top/bottom padding requested
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

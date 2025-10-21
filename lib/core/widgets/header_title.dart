@@ -6,11 +6,7 @@ class HeaderTitle extends StatelessWidget {
   final String title;
   final bool center;
 
-  const HeaderTitle({
-    super.key,
-    required this.title,
-    this.center = false,
-  });
+  const HeaderTitle({super.key, required this.title, this.center = false});
 
   @override
   Widget build(BuildContext context) {

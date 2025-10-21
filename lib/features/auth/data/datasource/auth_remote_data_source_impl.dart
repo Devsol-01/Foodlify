@@ -165,11 +165,103 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       return mapUserProfile(dataJson); // keep as is; implement later if needed
     }
 
-    if (payload is Map && payload!['error'] is String) {
-      throw Exception(payload!['error'] as String); // e.g., "Missing or invalid token"
+    if (payload != null && payload['error'] is String) {
+      throw Exception(payload['error'] as String); // e.g., "Missing or invalid token"
     }
 
     throw Exception(res.statusMessage ?? 'Unexpected status: $code');
+  }
+
+  // ───────────────── Email/Password ─────────────────
+
+  @override
+  Future<AuthSession> loginWithEmailPassword({
+    required EmailAddress email,
+    required Password password,
+  }) async {
+    final token = await local.readAccessToken();
+    
+    final response = await dio.post<Map<String, dynamic>>(
+      '/user/auth/login',
+      data: {
+        'email': email.getOrCrash(),
+        'password': password.getOrCrash(),
+      },
+      options: Options(
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+        },
+      ),
+    );
+
+    final code = response.statusCode ?? 0;
+    final data = response.data;
+
+    if (code == 200 && data != null && data['status'] == 'success') {
+      final payload = (data['data'] is Map)
+          ? (data['data'] as Map).cast<String, dynamic>()
+          : data.cast<String, dynamic>();
+      return mapAuthSession(payload);
+    }
+
+    if (code == 401 || code == 422) {
+      final msg = (data != null && data['message'] is String)
+          ? data['message'] as String
+          : 'Invalid email or password';
+      throw Exception(msg);
+    }
+
+    throw Exception(response.statusMessage ?? 'Unexpected status: $code');
+  }
+
+  @override
+  Future<AuthSession> registerWithEmailPassword({
+    required EmailAddress email,
+    required Password password,
+    required FirstName firstName,
+    LastName? lastName,
+  }) async {
+    final response = await dio.post<Map<String, dynamic>>(
+      '/user/auth/register',
+      data: {
+        'email': email.getOrCrash(),
+        'password': password.getOrCrash(),
+        'first_name': firstName.getOrCrash(),
+        if (lastName != null && lastName.isValid()) 'last_name': lastName.getOrCrash(),
+      },
+      options: Options(
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+      ),
+    );
+
+    final code = response.statusCode ?? 0;
+    final data = response.data;
+
+    if (code == 200 && data != null && data['status'] == 'success') {
+      final payload = (data['data'] is Map)
+          ? (data['data'] as Map).cast<String, dynamic>()
+          : data.cast<String, dynamic>();
+      return mapAuthSession(payload);
+    }
+
+    if (code == 422) {
+      final msg = (data != null && data['message'] is String)
+          ? data['message'] as String
+          : 'Registration failed. Please check your details.';
+      throw Exception(msg);
+    }
+
+    if (code == 409) {
+      final msg = (data != null && data['message'] is String)
+          ? data['message'] as String
+          : 'Email already exists';
+      throw Exception(msg);
+    }
+
+    throw Exception(response.statusMessage ?? 'Unexpected status: $code');
   }
 
   // ───────────────── Personalized bootstrap ─────────────────

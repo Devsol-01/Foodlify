@@ -18,7 +18,9 @@ abstract class ILocationRepository {
   Future<Either<LocationFailure, GeoSnapshot>> getLastKnownSnapshot();
 
   /// Reverse geocode a point -> AddressEntity.
-  Future<Either<LocationFailure, AddressEntity>> reverseGeocode(GeoPointVO point);
+  Future<Either<LocationFailure, AddressEntity>> reverseGeocode(
+    GeoPointVO point,
+  );
 
   /// Forward geocode a query string -> AddressEntity (first/best result).
   Future<Either<LocationFailure, AddressEntity>> forwardGeocode(String query);

@@ -14,8 +14,8 @@ import '../../../../../../core/constants/foodlify_style.dart';
 class ORSItem {
   final String title;
   final String subtitle;
-  final String priceText;   // already formatted with .00 (e.g., "₦5,000.00")
-  final String imageAsset;  // your asset path (or tweak to support network)
+  final String priceText; // already formatted with .00 (e.g., "₦5,000.00")
+  final String imageAsset; // your asset path (or tweak to support network)
   final int qty;
   final List<ORSExtra> extras;
 
@@ -55,13 +55,13 @@ class ORSResult {
 /// Reusable bottom sheet. Call from anywhere.
 /// Returns ORSResult on “Save”, or null on dismiss.
 Future<T?> showOrderReviewSheet<T>(
-    BuildContext context, {
-      required ORSItem item,
-      required String subtotalText, // already formatted with .00
-      VoidCallback? onDelete,
-      VoidCallback? onEditExtras,
-      VoidCallback? onAddMore,
-    }) {
+  BuildContext context, {
+  required ORSItem item,
+  required String subtotalText, // already formatted with .00
+  VoidCallback? onDelete,
+  VoidCallback? onEditExtras,
+  VoidCallback? onAddMore,
+}) {
   final s = (MediaQuery.of(context).size.width / 390.0).clamp(0.85, 1.25);
 
   int qty = item.qty;
@@ -77,7 +77,9 @@ Future<T?> showOrderReviewSheet<T>(
     builder: (ctx) {
       return SafeArea(
         child: Padding(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(ctx).viewInsets.bottom,
+          ),
           child: StatefulBuilder(
             builder: (ctx, setState) {
               return Column(
@@ -132,8 +134,14 @@ Future<T?> showOrderReviewSheet<T>(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item.title,
-                                  style: sat(15 * s, w: FontWeight.w600, c: kText)),
+                              Text(
+                                item.title,
+                                style: sat(
+                                  15 * s,
+                                  w: FontWeight.w600,
+                                  c: kText,
+                                ),
+                              ),
                               SizedBox(height: 6 * s),
                               Text(
                                 item.subtitle,
@@ -142,8 +150,14 @@ Future<T?> showOrderReviewSheet<T>(
                                 style: sat(12.5 * s, c: kSub),
                               ),
                               SizedBox(height: 8 * s),
-                              Text(item.priceText,
-                                  style: sat(13.5 * s, w: FontWeight.w600, c: kText)),
+                              Text(
+                                item.priceText,
+                                style: sat(
+                                  13.5 * s,
+                                  w: FontWeight.w600,
+                                  c: kText,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -151,7 +165,8 @@ Future<T?> showOrderReviewSheet<T>(
                         _QtyPill(
                           s: s,
                           qty: qty,
-                          onMinus: () => setState(() => qty = qty > 1 ? qty - 1 : 1),
+                          onMinus: () =>
+                              setState(() => qty = qty > 1 ? qty - 1 : 1),
                           onPlus: () => setState(() => qty += 1),
                         ),
                       ],
@@ -171,8 +186,13 @@ Future<T?> showOrderReviewSheet<T>(
                       child: Column(
                         children: [
                           for (int i = 0; i < item.extras.length; i++) ...[
-                            if (i == 0) _ListPad(s: s) else
-                              const Divider(height: 1, color: Color(0xFFEAEAEA)),
+                            if (i == 0)
+                              _ListPad(s: s)
+                            else
+                              const Divider(
+                                height: 1,
+                                color: Color(0xFFEAEAEA),
+                              ),
                             _KVRow(
                               s: s,
                               left: item.extras[i].label,
@@ -192,9 +212,17 @@ Future<T?> showOrderReviewSheet<T>(
                     padding: EdgeInsets.symmetric(horizontal: 16 * s),
                     child: Row(
                       children: [
-                        _DarkPillButton(s: s, label: 'Edit extras', onTap: onEditExtras),
+                        _DarkPillButton(
+                          s: s,
+                          label: 'Edit extras',
+                          onTap: onEditExtras,
+                        ),
                         const Spacer(),
-                        _LightAddPill(s: s, label: 'Add more items', onTap: onAddMore),
+                        _LightAddPill(
+                          s: s,
+                          label: 'Add more items',
+                          onTap: onAddMore,
+                        ),
                       ],
                     ),
                   ),
@@ -236,9 +264,15 @@ Future<T?> showOrderReviewSheet<T>(
                     padding: EdgeInsets.symmetric(horizontal: 16 * s),
                     child: Row(
                       children: [
-                        Text('Subtotal', style: sat(16 * s, w: FontWeight.w700)),
+                        Text(
+                          'Subtotal',
+                          style: sat(16 * s, w: FontWeight.w700),
+                        ),
                         const Spacer(),
-                        Text(subtotalText, style: sat(16 * s, w: FontWeight.w700)),
+                        Text(
+                          subtotalText,
+                          style: sat(16 * s, w: FontWeight.w700),
+                        ),
                       ],
                     ),
                   ),
@@ -390,8 +424,13 @@ class _KVRow extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(14 * s, 12 * s, 14 * s, 12 * s),
       child: Row(
         children: [
-          Expanded(child: Text(left, style: sat(14 * s, c: kText))),
-          Text(right, style: sat(14 * s, w: FontWeight.w600, c: kText)),
+          Expanded(
+            child: Text(left, style: sat(14 * s, c: kText)),
+          ),
+          Text(
+            right,
+            style: sat(14 * s, w: FontWeight.w600, c: kText),
+          ),
         ],
       ),
     );
@@ -423,7 +462,10 @@ class _DarkPillButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 14 * s, vertical: 10 * s),
-          child: Text(label, style: sat(13 * s, w: FontWeight.w600, c: Colors.white)),
+          child: Text(
+            label,
+            style: sat(13 * s, w: FontWeight.w600, c: Colors.white),
+          ),
         ),
       ),
     );
@@ -451,7 +493,10 @@ class _LightAddPill extends StatelessWidget {
             children: [
               Icon(Icons.add_rounded, size: 18 * s, color: kText),
               SizedBox(width: 6 * s),
-              Text(label, style: sat(13 * s, w: FontWeight.w600, c: kText)),
+              Text(
+                label,
+                style: sat(13 * s, w: FontWeight.w600, c: kText),
+              ),
             ],
           ),
         ),
@@ -487,7 +532,9 @@ class _NavRow extends StatelessWidget {
             children: [
               Icon(icon, color: kText),
               SizedBox(width: 12 * s),
-              Expanded(child: Text(label, style: sat(14.5 * s, c: kText))),
+              Expanded(
+                child: Text(label, style: sat(14.5 * s, c: kText)),
+              ),
               trailing ?? const SizedBox(),
             ],
           ),

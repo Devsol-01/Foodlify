@@ -12,18 +12,28 @@ class ProductSummary {
   final String title;
   final ImageUrl? image;
   final Money price;
-  final bool hasOptions;     // simple vs optional/variant flows
+  final bool hasOptions; // simple vs optional/variant flows
   final bool isFavorite;
   final Rating? rating;
-  final List<String> tags;   // display tags
-  const ProductSummary(this.id, this.vendorId, this.title, this.image, this.price, this.hasOptions, this.isFavorite, this.rating, this.tags,);
+  final List<String> tags; // display tags
+  const ProductSummary(
+    this.id,
+    this.vendorId,
+    this.title,
+    this.image,
+    this.price,
+    this.hasOptions,
+    this.isFavorite,
+    this.rating,
+    this.tags,
+  );
 }
 
 class ProductDetails {
   final ProductSummary base;
   final String? description;
   final List<OptionGroup> groups; // sizes/addons/etc
-  const ProductDetails(this.base, this.description, this.groups,);
+  const ProductDetails(this.base, this.description, this.groups);
 }
 
 enum GroupType { single, multi }
@@ -35,7 +45,14 @@ class OptionGroup {
   final int minSelect;
   final int maxSelect;
   final List<OptionItem> options;
-  const OptionGroup(this.id, this.name, this.type, this.minSelect, this.maxSelect, this.options,);
+  const OptionGroup(
+    this.id,
+    this.name,
+    this.type,
+    this.minSelect,
+    this.maxSelect,
+    this.options,
+  );
 }
 
 class OptionItem {

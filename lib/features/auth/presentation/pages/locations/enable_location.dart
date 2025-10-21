@@ -12,12 +12,14 @@ class SetLocationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Location',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              fontFamily: kFontFamily,
-            )),
+        title: const Text(
+          'Location',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            fontFamily: kFontFamily,
+          ),
+        ),
         leading: const BackButton(color: Colors.black),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -37,7 +39,10 @@ class SetLocationScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 40),
-            SvgPicture.asset('assets/svgs/map.svg', height: 180), // Replace with your actual asset
+            SvgPicture.asset(
+              'assets/svgs/map.svg',
+              height: 180,
+            ), // Replace with your actual asset
             const SizedBox(height: 40),
             OutlinedButton(
               onPressed: () {
@@ -45,8 +50,13 @@ class SetLocationScreen extends StatelessWidget {
               },
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: primaryColor),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 14,
+                ),
               ),
               child: const Text(
                 'Enable location',
@@ -64,7 +74,7 @@ class SetLocationScreen extends StatelessWidget {
 
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const  HomeShell()),
+                  MaterialPageRoute(builder: (context) => const HomeShell()),
                 );
               },
               child: const Text(

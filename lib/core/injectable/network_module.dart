@@ -9,7 +9,10 @@ abstract class NetworkModule {
   Dio dio() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: const String.fromEnvironment('API_BASE_URL', defaultValue: 'https://api.yourdomain.com'),
+        baseUrl: const String.fromEnvironment(
+          'API_BASE_URL',
+          defaultValue: 'https://api.yourdomain.com',
+        ),
         connectTimeout: const Duration(seconds: 12),
         receiveTimeout: const Duration(seconds: 12),
         sendTimeout: const Duration(seconds: 12),

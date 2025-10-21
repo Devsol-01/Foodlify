@@ -1,4 +1,3 @@
-
 /// Simple model for your flag assets
 class Country {
   final String code;

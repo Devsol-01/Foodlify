@@ -23,7 +23,7 @@ class OrderHeaderCompact extends StatelessWidget {
   // SVGs & colors (when cartItemCount == 0)
   final String? bellSvgAsset;
   final String? couponSvgAsset;
-  final Color? bellColor;   // defaults to primaryColor if null
+  final Color? bellColor; // defaults to primaryColor if null
   final Color? couponColor; // defaults to ticket/gold if null
 
   // Layout
@@ -55,7 +55,10 @@ class OrderHeaderCompact extends StatelessWidget {
       padding: padding ?? EdgeInsets.fromLTRB(16 * s, 8 * s, 16 * s, 8 * s),
       child: Row(
         children: [
-          Text(title, style: sat(18 * s, w: FontWeight.w700, c: kText)),
+          Text(
+            title,
+            style: sat(18 * s, w: FontWeight.w700, c: kText),
+          ),
           const Spacer(),
 
           if (showClear)
@@ -103,7 +106,10 @@ class _ClearCartPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
         ),
         alignment: Alignment.center,
-        child: Text('Clear cart', style: sat(14 * s, w: FontWeight.w600, c: kText)),
+        child: Text(
+          'Clear cart',
+          style: sat(14 * s, w: FontWeight.w600, c: kText),
+        ),
       ),
     );
   }
@@ -153,7 +159,10 @@ class _SvgCircleBadge extends StatelessWidget {
               right: -2,
               top: -2,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 6 * s, vertical: 2 * s),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 6 * s,
+                  vertical: 2 * s,
+                ),
                 decoration: BoxDecoration(
                   color: primaryColor,
                   borderRadius: BorderRadius.circular(999),

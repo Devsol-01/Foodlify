@@ -57,9 +57,21 @@ class _DashboardState extends State<Dashboard> {
   ];
 
   late final List<MoreItem> _moreItems = <MoreItem>[
-    MoreItem(label: 'Chinese',   assetPath: 'assets/more/chinese.svg', token: 'chinese'),
-    MoreItem(label: 'Fast food', assetPath: 'assets/more/fastfood.svg', token: 'fast_food'),
-    MoreItem(label: 'Local food',assetPath: 'assets/more/local.svg',    token: 'local_food'),
+    MoreItem(
+      label: 'Chinese',
+      assetPath: 'assets/more/chinese.svg',
+      token: 'chinese',
+    ),
+    MoreItem(
+      label: 'Fast food',
+      assetPath: 'assets/more/fastfood.svg',
+      token: 'fast_food',
+    ),
+    MoreItem(
+      label: 'Local food',
+      assetPath: 'assets/more/local.svg',
+      token: 'local_food',
+    ),
   ];
 
   @override
@@ -68,7 +80,7 @@ class _DashboardState extends State<Dashboard> {
       backgroundColor: const Color(0xFFF7F7FF),
       body: Column(
         children: [
-          Container(height: 50, color: whiteColor,),
+          Container(height: 50, color: whiteColor),
           // ───────────── Header
           HomeHeaderCompact(
             firstName: 'Daniel', // or null/'' for guest
@@ -81,9 +93,7 @@ class _DashboardState extends State<Dashboard> {
             onTapCoupon: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => PromotionsPage(),
-                ),
+                MaterialPageRoute(builder: (context) => PromotionsPage()),
               );
             },
             onTapCart: () {},
@@ -164,10 +174,7 @@ class AddressPickerPage extends StatelessWidget {
       body: Center(
         child: Text(
           'Address Picker',
-          style: TextStyle(
-            fontFamily: 'Satoshi',
-            fontSize: 18,
-          ),
+          style: TextStyle(fontFamily: 'Satoshi', fontSize: 18),
         ),
       ),
     );

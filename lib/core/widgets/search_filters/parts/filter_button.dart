@@ -7,11 +7,7 @@ class SFFilterButton extends StatelessWidget {
   final String? slidersSvgAsset;
   final VoidCallback? onPressed;
 
-  const SFFilterButton({
-    super.key,
-    this.slidersSvgAsset,
-    this.onPressed,
-  });
+  const SFFilterButton({super.key, this.slidersSvgAsset, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -38,14 +34,12 @@ class SFFilterButton extends StatelessWidget {
             const SizedBox(width: 6),
             slidersSvgAsset != null
                 ? SvgPicture.asset(
-              slidersSvgAsset!,
-              width: 18,
-              height: 18,
-              color: Colors.white,
-            )
+                    slidersSvgAsset!,
+                    width: 18,
+                    height: 18,
+                    color: Colors.white,
+                  )
                 : const Icon(Icons.tune, size: 18, color: Colors.white),
-
-
           ],
         ),
       ),

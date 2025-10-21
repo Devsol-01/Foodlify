@@ -26,7 +26,9 @@ class AuthRepositoryImpl implements AuthRepository {
       await _remote.startOtp(contact: contact);
       return right(unit);
     } catch (e) {
-      return left(_mapToAuthFailure(e, fallback: const AuthFailure.serverError()));
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.serverError()),
+      );
     }
   }
 
@@ -46,7 +48,9 @@ class AuthRepositoryImpl implements AuthRepository {
       return right(session as AuthSession);
     } catch (e) {
       // Prefer a specific failure for OTP paths
-      return left(_mapToAuthFailure(e, fallback: const AuthFailure.otpInvalid()));
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.otpInvalid()),
+      );
     }
   }
 
@@ -64,7 +68,9 @@ class AuthRepositoryImpl implements AuthRepository {
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);
     } catch (e) {
-      return left(_mapToAuthFailure(e, fallback: const AuthFailure.serverError()));
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.serverError()),
+      );
     }
   }
 
@@ -81,7 +87,9 @@ class AuthRepositoryImpl implements AuthRepository {
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);
     } catch (e) {
-      return left(_mapToAuthFailure(e, fallback: const AuthFailure.serverError()));
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.serverError()),
+      );
     }
   }
 
@@ -95,7 +103,9 @@ class AuthRepositoryImpl implements AuthRepository {
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);
     } catch (e) {
-      return left(_mapToAuthFailure(e, fallback: const AuthFailure.serverError()));
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.serverError()),
+      );
     }
   }
 
@@ -111,7 +121,55 @@ class AuthRepositoryImpl implements AuthRepository {
       await _local.saveSession(session as AuthSession);
       return right(session as AuthSession);
     } catch (e) {
-      return left(_mapToAuthFailure(e, fallback: const AuthFailure.unauthorized()));
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.unauthorized()),
+      );
+    }
+  }
+
+  // ─────────────── Email/Password ───────────────
+  @override
+  Future<Either<AuthFailure, AuthSession>> loginWithEmailPassword({
+    required EmailAddress email,
+    required Password password,
+  }) async {
+    try {
+      final session = await _remote.loginWithEmailPassword(
+        email: email,
+        password: password,
+      );
+      await _local.saveSession(session as AuthSession);
+      return right(session as AuthSession);
+    } catch (e) {
+      return left(
+        _mapToAuthFailure(
+          e,
+          fallback: AuthFailure.invalidEmailAndPasswordCombination(),
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<AuthFailure, AuthSession>> registerWithEmailPassword({
+    required EmailAddress email,
+    required Password password,
+    required FirstName firstName,
+    LastName? lastName,
+  }) async {
+    try {
+      final session = await _remote.registerWithEmailPassword(
+        email: email,
+        password: password,
+        firstName: firstName,
+        lastName: lastName,
+      );
+      await _local.saveSession(session as AuthSession);
+      return right(session as AuthSession);
+    } catch (e) {
+      return left(
+        _mapToAuthFailure(e, fallback: const AuthFailure.serverError()),
+      );
     }
   }
 
@@ -146,10 +204,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   // ─────────────── Error mapping ───────────────
-  AuthFailure _mapToAuthFailure(
-      Object error, {
-        required AuthFailure fallback,
-      }) {
+  AuthFailure _mapToAuthFailure(Object error, {required AuthFailure fallback}) {
     if (error is TimeoutException) return const AuthFailure.networkError();
     // Map your real exceptions here:
     // if (error is UnauthorizedException) return const AuthFailure.unauthorized();
@@ -162,7 +217,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<AuthFailure, Unit>> personalizedBootstrap({GeoSnapshot? lastGeo}) {
+  Future<Either<AuthFailure, Unit>> personalizedBootstrap({
+    GeoSnapshot? lastGeo,
+  }) {
     // TODO: implement personalizedBootstrap
     throw UnimplementedError();
   }
@@ -174,7 +231,14 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<AuthFailure, UserProfile>> setupProfile({required FirstName firstName, LastName? lastName, Gender? gender, Birthday? birthday, ReferralCode? referral, UrlString? avatarUrl}) {
+  Future<Either<AuthFailure, UserProfile>> setupProfile({
+    required FirstName firstName,
+    LastName? lastName,
+    Gender? gender,
+    Birthday? birthday,
+    ReferralCode? referral,
+    UrlString? avatarUrl,
+  }) {
     // TODO: implement setupProfile
     throw UnimplementedError();
   }

@@ -13,8 +13,10 @@ class VerifyOtpScreen extends StatefulWidget {
 }
 
 class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
-  final List<TextEditingController> _controllers =
-  List.generate(6, (_) => TextEditingController());
+  final List<TextEditingController> _controllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
 
   late final ValueNotifier<int> timerNotifier;
 
@@ -128,8 +130,10 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                 builder: (_, value, __) => Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text("Didn't receive code? ",
-                        style: TextStyle(fontFamily: kFontFamily)),
+                    const Text(
+                      "Didn't receive code? ",
+                      style: TextStyle(fontFamily: kFontFamily),
+                    ),
                     GestureDetector(
                       onTap: value == 0 ? _startCountdown : null,
                       child: Text(
@@ -144,8 +148,9 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                     Text(
                       '00:${value.toString().padLeft(2, '0')}',
                       style: const TextStyle(
-                          fontFamily: kFontFamily,
-                          fontWeight: FontWeight.w500),
+                        fontFamily: kFontFamily,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
@@ -163,8 +168,10 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                     const Text(
                       'Contact support',
                       style: TextStyle(
-                          color: primaryColor, fontFamily: kFontFamily),
-                    )
+                        color: primaryColor,
+                        fontFamily: kFontFamily,
+                      ),
+                    ),
                   ],
                 ),
               ),

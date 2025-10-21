@@ -12,10 +12,7 @@ abstract class DeviceInfo {
 
 @LazySingleton(as: DeviceInfo)
 class DeviceInformation implements DeviceInfo {
-  DeviceInformation(
-    this.deviceInfoPlugin,
-    this.ipify,
-  );
+  DeviceInformation(this.deviceInfoPlugin, this.ipify);
   final DeviceInfoPlugin deviceInfoPlugin;
   final Ipify ipify;
 

@@ -12,6 +12,7 @@ abstract class SendChatMessageUseCase {
   /// Returns the app/broker message id on success.
   Future<Result<String>> call(ChatMessage message);
 }
+
 /// Acknowledges a received message so it won't be redelivered.
 abstract class AckChatMessageUseCase {
   Future<void> call(String messageId);
@@ -20,12 +21,17 @@ abstract class AckChatMessageUseCase {
 abstract class SubscribeToChatTopicUseCase {
   Future<Result<void>> call({required String conversationId, String? userId});
 }
+
 abstract class UnsubscribeFromChatTopicUseCase {
   Future<void> call({required String conversationId});
 }
 
 abstract class PublishTypingIndicatorUseCase {
-  Future<void> call({required String conversationId, required String actorId, required bool isTyping});
+  Future<void> call({
+    required String conversationId,
+    required String actorId,
+    required bool isTyping,
+  });
 }
 
 abstract class ReconnectPubSubUseCase {

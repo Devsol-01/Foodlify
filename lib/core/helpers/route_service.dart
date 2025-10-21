@@ -58,8 +58,11 @@ class RouteService extends NavigatorObserver {
     });
   }
 
-  Future<dynamic>? gotoRoute(String route,
-      {Object? arguments, Map<String, String>? parameters}) {
+  Future<dynamic>? gotoRoute(
+    String route, {
+    Object? arguments,
+    Map<String, String>? parameters,
+  }) {
     logger.log('navigating to $route');
     return Get.toNamed(route, arguments: arguments, parameters: parameters);
   }
@@ -79,21 +82,27 @@ class RouteService extends NavigatorObserver {
     return Get.offNamedUntil(route, (Route<dynamic> route) => route.isFirst);
   }
 
-  Future<dynamic>? openScreen(Widget page,
-      {bool fullscreenDialog = false,
-      dynamic arguments,
-      Transition? transition,
-      Duration? duration}) {
+  Future<dynamic>? openScreen(
+    Widget page, {
+    bool fullscreenDialog = false,
+    dynamic arguments,
+    Transition? transition,
+    Duration? duration,
+  }) {
     logger.log('opening screen');
-    return Get.to(() => page,
-        fullscreenDialog: fullscreenDialog,
-        arguments: arguments,
-        transition: transition,
-        duration: duration);
+    return Get.to(
+      () => page,
+      fullscreenDialog: fullscreenDialog,
+      arguments: arguments,
+      transition: transition,
+      duration: duration,
+    );
   }
 
   Future<dynamic>? openScreenWithNavigator(
-      Route<Object?> page, BuildContext context) {
+    Route<Object?> page,
+    BuildContext context,
+  ) {
     logger.log('opening screen with navigator.push');
     return Navigator.of(context).push(page);
   }

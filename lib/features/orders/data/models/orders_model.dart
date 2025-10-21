@@ -28,8 +28,6 @@ class DemoVendorGroup {
   });
 }
 
-
-
 final demoVendors = <DemoVendorGroup>[
   DemoVendorGroup(
     id: 'v1',

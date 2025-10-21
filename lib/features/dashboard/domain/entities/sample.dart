@@ -23,7 +23,7 @@ final vendorSpar = VendorSummary(
   delivery: DeliveryInfo(mode: 'courier', fee: ngn(12000)), // ₦120.00
   tags: const [LabelTag('grocery', 'Grocery'), LabelTag('deals', 'Deals')],
   promos: const [
-    PromoBadge('10% off all items', iconSvg: 'assets/icons/gift.svg')
+    PromoBadge('10% off all items', iconSvg: 'assets/icons/gift.svg'),
   ],
   isOpen: true,
   isFavorite: false,
@@ -122,9 +122,15 @@ final pizzaDetails = ItemDetails(
       options: [
         OptionItem(id: 'opt_s', label: 'Small 8"', priceDelta: null),
         OptionItem(
-            id: 'opt_m', label: 'Medium 12"', priceDelta: Money('NGN', 50000)),
+          id: 'opt_m',
+          label: 'Medium 12"',
+          priceDelta: Money('NGN', 50000),
+        ),
         OptionItem(
-            id: 'opt_l', label: 'Large 16"', priceDelta: Money('NGN', 120000)),
+          id: 'opt_l',
+          label: 'Large 16"',
+          priceDelta: Money('NGN', 120000),
+        ),
       ],
     ),
     OptionGroup(
@@ -135,15 +141,20 @@ final pizzaDetails = ItemDetails(
       maxSelect: 4,
       options: [
         OptionItem(
-            id: 't_cheese',
-            label: 'Extra Cheese',
-            priceDelta: Money('NGN', 30000)),
+          id: 't_cheese',
+          label: 'Extra Cheese',
+          priceDelta: Money('NGN', 30000),
+        ),
         OptionItem(
-            id: 't_mushroom',
-            label: 'Mushroom',
-            priceDelta: Money('NGN', 25000)),
+          id: 't_mushroom',
+          label: 'Mushroom',
+          priceDelta: Money('NGN', 25000),
+        ),
         OptionItem(
-            id: 't_olives', label: 'Olives', priceDelta: Money('NGN', 20000)),
+          id: 't_olives',
+          label: 'Olives',
+          priceDelta: Money('NGN', 20000),
+        ),
       ],
     ),
   ],
@@ -168,7 +179,9 @@ final itemSoftDrink = ItemSummary(
   title: 'Soft Drink 500ml',
   imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6cf7?w=1200',
   price: const Price(
-      current: Money('NGN', 60000), per: Unit(label: '500 ml', system: 'ml')),
+    current: Money('NGN', 60000),
+    per: Unit(label: '500 ml', system: 'ml'),
+  ),
   hasOptions: false,
   isFavorite: false,
   rating: 4.2,
@@ -187,8 +200,9 @@ final itemParacetamol = ItemSummary(
   imageUrl:
       'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200',
   price: const Price(
-      current: Money('NGN', 85000),
-      per: Unit(label: '10 tablets', system: 'tablet')),
+    current: Money('NGN', 85000),
+    per: Unit(label: '10 tablets', system: 'tablet'),
+  ),
   hasOptions: false,
   isFavorite: false,
   rating: 4.8,
@@ -218,7 +232,9 @@ final itemMilk = ItemSummary(
   imageUrl:
       'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=1200',
   price: const Price(
-      current: Money('NGN', 120000), per: Unit(label: '1 L', system: 'L')),
+    current: Money('NGN', 120000),
+    per: Unit(label: '1 L', system: 'L'),
+  ),
   hasOptions: false,
   rating: 4.3,
   promos: const [PromoBadge('Best price')],
@@ -235,30 +251,35 @@ final milkDetails = ItemDetails(
 // ---------- EXPLORE CHIPS
 final exploreChips = <ExploreChip>[
   const ExploreChip(
-      id: 'chinese',
-      label: 'Chinese',
-      iconSvg: 'assets/explore/chinese.svg',
-      navigateToken: 'tag=chinese'),
+    id: 'chinese',
+    label: 'Chinese',
+    iconSvg: 'assets/explore/chinese.svg',
+    navigateToken: 'tag=chinese',
+  ),
   const ExploreChip(
-      id: 'burgers',
-      label: 'Burgers',
-      iconSvg: 'assets/explore/burger.svg',
-      navigateToken: 'tag=burgers'),
+    id: 'burgers',
+    label: 'Burgers',
+    iconSvg: 'assets/explore/burger.svg',
+    navigateToken: 'tag=burgers',
+  ),
   const ExploreChip(
-      id: 'coffee',
-      label: 'Coffee',
-      iconSvg: 'assets/explore/coffee.svg',
-      navigateToken: 'tag=coffee'),
+    id: 'coffee',
+    label: 'Coffee',
+    iconSvg: 'assets/explore/coffee.svg',
+    navigateToken: 'tag=coffee',
+  ),
   const ExploreChip(
-      id: 'local_food',
-      label: 'Local food',
-      iconSvg: 'assets/explore/local.svg',
-      navigateToken: 'tag=local_food'),
+    id: 'local_food',
+    label: 'Local food',
+    iconSvg: 'assets/explore/local.svg',
+    navigateToken: 'tag=local_food',
+  ),
   const ExploreChip(
-      id: 'pastries',
-      label: 'Pastries',
-      iconSvg: 'assets/explore/pastries.svg',
-      navigateToken: 'tag=pastries'),
+    id: 'pastries',
+    label: 'Pastries',
+    iconSvg: 'assets/explore/pastries.svg',
+    navigateToken: 'tag=pastries',
+  ),
 ];
 
 // ---------- SECTIONS (for lanes)

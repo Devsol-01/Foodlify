@@ -31,14 +31,11 @@ abstract class ProductsRemoteDataSource {
   Future<ProductDetails> fetchProductDetails(ProductId id);
 
   /// Favorite toggle (usually returns 204/200)
-  Future<void> setFavorite({
-    required ProductId productId,
-    required bool setTo,
-  });
+  Future<void> setFavorite({required ProductId productId, required bool setTo});
 
-// (optional) If you later add vendors/ads:
-// Future<VendorDetails> fetchVendorDetails(VendorId id);
-// Future<List<AdCard>> fetchLocationAds({required String geoHashOrCity});
+  // (optional) If you later add vendors/ads:
+  // Future<VendorDetails> fetchVendorDetails(VendorId id);
+  // Future<List<AdCard>> fetchLocationAds({required String geoHashOrCity});
 }
 
 @LazySingleton(as: ProductsRemoteDataSource)
@@ -69,10 +66,7 @@ class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
   }) async {
     final res = await _api.get(
       '/feed/section',
-      query: {
-        'token': viewMoreToken,
-        if (cursor != null) 'cursor': cursor,
-      },
+      query: {'token': viewMoreToken, if (cursor != null) 'cursor': cursor},
     );
     // TODO: map res.data -> Section<dynamic>
     throw UnimplementedError('Map JSON -> Section<dynamic>');

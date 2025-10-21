@@ -13,6 +13,5 @@ class VerifyOtp {
     required OtpContact contact,
     required OtpCode code,
     required DeviceInfo device,
-  }) =>
-      _repo.verifyOtp(contact: contact, code: code);
+  }) => _repo.verifyOtp(contact: contact, code: code);
 }

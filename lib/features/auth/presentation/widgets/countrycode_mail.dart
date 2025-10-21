@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../../core/constants/foodlify_style.dart';  // kFontFamily
+import '../../../../../core/constants/foodlify_style.dart'; // kFontFamily
 import '../../../../../core/models/country_code.dart' as cc;
 
 /// ─────────────────────────────────────────
@@ -25,8 +25,7 @@ class CountryDropdownPhoneField extends StatefulWidget {
       _CountryDropdownPhoneFieldState();
 }
 
-class _CountryDropdownPhoneFieldState
-    extends State<CountryDropdownPhoneField> {
+class _CountryDropdownPhoneFieldState extends State<CountryDropdownPhoneField> {
   late cc.Country _selected;
   final _search = TextEditingController();
   final LayerLink _link = LayerLink();
@@ -78,14 +77,16 @@ class _CountryDropdownPhoneFieldState
                         onChanged: (q) {
                           setState(() {
                             _list = cc.countries
-                                .where((c) =>
-                            c.name
-                                .toLowerCase()
-                                .contains(q.toLowerCase()) ||
-                                c.dialCode.contains(q) ||
-                                c.code
-                                    .toLowerCase()
-                                    .contains(q.toLowerCase()))
+                                .where(
+                                  (c) =>
+                                      c.name.toLowerCase().contains(
+                                        q.toLowerCase(),
+                                      ) ||
+                                      c.dialCode.contains(q) ||
+                                      c.code.toLowerCase().contains(
+                                        q.toLowerCase(),
+                                      ),
+                                )
                                 .toList();
                           });
                           _overlay?.markNeedsBuild();
@@ -98,7 +99,9 @@ class _CountryDropdownPhoneFieldState
                             borderRadius: BorderRadius.circular(8),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
-                              vertical: 8, horizontal: 12),
+                            vertical: 8,
+                            horizontal: 12,
+                          ),
                         ),
                       ),
                     ),
@@ -169,8 +172,10 @@ class _CountryDropdownPhoneFieldState
           filled: true,
           fillColor: Colors.white,
           isDense: true,
-          contentPadding:
-          EdgeInsets.symmetric(horizontal: 12 * s, vertical: 14 * s),
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 12 * s,
+            vertical: 14 * s,
+          ),
           prefixIcon: InkWell(
             onTap: _toggleDropdown,
             borderRadius: BorderRadius.circular(8 * s),
@@ -190,8 +195,11 @@ class _CountryDropdownPhoneFieldState
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Icon(Icons.keyboard_arrow_down_rounded,
-                      size: 18, color: Colors.black54),
+                  const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 18,
+                    color: Colors.black54,
+                  ),
                   Container(
                     width: 1,
                     height: 18,
@@ -202,8 +210,10 @@ class _CountryDropdownPhoneFieldState
               ),
             ),
           ),
-          prefixIconConstraints:
-          BoxConstraints(minWidth: 76 * s, minHeight: 42 * s),
+          prefixIconConstraints: BoxConstraints(
+            minWidth: 76 * s,
+            minHeight: 42 * s,
+          ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14 * s),
             borderSide: const BorderSide(color: Colors.black12),

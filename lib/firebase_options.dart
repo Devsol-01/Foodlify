@@ -54,8 +54,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '502010834016',
     projectId: 'foodlie001',
     storageBucket: 'foodlie001.appspot.com',
-    androidClientId: '502010834016-1kf2vc0qcai6f68nosj9krmdutj92c1m.apps.googleusercontent.com',
-    iosClientId: '502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com',
+    androidClientId:
+        '502010834016-1kf2vc0qcai6f68nosj9krmdutj92c1m.apps.googleusercontent.com',
+    iosClientId:
+        '502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com',
     iosBundleId: 'com.qtss.foodlify',
   );
 
@@ -75,8 +77,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '502010834016',
     projectId: 'foodlie001',
     storageBucket: 'foodlie001.appspot.com',
-    androidClientId: '502010834016-1kf2vc0qcai6f68nosj9krmdutj92c1m.apps.googleusercontent.com',
-    iosClientId: '502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com',
+    androidClientId:
+        '502010834016-1kf2vc0qcai6f68nosj9krmdutj92c1m.apps.googleusercontent.com',
+    iosClientId:
+        '502010834016-1dclqugaf54cls7h1adubcefd8h8hqos.apps.googleusercontent.com',
     iosBundleId: 'com.qtss.foodlify',
   );
 
@@ -89,5 +93,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'foodlie001.appspot.com',
     measurementId: 'G-DWJQQ2VDDC',
   );
-
 }

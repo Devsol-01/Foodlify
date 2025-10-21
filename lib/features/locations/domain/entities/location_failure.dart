@@ -7,7 +7,7 @@ class LocationFailure with _$LocationFailure {
   // Permissions & services
   const factory LocationFailure.permissionDenied() = PermissionDenied;
   const factory LocationFailure.permissionPermanentlyDenied() =
-  PermissionPermanentlyDenied;
+      PermissionPermanentlyDenied;
   const factory LocationFailure.serviceDisabled() = ServiceDisabled;
 
   // Runtime errors
@@ -17,17 +17,18 @@ class LocationFailure with _$LocationFailure {
 
   // Geocoding / reverse-geocoding specific
   const factory LocationFailure.geocodingFailed({String? message}) =
-  GeocodingFailed;
+      GeocodingFailed;
 
   // Unknown
-  const factory LocationFailure.unknown({String? message}) = UnknownLocationFailure;
+  const factory LocationFailure.unknown({String? message}) =
+      UnknownLocationFailure;
 }
 
 extension LocationFailureX on LocationFailure {
   String message() => when(
     permissionDenied: () => 'Location permission denied.',
     permissionPermanentlyDenied: () =>
-    'Location permission permanently denied. Enable it in Settings.',
+        'Location permission permanently denied. Enable it in Settings.',
     serviceDisabled: () => 'Location services are turned off.',
     timeout: () => 'Getting your location took too long.',
     positionUnavailable: () => 'Couldn’t determine your position.',
